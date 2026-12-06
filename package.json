@@ -17,7 +17,7 @@
     "productName": "Loomwright",
     "files": ["index.html", "main.js", "preload.js", "three.min.js"],
     "win": { "target": ["nsis"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "Loomwright-Setup.exe" },
     "publish": { "provider": "github", "owner": "QuindecimTT", "repo": "Loomwright", "releaseType": "release" }
   }
 }

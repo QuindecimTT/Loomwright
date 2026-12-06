@@ -1,13 +1,17 @@
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain } = require('electron');
+const path = require('path');
 const { autoUpdater } = require('electron-updater');
 
 let win;
+const send = (state, extra) => {
+  if (win && !win.isDestroyed()) win.webContents.send('lw:status', Object.assign({ state }, extra));
+};
 
 function createWindow() {
   win = new BrowserWindow({
     width: 1400, height: 900, minWidth: 900, minHeight: 600,
     backgroundColor: '#080d15', autoHideMenuBar: true,
-    webPreferences: { contextIsolation: true }
+    webPreferences: { contextIsolation: true, preload: path.join(__dirname, 'preload.js') }
   });
   win.removeMenu();
   // Show the version in the title bar so you can confirm updates landed.
@@ -17,8 +21,20 @@ function createWindow() {
 }
 
 function setupUpdates() {
-  if (!app.isPackaged) return; // only check when running the installed app
+  ipcMain.handle('lw:version', () => app.getVersion());
+  ipcMain.handle('lw:check', () => {
+    if (!app.isPackaged) { send('dev'); return; }
+    autoUpdater.checkForUpdates().catch(() => send('error'));
+  });
+  ipcMain.handle('lw:restart', () => autoUpdater.quitAndInstall());
+
+  autoUpdater.on('checking-for-update', () => send('checking'));
+  autoUpdater.on('update-available', i => send('found', { version: i.version }));
+  autoUpdater.on('update-not-available', () => send('none'));
+  autoUpdater.on('download-progress', p => send('progress', { percent: p.percent }));
+  autoUpdater.on('error', () => send('error'));
   autoUpdater.on('update-downloaded', info => {
+    send('ready', { version: info.version });
     dialog.showMessageBox(win, {
       type: 'info', buttons: ['Restart now', 'Later'], defaultId: 0, cancelId: 1,
       title: 'Update ready',
@@ -26,8 +42,8 @@ function setupUpdates() {
       detail: 'Restart to finish updating. Your worlds are kept.'
     }).then(r => { if (r.response === 0) autoUpdater.quitAndInstall(); });
   });
-  autoUpdater.on('error', () => {}); // offline or no release yet: stay quiet
-  autoUpdater.checkForUpdates().catch(() => {});
+
+  if (app.isPackaged) autoUpdater.checkForUpdates().catch(() => {});
 }
 
 app.whenReady().then(() => {

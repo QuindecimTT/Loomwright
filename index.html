@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Loomwright</title>
+<title>Loomwright · wiki page preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -141,6 +141,39 @@ input[type=color]{width:46px;height:30px;flex:none;padding:2px;border:1px solid 
 .log summary{cursor:pointer;color:var(--mut);margin-top:12px}
 .soon{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.wk{max-width:1120px;margin:0 auto}
+.hero{display:flex;align-items:flex-end;flex-wrap:wrap;gap:16px;padding:26px 28px;margin-bottom:26px;border-radius:20px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:radial-gradient(120% 150% at 0% 0%,color-mix(in srgb,var(--c) 24%,transparent),transparent 62%),var(--panel)}
+.ht{flex:1;min-width:240px}
+.hero h1{font:700 clamp(40px,6vw,66px)/1.04 "Cormorant Garamond",Georgia,serif;margin:12px 0 4px}
+.tg{margin:0;font-size:17px;color:var(--mut)}
+.ha{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:start}
+.toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}
+.toc span{color:var(--mut);font-size:13px;margin-right:4px}
+.toc button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:3px 13px;font-size:13.5px}
+.toc button:hover{border-color:var(--c)}
+article section{margin-bottom:30px}
+article h2{font:700 31px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--c) 45%,var(--line))}
+article p{margin:0 0 13px;line-height:1.78;font-size:16px;max-width:72ch}
+article section.lead p:first-of-type{font:500 24px/1.5 "Cormorant Garamond",Georgia,serif;color:var(--tx)}
+.mn{color:color-mix(in srgb,var(--c) 72%,var(--tx));border-bottom:1px dotted var(--c);cursor:pointer;border-radius:3px}
+.mn:hover{background:color-mix(in srgb,var(--c) 16%,transparent)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.rc{display:flex;gap:11px;align-items:center;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;transition:border-color .2s,transform .2s}
+.rc:hover{border-color:var(--c);transform:translateY(-1px)}
+.rc b{font-weight:600}.rc small{display:block;color:var(--mut);font-size:12.5px}
+.void{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--mut);text-align:center}
+.void h2{border:0!important;font:600 28px "Cormorant Garamond",Georgia,serif!important;color:var(--tx);margin:0 0 6px!important;padding:0!important}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding-bottom:10px;overflow:hidden;box-shadow:var(--sh)}
+.ihd{padding:13px 16px;text-align:center;font:700 25px/1.1 "Cormorant Garamond",Georgia,serif;background:color-mix(in srgb,var(--c) 20%,var(--panel2));border-top:3px solid var(--c)}
+.pt{aspect-ratio:1/1;margin:14px 16px 8px;border-radius:12px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));background:radial-gradient(circle at 28% 22%,color-mix(in srgb,var(--c) 50%,transparent),transparent 58%),radial-gradient(circle at 80% 85%,color-mix(in srgb,var(--c) 30%,transparent),transparent 55%),var(--panel2)}
+.pt b{font:700 clamp(56px,9vw,84px)/1 "Cormorant Garamond",Georgia,serif;color:color-mix(in srgb,var(--c) 70%,var(--tx))}
+.cap{text-align:center;color:var(--mut);font-style:italic;font-size:14px;margin:0 16px 8px}
+.info h3{margin:14px 0 2px;padding:6px 16px;font:700 19px "Cormorant Garamond",Georgia,serif;background:var(--panel2)}
+.ir{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+.ir>span{color:var(--mut);flex:none}.ir>b{font-weight:500;text-align:right}
+.none{padding:14px 16px;margin:0;color:var(--mut);font-size:14px}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}.info{order:-1}}
 @media (max-width:820px){.bt{display:none}.wbtn{max-width:140px}.top{gap:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -168,17 +201,17 @@ input[type=color]{width:46px;height:30px;flex:none;padding:2px;border:1px solid 
 </main>
 <div class="ov" id="ov"><div class="dlg"><h2 id="dt"></h2><input id="dn" autocomplete="off"><div class="row"><button class="btn" id="dx">Cancel</button><button class="btn pri" id="dc">Create</button></div></div></div>
 
-<script src="three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
- race:{l:'Race',p:'Races',c:'#f0a35e',f:[['lifespan','Lifespan','text'],['homeland','Homeland','ref:location'],['power','Innate power','ref:power'],['traits','Traits and culture','long']]},
- character:{l:'Character',p:'Characters',c:'#5fb4ff',f:[['race','Race','ref:race'],['role','Role or title','text'],['home','Home','ref:location'],['faction','Faction','ref:faction'],['power','Power','ref:power'],['item','Carries','ref:item'],['align','Alignment','sel:Lawful good,Neutral good,Chaotic good,Lawful neutral,True neutral,Chaotic neutral,Lawful evil,Neutral evil,Chaotic evil'],['bio','Biography','long']]},
- location:{l:'Location',p:'Locations',c:'#55d68f',f:[['kind','Kind','sel:City,Region,Landmark,Dungeon,Realm,Wilds'],['parent','Part of','ref:location'],['ruler','Ruler','ref:character'],['desc','Description','long']]},
- item:{l:'Item',p:'Items',c:'#ffd166',f:[['rarity','Rarity','sel:Common,Uncommon,Rare,Legendary,Artifact'],['owner','Owner','ref:character'],['power','Power','ref:power'],['origin','Origin','ref:location'],['desc','Description','long']]},
- power:{l:'Power',p:'Powers',c:'#c78bff',f:[['source','Source','sel:Arcane,Divine,Primal,Technological,Innate'],['cost','Cost or limits','text'],['desc','Description','long']]},
- faction:{l:'Faction',p:'Factions',c:'#ff7b93',f:[['leader','Leader','ref:character'],['base','Headquarters','ref:location'],['goal','Goal','text'],['desc','Description','long']]}
+ race:{l:'Race',p:'Races',c:'#f0a35e',f:[['lifespan','Lifespan','text'],['height','Typical height','text'],['homeland','Homeland','ref:location'],['power','Innate power','ref:power'],['traits','Traits and culture','long'],['history','History','long']]},
+ character:{l:'Character',p:'Characters',c:'#5fb4ff',f:[['aka','Also known as','text'],['role','Role or title','text'],['age','Age','text'],['born','Born','text'],['status','Status','sel:Alive,Deceased,Missing,Unknown'],['race','Race','ref:race'],['home','Home','ref:location'],['faction','Faction','ref:faction'],['power','Power','ref:power'],['item','Carries','ref:item'],['align','Alignment','sel:Lawful good,Neutral good,Chaotic good,Lawful neutral,True neutral,Chaotic neutral,Lawful evil,Neutral evil,Chaotic evil'],['personality','Personality','long'],['bio','Biography','long'],['trivia','Notes and trivia','long']]},
+ location:{l:'Location',p:'Locations',c:'#55d68f',f:[['kind','Kind','sel:City,Region,Landmark,Dungeon,Realm,Wilds'],['founded','Founded','text'],['population','Population','text'],['parent','Part of','ref:location'],['ruler','Ruler','ref:character'],['desc','Description','long'],['history','History','long']]},
+ item:{l:'Item',p:'Items',c:'#ffd166',f:[['rarity','Rarity','sel:Common,Uncommon,Rare,Legendary,Artifact'],['created','Created','text'],['owner','Owner','ref:character'],['power','Power','ref:power'],['origin','Origin','ref:location'],['desc','Description','long'],['history','History','long']]},
+ power:{l:'Power',p:'Powers',c:'#c78bff',f:[['source','Source','sel:Arcane,Divine,Primal,Technological,Innate'],['cost','Cost or limits','text'],['desc','Description','long'],['lore','Lore and history','long']]},
+ faction:{l:'Faction',p:'Factions',c:'#ff7b93',f:[['leader','Leader','ref:character'],['base','Headquarters','ref:location'],['goal','Goal','text'],['founded','Founded','text'],['size','Size','text'],['desc','Description','long'],['history','History','long']]}
 };
 const KEY='loomwright.v1';
 const E=(id,type,name,f)=>({id,type,name,f});
@@ -186,21 +219,21 @@ const seed=()=>[
  E('p1','power','Starfire',{source:'Arcane',cost:'Burns away the wielder’s body heat',desc:'Pale fire drawn from dying stars. It cuts through shadow but leaves its user cold for days.'}),
  E('p2','power','Tidebinding',{source:'Primal',cost:'Needs open water in sight',desc:'Command over tides and currents, strongest at the turn of the moon.'}),
  E('l1','location','Eldmark',{kind:'Region',desc:'A wide land of silver forests and old stone roads, the cradle of the Aelari.'}),
- E('l2','location','Silverreach',{kind:'City',parent:'l1',ruler:'c1',desc:'A city of white towers that glow faintly under starlight.'}),
+ E('l2','location','Silverreach',{kind:'City',founded:'Second Age, Year 402',population:'About 48,000',parent:'l1',ruler:'c1',desc:'A city of white towers that glow faintly under starlight.',history:'Founded where the first Aelari caravans lost the road and found a hill of pale stone. The towers were raised over two centuries, each dedicated to a star that has since gone dark.'}),
  E('l3','location','Ashen Peak',{kind:'Landmark',parent:'l1',desc:'A smoking mountain riddled with dwarven halls.'}),
- E('r1','race','Aelari',{lifespan:'About 400 years',homeland:'l2',power:'p1',traits:'Tall, luminous-eyed wanderers who keep long memories and longer grudges.'}),
+ E('r1','race','Aelari',{lifespan:'About 400 years',height:'Rarely under six feet',homeland:'l2',power:'p1',traits:'Tall, luminous-eyed wanderers who keep long memories and longer grudges.',history:'The Aelari walked out of the eastern dark long before the first kingdoms, following a light only they could see. Their oldest songs say that light was Starfire.'}),
  E('r2','race','Dwarrow',{lifespan:'About 250 years',homeland:'l3',traits:'Stout stonewrights who measure honor in craftsmanship.'}),
- E('c1','character','Lyra Voss',{race:'r1',role:'Warden of Silverreach',home:'l2',faction:'f1',power:'p1',item:'i1',align:'Lawful good',bio:'Raised in the white towers, Lyra took the Warden’s oath at nineteen and has not slept a full night since.'}),
- E('c2','character','Torvald Ironmantle',{race:'r2',role:'Master smith',home:'l3',align:'True neutral',bio:'He forged the Moonglass Blade and regrets giving it away.'}),
- E('c3','character','Seren Tidecaller',{race:'r1',role:'Exiled mage',home:'l1',power:'p2',align:'Chaotic good',bio:'Cast out of Silverreach for binding the river against the Order’s wishes.'}),
- E('i1','item','Moonglass Blade',{rarity:'Legendary',owner:'c1',power:'p1',origin:'l3',desc:'Forged by Dwarrow smiths from glass that fell from the moon.'}),
- E('f1','faction','Order of the Veil',{leader:'c1',base:'l2',goal:'Guard the border between worlds',desc:'An old order of wardens sworn to keep the Veil unbroken.'})
+ E('c1','character','Lyra Voss',{aka:'The Pale Warden',age:'212',born:'Third Age, Year 14',status:'Alive',personality:'Patient, exacting and quietly funny. Lyra trusts few people, but those few never doubt her.',trivia:'She still keeps the ink-stained oath scroll she signed at nineteen.',race:'r1',role:'Warden of Silverreach',home:'l2',faction:'f1',power:'p1',item:'i1',align:'Lawful good',bio:'Raised in the white towers, Lyra took the Warden’s oath at nineteen and has not slept a full night since.\n\nWhen the northern border began to thin, she carried the Moonglass Blade out of Silverreach for the first time in a century.'}),
+ E('c2','character','Torvald Ironmantle',{aka:'Forgefather',age:'187',born:'Third Age, Year 39',status:'Alive',race:'r2',role:'Master smith',home:'l3',align:'True neutral',bio:'He forged the Moonglass Blade and regrets giving it away.'}),
+ E('c3','character','Seren Tidecaller',{aka:'The Riverbinder',age:'96',born:'Third Age, Year 130',status:'Missing',race:'r1',role:'Exiled mage',home:'l1',power:'p2',align:'Chaotic good',bio:'Cast out of Silverreach for binding the river against the Order’s wishes.'}),
+ E('i1','item','Moonglass Blade',{rarity:'Legendary',created:'Third Age, Year 61',owner:'c1',power:'p1',origin:'l3',desc:'Forged by Dwarrow smiths from glass that fell from the moon.',history:'Torvald worked the blade for eleven winters. It was meant as a gift for peace, and became the Order’s oldest burden.'}),
+ E('f1','faction','Order of the Veil',{leader:'c1',founded:'Second Age, Year 511',size:'About 300 wardens',base:'l2',goal:'Guard the border between worlds',desc:'An old order of wardens sworn to keep the Veil unbroken.',history:'Raised after the Night of Open Doors, the Order has never lost a Warden to age. Only to the Veil.'})
 ];
 const WK='loomwright.worlds.v2',SK='lw.settings';
 let W=null;try{W=JSON.parse(localStorage.getItem(WK))}catch(e){}
 if(!W||!Array.isArray(W.worlds)||!W.worlds.length){let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}W={active:'w1',worlds:[{id:'w1',name:'My World',entries:Array.isArray(old)&&old.length?old:seed()}]}}
 const world=()=>W.worlds.find(w=>w.id===W.active)||W.worlds[0];
-let S={get entries(){return world().entries},set entries(v){world().entries=v},sel:world().entries[0]?.id||null,view:'codex',q:''},dirty=true,prevView='codex';
+let S={get entries(){return world().entries},set entries(v){world().entries=v},sel:world().entries[0]?.id||null,view:'codex',q:'',edit:false},dirty=true,prevView='codex';
 const ST={colors:{},autoRotate:true,labels:true,float:true};
 try{Object.assign(ST,JSON.parse(localStorage.getItem(SK)))}catch(e){}
 const saveST=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}};
@@ -227,6 +260,7 @@ function renderSheet(){
  const e=get(S.sel),el=$('#sheet');
  if(!e){el.innerHTML='<div class="blank"><h2>Your world starts here</h2><p>Pick an entry on the left, or press + beside any section to create your first race, place, or hero.</p></div>';return}
  const t=T[e.type];
+ if(!S.edit){renderWiki(e);return}
  const fields=t.f.map(([k,l,ty])=>{
   const v=e.f[k]??'';let c;
   if(ty==='text')c=`<input data-k="${k}" value="${esc(v)}" placeholder="Add ${l.toLowerCase()}…">`;
@@ -237,8 +271,36 @@ function renderSheet(){
    c=`<div class="selwrap"><select data-k="${k}"><option value="">None</option>${opts.map(x=>`<option value="${x.id}" ${x.id===v?'selected':''}>${esc(x.name||'Untitled')}</option>`).join('')}<option disabled>──────────</option><option value="__new__">＋ Create new ${T[rt].l.toLowerCase()}…</option></select>${v&&get(v)?`<button class="go" data-go="${v}" title="Open ${esc(get(v).name)}" aria-label="Open linked entry">↗</button>`:''}</div>`}
   return `<label class="fld ${ty==='long'?'wide':''}"><span>${l}</span>${c}</label>`}).join('');
  const cs=conns(e);
- el.innerHTML=`<div class="paper"><div class="head"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${t.l}</span><div class="sp"></div><button class="btn" id="mapgo">Show in Atlas</button><button class="btn danger" id="del">Delete</button></div><input class="title" data-n value="${esc(e.name)}" placeholder="Untitled ${t.l.toLowerCase()}" aria-label="Name"><div class="grid">${fields}<div class="fld wide"><span>Connections</span><div class="chips">${cs.map(chip).join('')||'<em style="color:var(--mut)">Link this entry to others using the fields above.</em>'}</div></div></div></div>`;
+ el.innerHTML=`<div class="paper"><div class="head"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${t.l}</span><div class="sp"></div>${segHtml(true)}<button class="btn" id="mapgo">Show in Atlas</button><button class="btn danger" id="del">Delete</button></div><input class="title" data-n value="${esc(e.name)}" placeholder="Untitled ${t.l.toLowerCase()}" aria-label="Name"><div class="grid">${fields}<div class="fld wide"><span>Connections</span><div class="chips">${cs.map(chip).join('')||'<em style="color:var(--mut)">Link this entry to others using the fields above.</em>'}</div></div></div></div>`;
  el.querySelectorAll('textarea').forEach(grow);
+}
+const segHtml=ed=>`<div class="seg"><button data-mode="read" class="${ed?'':'on'}">Read</button><button data-mode="edit" class="${ed?'on':''}">Edit</button></div>`;
+const TAG={character:'role',location:'kind',item:'rarity',power:'source',faction:'goal',race:'lifespan'};
+const tag=e=>e.f[TAG[e.type]]||'';
+const ini=n=>(n||'?').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const REL={'character.home':'Residents','character.race':'Members of this race','character.faction':'Members','character.power':'Wielders','character.item':'Carried by','location.parent':'Places within','location.ruler':'Rules over','race.homeland':'Peoples of this land','race.power':'Races born with this power','item.owner':'Items owned','item.origin':'Items made here','item.power':'Items carrying this power','faction.base':'Based here','faction.leader':'Leads'};
+function linkify(txt,id){
+ const h=esc(txt),ns=S.entries.filter(x=>x.id!==id&&x.name&&x.name.length>2).sort((a,b)=>b.name.length-a.name.length);
+ if(!ns.length)return h;
+ const by=new Map(ns.map(x=>[esc(x.name),x]));
+ const re=new RegExp('\\b('+[...by.keys()].map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g');
+ return h.replace(re,m=>{const x=by.get(m);return x?`<a class="mn" role="link" tabindex="0" style="--c:${T[x.type].c}" data-nav="${x.id}">${m}</a>`:m});
+}
+function renderWiki(e){
+ const t=T[e.type],ln=t.f.filter(f=>f[2]==='long'&&e.f[f[0]]),
+  facts=t.f.filter(f=>(f[2]==='text'||f[2].startsWith('sel:'))&&e.f[f[0]]),
+  ties=t.f.filter(f=>f[2].startsWith('ref:')&&get(e.f[f[0]])),grp={};
+ S.entries.forEach(x=>refs(x).forEach(([to,k])=>{if(to===e.id)(grp[x.type+'.'+k]??=[]).push(x)}));
+ const relName=key=>{const[ty,k]=key.split('.');return REL[key]||T[ty].p+' · '+T[ty].f.find(f=>f[0]===k)[1]};
+ const toc=[...ln.map(f=>['s-'+f[0],f[1]]),...Object.keys(grp).map(k=>['r-'+k,relName(k)])];
+ const secs=ln.map(([k,l],i)=>`<section id="s-${k}" class="${i?'':'lead'}"><h2>${l}</h2>${String(e.f[k]).split(/\n+/).filter(Boolean).map(p=>`<p>${linkify(p,e.id)}</p>`).join('')}</section>`).join('');
+ const rels=Object.entries(grp).map(([k,a])=>`<section id="r-${k}"><h2>${esc(relName(k))}</h2><div class="rg">${a.map(x=>`<div class="rc" data-nav="${x.id}" style="--c:${T[x.type].c}"><i class="dot"></i><div><b>${esc(x.name||'Untitled')}</b>${tag(x)?`<small>${esc(tag(x))}</small>`:''}</div></div>`).join('')}</div></section>`).join('');
+ $('#sheet').innerHTML=`<div class="wk" style="--c:${t.c}"><header class="hero"><div class="ht"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${t.l}</span><h1>${esc(e.name||'Untitled')}</h1>${tag(e)?`<p class="tg">${esc(tag(e))}</p>`:''}</div><div class="ha">${segHtml(false)}<button class="btn" id="mapgo">Show in Atlas</button><button class="btn danger" id="del">Delete</button></div></header>
+ <div class="cols"><article>${toc.length>1?`<nav class="toc"><span>Contents</span>${toc.map(([id,l])=>`<button data-jump="${id}">${esc(l)}</button>`).join('')}</nav>`:''}${secs}${rels}${!secs&&!rels?`<div class="void"><h2>A blank page, for now</h2><p>Nothing has been written about ${esc(e.name||'this entry')} yet.</p><button class="btn pri" data-mode="edit">Start writing</button></div>`:''}</article>
+ <aside class="info"><div class="ihd">${esc(e.name||'Untitled')}</div><div class="pt"><b>${esc(ini(e.name))}</b></div>${tag(e)?`<div class="cap">${esc(tag(e))}</div>`:''}
+ ${facts.length?`<h3>Quick facts</h3>${facts.map(([k,l])=>`<div class="ir"><span>${l}</span><b>${esc(e.f[k])}</b></div>`).join('')}`:''}
+ ${ties.length?`<h3>Connections</h3>${ties.map(([k,l])=>{const x=get(e.f[k]);return `<div class="ir"><span>${l}</span><b><span class="chip" data-nav="${x.id}" style="--c:${T[x.type].c}"><i class="dot"></i>${esc(x.name)}</span></b></div>`}).join('')}`:''}
+ ${facts.length||ties.length?'':'<p class="none">No facts yet. Switch to Edit to add some.</p>'}</aside></div></div>`;
 }
 const renderAll=()=>{renderSide();renderSheet()};
 
@@ -253,7 +315,7 @@ $('#ov').onclick=e=>{if(e.target.id==='ov')closeDlg(false)};
 $('#q').oninput=e=>{S.q=e.target.value;renderSide()};
 $('#list').onclick=ev=>{
  const a=ev.target.closest('[data-add]'),i=ev.target.closest('.item');
- if(a)askName(a.dataset.add,id=>{S.sel=id;renderAll()});
+ if(a)askName(a.dataset.add,id=>{S.sel=id;S.edit=true;renderAll()});
  else if(i){S.sel=i.dataset.id;renderAll();$('#sheet').scrollTop=0}
 };
 $('#sheet').addEventListener('input',ev=>{
@@ -270,9 +332,11 @@ $('#sheet').addEventListener('change',ev=>{
  else{e.f[k]=t.value;save();renderSheet()}
 });
 $('#sheet').addEventListener('click',ev=>{
- const b=ev.target.closest('button,.chip');if(!b)return;
+ const b=ev.target.closest('button,.chip,.mn,.rc');if(!b)return;
  const id=b.dataset.go||b.dataset.nav;
  if(id){S.sel=id;renderAll();$('#sheet').scrollTop=0}
+ else if(b.dataset.mode){S.edit=b.dataset.mode==='edit';renderSheet()}
+ else if(b.dataset.jump){const t=document.getElementById(b.dataset.jump);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(b.id==='mapgo')setView('map');
  else if(b.id==='del'){
   if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again to delete';setTimeout(()=>{b.classList.remove('arm');b.textContent='Delete'},3000)}

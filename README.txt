@@ -25,13 +25,13 @@ Keep as many separate worlds as you like and switch between them from the menu n
 ### Always up to date
 Loomwright checks for new versions automatically and offers to update with one click. The settings page shows what's new in each release.
 
-## Installing (Windows)
+## Download
 
-1. Go to the [**Releases**](../../releases) page.
-2. Download the latest **Loomwright Setup** file and run it.
-3. Windows may show an "unknown publisher" warning, because the app isn't code-signed yet. Choose **More info**, then **Run anyway**.
+[**⬇ Download Loomwright for Windows**](https://github.com/QuindecimTT/Loomwright/releases/latest/download/Loomwright-Setup.exe)
 
-After that, Loomwright updates itself.
+Run the installer and you're done. Loomwright updates itself from then on.
+
+> Windows may show a blue "unknown publisher" screen the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
 ## Your data
 

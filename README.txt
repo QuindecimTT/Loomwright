@@ -1,16 +1,46 @@
-LOOMWRIGHT - Windows desktop version (auto-updating)
+# Loomwright
 
-PUBLISHING A VERSION (the normal way)
-1. Upload the changed files to github.com/QuindecimTT/Loomwright
-2. Go to Releases > Draft a new release
-3. In "Choose a tag", type a new version such as v0.3.0 and pick "Create new tag"
-4. Click Publish release
-5. Wait about 3-5 minutes (watch the Actions tab). The installer appears
-   in that release automatically.
-Installed copies of Loomwright check for updates when they open.
+**A worldbuilding workshop for writers, game masters, and dreamers.**
 
-BUILDING LOCALLY (optional)
-Install Node.js, then double-click build-windows.bat
-or run-without-installing.bat to try it without installing.
+Loomwright helps you keep every detail of an invented world in one beautiful place: the races that live in it, the people who shape it, the places they call home, and the powers and treasures that connect them all. Then it lets you step back and *see* your world as a living 3D web of ideas.
 
-Your worlds are stored in %APPDATA%\Loomwright and survive updates.
+## What it does
+
+### Codex
+Your world's fact sheets. Create entries for **Races, Characters, Locations, Items, Powers, and Factions**, each with its own set of fields: lifespan, role, alignment, rarity, headquarters, biography, and more.
+
+Fields that refer to other things in your world are smart dropdowns. Choosing a character's race lets you pick from the races you've already made, or **create a new one on the spot** without leaving the page. Every entry also shows its connections, so you can jump from a character to their home city, to the faction they lead, to the sword they carry.
+
+### Atlas
+An interactive 3D map of your world. Every entry becomes a glowing node, and every link between them becomes a line. Drag to orbit, scroll to zoom, and click any node to see its details and everything connected to it. Hide whole categories to focus on what matters.
+
+### Multiple worlds
+Keep as many separate worlds as you like and switch between them from the menu next to the Loomwright name.
+
+### Made to look good
+- Polished **dark and light themes** (or follow your system setting)
+- Change the **color of each section**, and the matching nodes in the Atlas, to suit your taste
+- Preferences for Atlas rotation, node labels, and floating motion
+
+### Always up to date
+Loomwright checks for new versions automatically and offers to update with one click. The settings page shows what's new in each release.
+
+## Installing (Windows)
+
+1. Go to the [**Releases**](../../releases) page.
+2. Download the latest **Loomwright Setup** file and run it.
+3. Windows may show an "unknown publisher" warning, because the app isn't code-signed yet. Choose **More info**, then **Run anyway**.
+
+After that, Loomwright updates itself.
+
+## Your data
+
+Your worlds are saved automatically on your own computer. Nothing is uploaded anywhere, and no account is needed.
+
+## Coming soon
+
+Exporting and importing worlds for backups and sharing is on the way, along with many more ideas for entries, the Atlas, and writing tools.
+
+---
+
+*Loomwright is an early version and is growing quickly.*

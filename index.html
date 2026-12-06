@@ -193,16 +193,16 @@ article section.lead p:first-of-type{font:500 24px/1.5 "Cormorant Garamond",Geor
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}
 #lbimg{max-width:92vw;max-height:90vh;border-radius:12px;box-shadow:var(--sh)}
 .tcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
-.tc{display:flex;flex-direction:column;gap:5px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);position:relative}
+.tc{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);position:relative}
 .tc.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
 .tc:not(.lock):hover{border-color:var(--acc)}.tc.lock{cursor:not-allowed}
 .tc b{font-weight:600}.tc small{color:var(--mut);font-size:12.5px}
-.pv{height:62px;border-radius:9px;background:var(--a);position:relative;overflow:hidden;border:1px solid rgba(128,128,128,.28)}
+.pv{display:block;flex:none;width:100%;height:62px;border-radius:9px;background:var(--a);position:relative;overflow:hidden;border:1px solid rgba(128,128,128,.28)}
 .pv::before{content:"";position:absolute;left:8px;top:8px;right:34px;bottom:8px;border-radius:6px;background:var(--b)}
 .pv::after{content:"";position:absolute;right:9px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
 .tc.lock .pv{animation:glow 3.2s ease-in-out infinite}
 @keyframes glow{50%{filter:brightness(1.3)}}
-.lk{position:absolute;top:16px;right:16px;font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.65);color:#f3d58a;border:1px solid rgba(243,213,138,.5)}
+.lk{align-self:flex-start;margin-top:3px;font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.65);color:#f3d58a;border:1px solid rgba(243,213,138,.5)}
 .gt{font:700 24px "Cormorant Garamond",Georgia,serif;margin:20px 0 2px;display:flex;align-items:center;gap:9px}.gm{color:#e0b64f}
 .gtm{color:var(--acc);min-height:1.4em;margin:0!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -522,7 +522,8 @@ menu.onclick=ev=>{
 const THEMES=[['system','System','Follows your device','linear-gradient(90deg,#080d15 50%,#e6ecf2 50%)','#162132','#62e0c6'],['light','Light','Clean daylight','#e6ecf2','#f9fbfd','#1c7c8f'],['dark','Dark','Deep midnight','#080d15','#0f1723','#62e0c6']];
 const PREM=[['Ember Court','Black glass and living embers','#150b08','#2a1610','#ff7a3d'],['Moonlit Glade','Mossy greens, drifting fireflies','#07140f','#10261c','#9be37a'],['Inkwell Archive','Sepia vellum, quill-ink accents','#e9dcc3','#f6ecd6','#7a3b1e'],['Neon Rift','Electric night, humming glow','#0a0716','#17102e','#ff3da8'],['Starforged','Deep space, orbiting icons','#04060f','#0c1226','#7aa2ff']];
 const LOG=[
- ['0.4.0',['Wiki-style entry pages: a Read mode with an infobox, contents bar and automatic name links, and an Edit mode','Fields that link to other entries now accept several choices: many items, factions, powers and more','Add images to any entry: a portrait plus a gallery','New Theme section with System, Light and Dark, and a preview of Gilded Thread premium themes','New fields: age, born, status, population, history and more']],
+ ['0.4.1',['Theme previews now display correctly in the Windows app','The “Gilded Thread” labels sit below each preview instead of covering its colors','The Windows installer has a fixed name, so one download link always works','Windows build scripts now work when run as administrator']],
+ ['0.4.0',['Wiki-style entry pages with a Read mode and an Edit mode, a banner, a contents bar and an infobox with portrait, quick facts and connections','Names you mention in your writing become clickable links to those entries automatically','Each page lists what points back to it, such as the residents of a city or the members of a faction','Fields that link to other entries now accept several choices: many items, factions, powers and more, each shown as a chip you can remove','Add images to any entry by dragging, pasting or choosing files; the first becomes the portrait and the rest form a gallery','New Theme section with System, Light and Dark, and a first look at Gilded Thread premium themes','New fields: age, born, status, also known as, personality, population, founded, history and a notes and trivia section']],
  ['0.3.0',['Settings page, opened with the atom button in the top corner','World switcher: keep several worlds and jump between them','Change the color of each section and its Atlas nodes','Update checker and these release notes','Atlas preferences: rotation, name labels and floating motion','Export and import buttons (coming soon)']],
  ['0.2.2',['Dropdown lists now match the dark and light themes','Larger section headers in the Codex sidebar']],
  ['0.2.0',['Automatic updates through GitHub','Atlas names stay in sync with their nodes']],

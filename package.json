@@ -1,0 +1,23 @@
+{
+  "name": "loomwright",
+  "version": "0.2.0",
+  "description": "Worldbuilding codex and 3D atlas",
+  "main": "main.js",
+  "author": "QuindecimTT",
+  "scripts": {
+    "postinstall": "node copy-three.js",
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": { "electron-updater": "^6.3.9" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8", "three": "0.128.0" },
+  "build": {
+    "appId": "com.loomwright.app",
+    "productName": "Loomwright",
+    "files": ["index.html", "main.js", "three.min.js"],
+    "win": { "target": ["nsis"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "publish": { "provider": "github", "owner": "QuindecimTT", "repo": "Loomwright", "releaseType": "release" }
+  }
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Loomwright · wiki page preview</title>
+<title>Loomwright</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -175,7 +175,37 @@ article section.lead p:first-of-type{font:500 24px/1.5 "Cormorant Garamond",Geor
 .none{padding:14px 16px;margin:0;color:var(--mut);font-size:14px}
 @media (max-width:1000px){.cols{grid-template-columns:1fr}.info{order:-1}}
 @media (max-width:820px){.bt{display:none}.wbtn{max-width:140px}.top{gap:8px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.multi{display:flex;flex-direction:column;gap:8px}
+.chip .x{border:0;background:none;color:var(--mut);padding:0 0 0 2px;font-size:17px;line-height:1}.chip .x:hover{color:#e5586e}
+.ir>b{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.th{position:relative;width:112px;height:112px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:5px;right:5px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;line-height:1}
+.th .mk{right:auto;left:5px}
+.th em{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:11px;text-align:center;background:rgba(0,0,0,.58);color:#fff;padding:2px}
+.addimg{width:112px;height:112px;border-radius:12px;border:1.5px dashed var(--line);background:none;color:var(--mut);display:grid;place-items:center;font-size:26px;align-content:center}
+.addimg small{font-size:12px}.addimg:hover{border-color:var(--acc);color:var(--acc)}
+#imgdrop.over{border-color:var(--acc);background:var(--accs)}
+.hintx{color:var(--mut);font-size:12.5px}
+.pt{overflow:hidden}.pt img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}
+#lbimg{max-width:92vw;max-height:90vh;border-radius:12px;box-shadow:var(--sh)}
+.tcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.tc{display:flex;flex-direction:column;gap:5px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);position:relative}
+.tc.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.tc:not(.lock):hover{border-color:var(--acc)}.tc.lock{cursor:not-allowed}
+.tc b{font-weight:600}.tc small{color:var(--mut);font-size:12.5px}
+.pv{height:62px;border-radius:9px;background:var(--a);position:relative;overflow:hidden;border:1px solid rgba(128,128,128,.28)}
+.pv::before{content:"";position:absolute;left:8px;top:8px;right:34px;bottom:8px;border-radius:6px;background:var(--b)}
+.pv::after{content:"";position:absolute;right:9px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.tc.lock .pv{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.3)}}
+.lk{position:absolute;top:16px;right:16px;font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.65);color:#f3d58a;border:1px solid rgba(243,213,138,.5)}
+.gt{font:700 24px "Cormorant Garamond",Georgia,serif;margin:20px 0 2px;display:flex;align-items:center;gap:9px}.gm{color:#e0b64f}
+.gtm{color:var(--acc);min-height:1.4em;margin:0!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -199,9 +229,10 @@ article section.lead p:first-of-type{font:500 24px/1.5 "Cormorant Garamond",Geor
  </section>
  <section class="view" id="settings"><div class="set" id="setpage"></div></section>
 </main>
+<div class="ov" id="lb"><img id="lbimg" alt=""></div>
 <div class="ov" id="ov"><div class="dlg"><h2 id="dt"></h2><input id="dn" autocomplete="off"><div class="row"><button class="btn" id="dx">Cancel</button><button class="btn pri" id="dc">Create</button></div></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -243,7 +274,9 @@ const get=id=>S.entries.find(e=>e.id===id);
 const save=()=>{dirty=true;try{localStorage.setItem(WK,JSON.stringify(W))}catch(e){}};
 const uid=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const mk=(type,name)=>{const e=E(uid(),type,name,{});S.entries.push(e);save();return e};
-const refs=e=>T[e.type].f.filter(([k,,t])=>t.startsWith('ref:')&&e.f[k]&&get(e.f[k])).map(([k])=>[e.f[k],k]);
+const vals=(e,k)=>{const v=e.f[k];return Array.isArray(v)?v:v?[v]:[]};
+const refs=e=>T[e.type].f.filter(f=>f[2].startsWith('ref:')).flatMap(([k])=>vals(e,k).filter(id=>get(id)).map(id=>[id,k]));
+function addRef(e,k,id){const a=vals(e,k).slice();if(!a.includes(id))a.push(id);e.f[k]=a;save()}
 const back=id=>S.entries.filter(e=>refs(e).some(r=>r[0]===id));
 const conns=e=>[...new Set([...refs(e).map(r=>r[0]),...back(e.id).map(b=>b.id)])].map(get).filter(Boolean);
 const chip=x=>`<span class="chip" style="--c:${T[x.type].c}" data-nav="${x.id}"><i class="dot"></i>${esc(x.name||'Untitled')}</span>`;
@@ -267,12 +300,12 @@ function renderSheet(){
   else if(ty==='long')c=`<textarea data-k="${k}" placeholder="Write here…">${esc(v)}</textarea>`;
   else if(ty.startsWith('sel:'))c=`<div class="selwrap"><select data-k="${k}"><option value="">Choose…</option>${ty.slice(4).split(',').map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></div>`;
   else{const rt=ty.slice(4);
-   const opts=S.entries.filter(x=>x.type===rt&&x.id!==e.id).sort((a,b)=>a.name.localeCompare(b.name));
-   c=`<div class="selwrap"><select data-k="${k}"><option value="">None</option>${opts.map(x=>`<option value="${x.id}" ${x.id===v?'selected':''}>${esc(x.name||'Untitled')}</option>`).join('')}<option disabled>──────────</option><option value="__new__">＋ Create new ${T[rt].l.toLowerCase()}…</option></select>${v&&get(v)?`<button class="go" data-go="${v}" title="Open ${esc(get(v).name)}" aria-label="Open linked entry">↗</button>`:''}</div>`}
-  return `<label class="fld ${ty==='long'?'wide':''}"><span>${l}</span>${c}</label>`}).join('');
+   const cur=vals(e,k),opts=S.entries.filter(x=>x.type===rt&&x.id!==e.id&&!cur.includes(x.id)).sort((a,b)=>a.name.localeCompare(b.name));
+   c=`<div class="multi"><div class="chips">${cur.map(get).filter(Boolean).map(x=>`<span class="chip" style="--c:${T[x.type].c}"><i class="dot"></i>${esc(x.name||'Untitled')}<button class="x" data-rm="${k}|${x.id}" aria-label="Remove">×</button></span>`).join('')}</div><div class="selwrap"><select data-k="${k}" data-add><option value="">Add ${l.toLowerCase()}…</option>${opts.map(x=>`<option value="${x.id}">${esc(x.name||'Untitled')}</option>`).join('')}<option disabled>──────────</option><option value="__new__">＋ Create new ${T[rt].l.toLowerCase()}…</option></select></div></div>`}
+  const w=ty.startsWith('ref:')?'div':'label';return `<${w} class="fld ${ty==='long'?'wide':''}"><span>${l}</span>${c}</${w}>`}).join('');
  const cs=conns(e);
- el.innerHTML=`<div class="paper"><div class="head"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${t.l}</span><div class="sp"></div>${segHtml(true)}<button class="btn" id="mapgo">Show in Atlas</button><button class="btn danger" id="del">Delete</button></div><input class="title" data-n value="${esc(e.name)}" placeholder="Untitled ${t.l.toLowerCase()}" aria-label="Name"><div class="grid">${fields}<div class="fld wide"><span>Connections</span><div class="chips">${cs.map(chip).join('')||'<em style="color:var(--mut)">Link this entry to others using the fields above.</em>'}</div></div></div></div>`;
- el.querySelectorAll('textarea').forEach(grow);
+ el.innerHTML=`<div class="paper"><div class="head"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${t.l}</span><div class="sp"></div>${segHtml(true)}<button class="btn" id="mapgo">Show in Atlas</button><button class="btn danger" id="del">Delete</button></div><input class="title" data-n value="${esc(e.name)}" placeholder="Untitled ${t.l.toLowerCase()}" aria-label="Name"><div class="grid">${imgBox(e)}${fields}<div class="fld wide"><span>Connections</span><div class="chips">${cs.map(chip).join('')||'<em style="color:var(--mut)">Link this entry to others using the fields above.</em>'}</div></div></div></div>`;
+ el.querySelectorAll('textarea').forEach(grow);hydrate(el);
 }
 const segHtml=ed=>`<div class="seg"><button data-mode="read" class="${ed?'':'on'}">Read</button><button data-mode="edit" class="${ed?'on':''}">Edit</button></div>`;
 const TAG={character:'role',location:'kind',item:'rarity',power:'source',faction:'goal',race:'lifespan'};
@@ -289,18 +322,18 @@ function linkify(txt,id){
 function renderWiki(e){
  const t=T[e.type],ln=t.f.filter(f=>f[2]==='long'&&e.f[f[0]]),
   facts=t.f.filter(f=>(f[2]==='text'||f[2].startsWith('sel:'))&&e.f[f[0]]),
-  ties=t.f.filter(f=>f[2].startsWith('ref:')&&get(e.f[f[0]])),grp={};
+  ties=t.f.filter(f=>f[2].startsWith('ref:')&&vals(e,f[0]).some(get)),grp={};
  S.entries.forEach(x=>refs(x).forEach(([to,k])=>{if(to===e.id)(grp[x.type+'.'+k]??=[]).push(x)}));
  const relName=key=>{const[ty,k]=key.split('.');return REL[key]||T[ty].p+' · '+T[ty].f.find(f=>f[0]===k)[1]};
- const toc=[...ln.map(f=>['s-'+f[0],f[1]]),...Object.keys(grp).map(k=>['r-'+k,relName(k)])];
+ const imgs=e.imgs||[],gal=`<section id="s-gallery"><h2>Gallery</h2><div class="gal">${imgs.map(id=>`<img data-img="${esc(id)}" alt="">`).join('')}</div></section>`,toc=[...ln.map(f=>['s-'+f[0],f[1]]),...(imgs.length>1?[['s-gallery','Gallery']]:[]),...Object.keys(grp).map(k=>['r-'+k,relName(k)])];
  const secs=ln.map(([k,l],i)=>`<section id="s-${k}" class="${i?'':'lead'}"><h2>${l}</h2>${String(e.f[k]).split(/\n+/).filter(Boolean).map(p=>`<p>${linkify(p,e.id)}</p>`).join('')}</section>`).join('');
  const rels=Object.entries(grp).map(([k,a])=>`<section id="r-${k}"><h2>${esc(relName(k))}</h2><div class="rg">${a.map(x=>`<div class="rc" data-nav="${x.id}" style="--c:${T[x.type].c}"><i class="dot"></i><div><b>${esc(x.name||'Untitled')}</b>${tag(x)?`<small>${esc(tag(x))}</small>`:''}</div></div>`).join('')}</div></section>`).join('');
  $('#sheet').innerHTML=`<div class="wk" style="--c:${t.c}"><header class="hero"><div class="ht"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${t.l}</span><h1>${esc(e.name||'Untitled')}</h1>${tag(e)?`<p class="tg">${esc(tag(e))}</p>`:''}</div><div class="ha">${segHtml(false)}<button class="btn" id="mapgo">Show in Atlas</button><button class="btn danger" id="del">Delete</button></div></header>
- <div class="cols"><article>${toc.length>1?`<nav class="toc"><span>Contents</span>${toc.map(([id,l])=>`<button data-jump="${id}">${esc(l)}</button>`).join('')}</nav>`:''}${secs}${rels}${!secs&&!rels?`<div class="void"><h2>A blank page, for now</h2><p>Nothing has been written about ${esc(e.name||'this entry')} yet.</p><button class="btn pri" data-mode="edit">Start writing</button></div>`:''}</article>
- <aside class="info"><div class="ihd">${esc(e.name||'Untitled')}</div><div class="pt"><b>${esc(ini(e.name))}</b></div>${tag(e)?`<div class="cap">${esc(tag(e))}</div>`:''}
+ <div class="cols"><article>${toc.length>1?`<nav class="toc"><span>Contents</span>${toc.map(([id,l])=>`<button data-jump="${id}">${esc(l)}</button>`).join('')}</nav>`:''}${secs}${imgs.length>1?gal:''}${rels}${!secs&&!rels&&imgs.length<2?`<div class="void"><h2>A blank page, for now</h2><p>Nothing has been written about ${esc(e.name||'this entry')} yet.</p><button class="btn pri" data-mode="edit">Start writing</button></div>`:''}</article>
+ <aside class="info"><div class="ihd">${esc(e.name||'Untitled')}</div><div class="pt">${imgs[0]?`<img data-img="${esc(imgs[0])}" alt="">`:`<b>${esc(ini(e.name))}</b>`}</div>${tag(e)?`<div class="cap">${esc(tag(e))}</div>`:''}
  ${facts.length?`<h3>Quick facts</h3>${facts.map(([k,l])=>`<div class="ir"><span>${l}</span><b>${esc(e.f[k])}</b></div>`).join('')}`:''}
- ${ties.length?`<h3>Connections</h3>${ties.map(([k,l])=>{const x=get(e.f[k]);return `<div class="ir"><span>${l}</span><b><span class="chip" data-nav="${x.id}" style="--c:${T[x.type].c}"><i class="dot"></i>${esc(x.name)}</span></b></div>`}).join('')}`:''}
- ${facts.length||ties.length?'':'<p class="none">No facts yet. Switch to Edit to add some.</p>'}</aside></div></div>`;
+ ${ties.length?`<h3>Connections</h3>${ties.map(([k,l])=>`<div class="ir"><span>${l}</span><b>${vals(e,k).map(get).filter(Boolean).map(x=>`<span class="chip" data-nav="${x.id}" style="--c:${T[x.type].c}"><i class="dot"></i>${esc(x.name)}</span>`).join('')}</b></div>`).join('')}`:''}
+ ${facts.length||ties.length?'':'<p class="none">No facts yet. Switch to Edit to add some.</p>'}</aside></div></div>`;hydrate($('#sheet'));
 }
 const renderAll=()=>{renderSide();renderSheet()};
 
@@ -328,8 +361,8 @@ $('#sheet').addEventListener('input',ev=>{
 $('#sheet').addEventListener('change',ev=>{
  const t=ev.target;if(t.tagName!=='SELECT')return;
  const e=get(S.sel),k=t.dataset.k;
- if(t.value==='__new__'){const rt=e&&T[e.type].f.find(f=>f[0]===k)[2].slice(4);askName(rt,id=>{e.f[k]=id;save();renderAll()},()=>{t.value=e.f[k]||''})}
- else{e.f[k]=t.value;save();renderSheet()}
+ if(t.value==='__new__'){const rt=e&&T[e.type].f.find(f=>f[0]===k)[2].slice(4);askName(rt,id=>{addRef(e,k,id);renderAll()},()=>{t.value=''})}
+ else if(t.dataset.add!==undefined){if(t.value)addRef(e,k,t.value);renderSheet()}else{e.f[k]=t.value;save();renderSheet()}
 });
 $('#sheet').addEventListener('click',ev=>{
  const b=ev.target.closest('button,.chip,.mn,.rc');if(!b)return;
@@ -337,10 +370,14 @@ $('#sheet').addEventListener('click',ev=>{
  if(id){S.sel=id;renderAll();$('#sheet').scrollTop=0}
  else if(b.dataset.mode){S.edit=b.dataset.mode==='edit';renderSheet()}
  else if(b.dataset.jump){const t=document.getElementById(b.dataset.jump);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(b.dataset.rm){const[k,rid]=b.dataset.rm.split('|'),e=get(S.sel);e.f[k]=vals(e,k).filter(x=>x!==rid);save();renderSheet()}
+ else if(b.id==='addimg')$('#imgfile').click();
+ else if(b.dataset.rmimg!==undefined){const e=get(S.sel),x=e.imgs.splice(+b.dataset.rmimg,1)[0];x&&!x.startsWith('http')&&IDB.del(x).catch(()=>{});save();renderSheet()}
+ else if(b.dataset.cover!==undefined){const e=get(S.sel);e.imgs.unshift(...e.imgs.splice(+b.dataset.cover,1));save();renderSheet()}
  else if(b.id==='mapgo')setView('map');
  else if(b.id==='del'){
   if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again to delete';setTimeout(()=>{b.classList.remove('arm');b.textContent='Delete'},3000)}
-  else{const d=S.sel;S.entries=S.entries.filter(e=>e.id!==d);S.entries.forEach(e=>{for(const k in e.f)if(e.f[k]===d)e.f[k]=''});S.sel=S.entries[0]?.id||null;save();renderAll()}
+  else{const d=S.sel;(get(d).imgs||[]).forEach(i=>i.startsWith('http')||IDB.del(i).catch(()=>{}));S.entries=S.entries.filter(e=>e.id!==d);S.entries.forEach(e=>{for(const k in e.f){if(Array.isArray(e.f[k]))e.f[k]=e.f[k].filter(x=>x!==d);else if(e.f[k]===d)e.f[k]=''}});S.sel=S.entries[0]?.id||null;save();renderAll()}
  }
 });
 
@@ -416,7 +453,7 @@ function focus(){
 function card(){
  const e=get(S.sel),c=$('#card');
  if(!e||!nodes.has(e.id)){c.classList.remove('on');return}
- const t=T[e.type],rows=t.f.filter(([k,,ty])=>e.f[k]&&ty!=='long').map(([k,l,ty])=>`<div class="r"><span>${l}</span><b>${esc(ty.startsWith('ref:')?(get(e.f[k])||{}).name||'—':e.f[k])}</b></div>`).join('');
+ const t=T[e.type],rows=t.f.filter(([k,,ty])=>ty!=='long'&&(ty.startsWith('ref:')?vals(e,k).some(get):e.f[k])).map(([k,l,ty])=>`<div class="r"><span>${l}</span><b>${esc(ty.startsWith('ref:')?vals(e,k).map(get).filter(Boolean).map(x=>x.name).join(', '):e.f[k])}</b></div>`).join('');
  const lf=t.f.find(f=>f[2]==='long'),tx=lf&&e.f[lf[0]]?e.f[lf[0]]:'';
  c.innerHTML=`<span class="badge" style="--c:${t.c}"><i class="dot"></i>${t.l}</span><h2>${esc(e.name)}</h2>${rows}${tx?`<p class="bl">${esc(tx.length>170?tx.slice(0,170)+'…':tx)}</p>`:''}<h4>Connected to</h4><div class="chips">${conns(e).map(chip).join('')||'<em style="color:var(--mut)">No links yet</em>'}</div><button class="btn pri" data-open="${e.id}">Open in Codex</button>`;
  c.classList.add('on');
@@ -482,7 +519,10 @@ menu.onclick=ev=>{
 };
 
 /* ---------- Settings ---------- */
+const THEMES=[['system','System','Follows your device','linear-gradient(90deg,#080d15 50%,#e6ecf2 50%)','#162132','#62e0c6'],['light','Light','Clean daylight','#e6ecf2','#f9fbfd','#1c7c8f'],['dark','Dark','Deep midnight','#080d15','#0f1723','#62e0c6']];
+const PREM=[['Ember Court','Black glass and living embers','#150b08','#2a1610','#ff7a3d'],['Moonlit Glade','Mossy greens, drifting fireflies','#07140f','#10261c','#9be37a'],['Inkwell Archive','Sepia vellum, quill-ink accents','#e9dcc3','#f6ecd6','#7a3b1e'],['Neon Rift','Electric night, humming glow','#0a0716','#17102e','#ff3da8'],['Starforged','Deep space, orbiting icons','#04060f','#0c1226','#7aa2ff']];
 const LOG=[
+ ['0.4.0',['Wiki-style entry pages: a Read mode with an infobox, contents bar and automatic name links, and an Edit mode','Fields that link to other entries now accept several choices: many items, factions, powers and more','Add images to any entry: a portrait plus a gallery','New Theme section with System, Light and Dark, and a preview of Gilded Thread premium themes','New fields: age, born, status, population, history and more']],
  ['0.3.0',['Settings page, opened with the atom button in the top corner','World switcher: keep several worlds and jump between them','Change the color of each section and its Atlas nodes','Update checker and these release notes','Atlas preferences: rotation, name labels and floating motion','Export and import buttons (coming soon)']],
  ['0.2.2',['Dropdown lists now match the dark and light themes','Larger section headers in the Codex sidebar']],
  ['0.2.0',['Automatic updates through GitHub','Atlas names stay in sync with their nodes']],
@@ -498,6 +538,7 @@ if(LW){
 function renderSettings(){
  const w=world(),web=!LW,cur=LOG.find(l=>l[0]===APPV)||LOG[0],rest=LOG.filter(l=>l!==cur),ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
  let t0='system';try{t0=localStorage.getItem('lw.theme')||'system'}catch(e){}
+ const tcard=(k,n,d,a,b,c,pre)=>`<button class="tc ${pre?'lock':(t0===k?'on':'')}" ${pre?'data-premium="1"':`data-theme-set="${k}"`}><span class="pv" style="--a:${a};--b:${b};--c:${c}"></span><b>${n}</b><small>${d}</small>${pre?'<em class="lk">Gilded Thread</em>':''}</button>`;
  const tg=(k,l)=>`<label class="row2"><span>${l}</span><input class="sw" type="checkbox" data-pref="${k}" ${ST[k]?'checked':''}></label>`;
  $('#setpage').innerHTML=`<h1>Settings</h1>
  <section class="sec"><h2>Updates</h2><div class="row2"><span><b>${web?'Web version':'Loomwright '+(APPV||'')}</b><br><small id="updmsg"></small></span><button class="btn pri" id="updbtn" ${web?'disabled':''}>Check for updates</button></div></section>
@@ -506,7 +547,8 @@ function renderSettings(){
  <section class="sec"><h2>World</h2><p>${esc(w.name)} · ${w.entries.length} ${w.entries.length===1?'entry':'entries'}</p>
   <div class="row2"><span>Export this world<br><small>Save a backup file to keep or share</small></span><span class="soon" style="flex:none">Coming soon</span><button class="btn" disabled>Export</button></div>
   <div class="row2"><span>Import a world<br><small>Add a world from a backup file</small></span><span class="soon" style="flex:none">Coming soon</span><button class="btn" disabled>Import</button></div></section>
- <section class="sec"><h2>Preferences</h2><div class="row2"><span>Theme</span><div class="seg">${[['system','System'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-theme-set="${k}" class="${t0===k?'on':''}">${l}</button>`).join('')}</div></div>${tg('autoRotate','Slowly rotate the Atlas when idle')}${tg('labels','Show names beside Atlas nodes')}${tg('float','Gentle floating motion')}</section>`;
+ <section class="sec"><h2>Theme</h2><p>Choose how Loomwright looks.</p><div class="tcs">${THEMES.map(x=>tcard(...x)).join('')}</div><h3 class="gt"><span class="gm">✦</span>Gilded Thread<span class="soon">Coming soon</span></h3><p>Premium themes that transform the whole program, with bold new palettes and animated icons.</p><div class="tcs">${PREM.map(x=>tcard(x[0],x[0],x[1],x[2],x[3],x[4],true)).join('')}</div><p id="gtmsg" class="gtm"></p></section>
+ <section class="sec"><h2>Preferences</h2>${tg('autoRotate','Slowly rotate the Atlas when idle')}${tg('labels','Show names beside Atlas nodes')}${tg('float','Gentle floating motion')}</section>`;
  if(web)upd.msg='The web version is always up to date.';
  paintUpd();
 }
@@ -514,10 +556,38 @@ $('#setpage').addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;
  if(b.id==='updbtn'&&LW){if(b.dataset.act==='restart')LW.restart();else{upd.msg=UM.checking;paintUpd();LW.check()}}
  else if(b.id==='rescol'){ST.colors={};paint();saveST();dirty=true;renderSettings()}
+ else if(b.dataset.premium){const m=$('#gtmsg');if(m)m.textContent='Gilded Thread themes are coming soon. They will unlock right here.'}
  else if(b.dataset.themeSet)setTheme(b.dataset.themeSet);
 });
 $('#setpage').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.col){ST.colors[t.dataset.col]=t.value;paint();saveST();dirty=true;t.closest('.row2').style.setProperty('--c',t.value)}});
 $('#setpage').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.pref){ST[t.dataset.pref]=t.checked;saveST()}});
+
+/* ---------- Images (stored in IndexedDB, resized to keep them small) ---------- */
+const IDB=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('loomwright-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('i');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ const run=(m,f)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('i',m),q=f(t.objectStore('i'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)}));
+ return{put:(k,v)=>run('readwrite',s=>s.put(v,k)),get:k=>run('readonly',s=>s.get(k)),del:k=>run('readwrite',s=>s.delete(k))}})();
+const IMG=new Map();
+async function hydrate(root){for(const im of root.querySelectorAll('img[data-img]')){const id=im.dataset.img;if(id.startsWith('http')){im.src=id;continue}
+ if(!IMG.has(id)){try{const v=await IDB.get(id);if(!v)continue;IMG.set(id,URL.createObjectURL(v))}catch(x){continue}}im.src=IMG.get(id)}}
+const shrink=f=>new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const r=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/webp',.86)};im.onerror=()=>res(f);im.src=u});
+async function addImages(files,e){
+ for(const f of files){if(!f.type.startsWith('image/'))continue;const id='img'+uid();try{await IDB.put(id,await shrink(f))}catch(x){continue}(e.imgs=e.imgs||[]).push(id)}
+ save();if(S.view==='codex')renderSheet();
+}
+const imgBox=e=>`<div class="fld wide" id="imgdrop"><span>Images <small>(the first one is the portrait)</small></span><div class="thumbs">${(e.imgs||[]).map((id,i)=>`<div class="th"><img data-img="${esc(id)}" alt=""><button data-rmimg="${i}" title="Remove" aria-label="Remove image">×</button>${i?`<button class="mk" data-cover="${i}" title="Make portrait" aria-label="Make portrait">★</button>`:'<em>Portrait</em>'}</div>`).join('')}<button class="addimg" id="addimg">＋<small>Add images</small></button></div><small class="hintx">Drag images here, paste with Ctrl+V, or choose files.</small><input type="file" id="imgfile" accept="image/*" multiple hidden></div>`;
+$('#sheet').addEventListener('change',ev=>{const t=ev.target;if(t.id==='imgfile'){const e=get(S.sel),f=[...t.files];t.value='';if(e)addImages(f,e)}});
+$('#sheet').addEventListener('dragover',ev=>{const d=S.edit&&ev.target.closest('#imgdrop');if(d){ev.preventDefault();d.classList.add('over')}});
+$('#sheet').addEventListener('dragleave',ev=>{const d=ev.target.closest('#imgdrop');d&&d.classList.remove('over')});
+$('#sheet').addEventListener('drop',async ev=>{
+ const d=S.edit&&ev.target.closest('#imgdrop');if(!d)return;ev.preventDefault();d.classList.remove('over');
+ const e=get(S.sel),fs=[...ev.dataTransfer.files];if(!e)return;if(fs.length)return addImages(fs,e);
+ const u=(ev.dataTransfer.getData('text/uri-list')||'').split('\n')[0].trim();
+ if(/^https?:/.test(u)){try{const b=await (await fetch(u)).blob();addImages([b],e)}catch(x){(e.imgs=e.imgs||[]).push(u);save();renderSheet()}}
+});
+document.addEventListener('paste',ev=>{if(S.view!=='codex'||!S.edit)return;const fs=[...(ev.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/')),e=get(S.sel);if(fs.length&&e){ev.preventDefault();addImages(fs,e)}});
+$('#sheet').addEventListener('click',ev=>{const im=ev.target.closest('.gal img,.pt img');if(im&&im.src){$('#lbimg').src=im.src;$('#lb').classList.add('on')}});
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
 renderWorlds();
 renderAll();
 </script>

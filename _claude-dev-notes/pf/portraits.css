@@ -1,0 +1,13 @@
+/* ---------- Portraits styles ---------- */
+.pfbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}.pfbar .icq{flex:1;min-width:200px;margin:0}
+.pfts{display:flex;gap:6px}.pft{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:hsl(var(--h) var(--s) 46%);padding:0}
+.pft.on{border-color:var(--tx);box-shadow:0 0 0 2px var(--acc)}.pft:hover{border-color:var(--tx)}
+.pfscroll{max-height:56vh}
+.pfgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.pfc{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 4px 6px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--tx)}
+.pfc small{font-size:12px;line-height:1.15;color:var(--mut);text-align:center}
+.pfi{display:block;width:84px;height:84px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 0%,transparent);transition:box-shadow .15s}
+.pfi svg{display:block;width:100%;height:100%}
+.pfc:hover{border-color:var(--acc)}.pfc:hover .pfi,.pfc.on .pfi{box-shadow:0 0 0 2px var(--acc)}.pfc.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel2))}
+.addimg.pfb{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.addimg.pfb .ic{width:26px;height:26px}
+/* ---------- /Portraits styles ---------- */

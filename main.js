@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog, ipcMain } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
 const path = require('path');
 const { autoUpdater } = require('electron-updater');
 
@@ -17,6 +17,14 @@ function createWindow() {
   // Show the version in the title bar so you can confirm updates landed.
   win.on('page-title-updated', e => e.preventDefault());
   win.setTitle('Loomwright ' + app.getVersion());
+  // Web links written inside Chronicles open in the normal browser, never inside the app window.
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^(https?:|mailto:)/i.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e, url) => {
+    if (!/^file:/i.test(url)) { e.preventDefault(); if (/^(https?:|mailto:)/i.test(url)) shell.openExternal(url); }
+  });
   win.loadFile('index.html');
 }
 

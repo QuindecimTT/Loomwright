@@ -14,7 +14,7 @@ working files from earlier chats.
   simply, no jargon.
 - Claude should upload changes to GitHub itself (push to `main`).
 - Version rule (from the owner): the next minor update is 0.8.x and the next
-  major update is 0.9.x. Current: **0.9.1**. Before that 0.9.0 (The Loom update) and 0.8.2
+  major update is 0.9.x. Current: **0.9.2** (entry type creator + browse pages). Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
   (it was once mislabelled "8.2.0" on GitHub; that title should read 0.8.2).
   Always write versions as 0.x.y, tag `v0.x.y`. Next: 0.9.2 (fixes) or 0.10.0.
 - Release notes for work not yet released are queued in
@@ -87,6 +87,13 @@ auto-updates from GitHub Releases.
   `python3 scripts/resplice_lm.py`. Icon list: edit `CATS` in
   `scripts/mkicons.py`, run `python3 scripts/mkicons.py` (needs the Font
   Awesome package at `/opt/npm-tools/node_modules/@fortawesome/fontawesome-free`).
+- `ty/types.js`, `ty/types.css`: entry types. Holds the four kinds (`ARCH`:
+  Being, Place, Thing, Anything), the detail catalogue (`CAT`), the creator
+  (`typeEditor`, `saveTE`, `delType`, `restoreType`) and the browse-a-type page
+  (`renderType`; `S.view==='type'`, `S.tk` = type id). Edit, then
+  `python3 scripts/resplice_ty.py`. Custom types are stored in `world().types`
+  as `{id,l,p,c,f:[[key,label,type]],arch}`. In the catalogue, `ref:@character`
+  style markers are turned into real type ids when a type is saved.
 - Each re-splice adds one blank line to `index.html`. Harmless.
 - Small changes can simply be made directly in `index.html`. If you do, update
   the matching source file here, or the next re-splice will undo your change.

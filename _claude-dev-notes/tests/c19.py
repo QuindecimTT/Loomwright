@@ -14,6 +14,7 @@ async def main():
         await pg.click('.tabs button[data-v="codex"]');await pg.wait_for_timeout(300)
         # new type dialog: one name field
         await pg.click('[data-newtype]');await pg.wait_for_timeout(300)
+        await pg.click('.arb[data-arch="misc"]');await pg.wait_for_timeout(300)
         chk('only one name box',await pg.locator('#te-l').count()==1 and await pg.locator('#te-p').count()==0)
         await pg.click('[data-tesave]');await pg.wait_for_timeout(100)
         chk('empty name is refused',(await pg.inner_text('#te-err')).strip()!='')

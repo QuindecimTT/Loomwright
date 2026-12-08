@@ -1,0 +1,111 @@
+import asyncio
+from playwright.async_api import async_playwright
+ok=True
+def chk(n,c,extra=''):
+    global ok
+    print('PASS' if c else 'FAIL',n,extra if not c else '')
+    if not c: ok=False
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch()
+        pg=await (await b.new_context(viewport={'width':1440,'height':1000},color_scheme='dark')).new_page()
+        errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.goto('http://localhost:8766/page.html');await pg.wait_for_timeout(600)
+        await pg.click('.tabs button[data-v="codex"]');await pg.wait_for_timeout(300)
+        # ---- creator ----
+        await pg.click('[data-newtype]');await pg.wait_for_timeout(300)
+        chk('four kinds offered',await pg.locator('.arb').count()==4)
+        names=await pg.evaluate("[...document.querySelectorAll('.arb b')].map(x=>x.textContent)")
+        chk('kind names',names==['Being','Place','Thing','Anything'],str(names))
+        await pg.screenshot(path='c20_kinds.png')
+        await pg.click('.arb[data-arch="place"]');await pg.wait_for_timeout(300)
+        chk('place defaults ticked',await pg.evaluate("document.querySelector('[data-tpick=founded]').checked&&document.querySelector('[data-tpick=ruler]').checked&&!document.querySelector('[data-tpick=destroyed]').checked"))
+        chk('being details are under More',await pg.evaluate("!!document.querySelector('.tmore [data-tpick=born]')"))
+        await pg.fill('#te-q','wars');await pg.wait_for_timeout(100)
+        chk('detail search narrows list',await pg.evaluate("[...document.querySelectorAll('#te-g .tgi')].filter(x=>!x.hidden).length")<=3)
+        await pg.fill('#te-q','')
+        await pg.fill('#te-l','Planets');await pg.check('[data-tpick=destroyed]')
+        await pg.screenshot(path='c20_editor.png')
+        await pg.click('[data-tesave]');await pg.wait_for_timeout(700)
+        pid=await pg.evaluate("Object.keys(T).find(k=>T[k].p==='Planets')")
+        info=await pg.evaluate(f"(()=>{{const t=world().types.find(x=>x.id==='{pid}');return{{arch:t.arch,l:t.l,p:t.p,keys:t.f.map(f=>f[0]),ruler:t.f.find(f=>f[0]==='ruler'),parent:t.f.find(f=>f[0]==='parent'),tic:world().tic['{pid}']}}}})()")
+        chk('saved as place',info['arch']=='place' and info['l']=='Planets' and info['p']=='Planets',str(info))
+        chk('has place details, not being details','founded' in info['keys'] and 'destroyed' in info['keys'] and 'born' not in info['keys'],str(info['keys']))
+        chk('ruler links to characters',info['ruler'][2]=='ref:character',str(info['ruler']))
+        chk('part-of links to itself',info['parent'][2]=='ref:'+pid,str(info['parent']))
+        chk('type icon set',bool(info['tic']))
+        chk('place Kind is a choice list',(await pg.evaluate(f"world().types.find(x=>x.id==='{pid}').f.find(f=>f[0]==='kind').slice(1).join('|')")).startswith('Kind|sel:'))
+        chk('lands on its (empty) page',await pg.evaluate("S.view==='type'&&S.tk==='"+pid+"'")and await pg.locator('.tpe').count()==1)
+        await pg.screenshot(path='c20_empty.png')
+        # make an entry in it
+        await pg.click(f'#loomsheet [data-lnew="{pid}"]');await pg.wait_for_timeout(300)
+        await pg.fill('#dn','Verdane');await pg.keyboard.press('Enter');await pg.wait_for_timeout(500)
+        chk('entry created in new type',await pg.evaluate("live().some(e=>e.type==='"+pid+"'&&e.name==='Verdane')"))
+        # misc + being + thing
+        for arch,name in [('misc','Wars'),('character','Deities'),('thing','Ships')]:
+            await pg.click('[data-newtype]');await pg.wait_for_timeout(200)
+            await pg.click(f'.arb[data-arch="{arch}"]');await pg.wait_for_timeout(200)
+            await pg.fill('#te-l',name);await pg.click('[data-tesave]');await pg.wait_for_timeout(500)
+        d=await pg.evaluate("""(()=>{const o={};world().types.forEach(t=>o[t.p]={n:t.f.length,keys:t.f.map(f=>f[0]),arch:t.arch,t:t.f});return o})()""")
+        chk('Anything carries every detail',d['Wars']['n']>=70,str(d['Wars']['n']))
+        dt=dict((f[0],f[2]) for f in d['Deities']['t'])
+        chk('Being: born, died, race link',('born' in dt and 'died' in dt and dt['race']=='ref:race'))
+        chk('Being: parents link to its own kind',dt['parents'].startswith('ref:t'))
+        st=dict((f[0],f[2]) for f in d['Ships']['t'])
+        chk('Thing: crafted by, owned by',st['crafter']=='ref:character' and st['owner']=='ref:character' and 'born' not in st)
+        # edit built-in: add a detail
+        await pg.click('#list [data-tedit="item"]',force=True);await pg.wait_for_timeout(300)
+        chk('built-in editor shows locked details',await pg.locator('.tlk span').count()>=5)
+        chk('built-in details are not offered again',await pg.locator('.tgi [data-tpick=rarity]').count()==0)
+        await pg.check('[data-tpick=crafter]',force=True);await pg.click('[data-tesave]');await pg.wait_for_timeout(500)
+        chk('extra detail added to Items',await pg.evaluate("T.item.f.some(f=>f[0]==='crafter')"))
+        # reopen custom type, change nothing, details persist
+        await pg.evaluate(f"typeEditor('{pid}')");await pg.wait_for_timeout(300)
+        chk('reopening keeps ticks',await pg.evaluate("document.querySelector('[data-tpick=destroyed]').checked&&document.querySelector('[data-tpick=founded]').checked"))
+        await pg.click('[data-tesave]');await pg.wait_for_timeout(300)
+        # ---- browse page ----
+        await pg.evaluate("setView('codex')");await pg.wait_for_timeout(200)
+        await pg.click('#list [data-tview="character"]');await pg.wait_for_timeout(1200)
+        chk('heading opens its page',await pg.evaluate("S.view==='type'&&S.tk==='character'")and await pg.locator('.tpc').count()==7)
+        chk('Codex tab stays lit',await pg.evaluate("document.querySelector('.tabs button.on').dataset.v")=='codex')
+        chk('letter strip for a long list',await pg.locator('.tpaz button').count()>=4)
+        await pg.screenshot(path='c20_cards.png')
+        await pg.fill('#tpq','lyra');await pg.wait_for_timeout(200)
+        chk('search filters cards',await pg.locator('.tpc').count()==1)
+        await pg.fill('#tpq','');await pg.wait_for_timeout(200)
+        await pg.select_option('[data-tvs]','za');await pg.wait_for_timeout(300)
+        first=await pg.evaluate("document.querySelector('.tpc h3').textContent")
+        chk('sort Z to A',first=='Torvald Ironmantle',first)
+        await pg.click('[data-tvl="list"]');await pg.wait_for_timeout(500);await pg.screenshot(path='c20_list.png')
+        chk('list layout',await pg.evaluate("document.querySelector('.tpg').dataset.l")=='list')
+        await pg.click('[data-tvl="wall"]');await pg.wait_for_timeout(500);await pg.screenshot(path='c20_wall.png')
+        await pg.click('[data-tvl="cards"]');await pg.wait_for_timeout(300)
+        await pg.click('.tpc >> nth=0');await pg.wait_for_timeout(500)
+        chk('clicking a card opens the entry',await pg.evaluate("S.view==='codex'&&!!get(S.sel)"))
+        await pg.click('#list [data-tview="location"]');await pg.wait_for_timeout(400)
+        await pg.click('[data-tvsurp]');await pg.wait_for_timeout(400)
+        chk('Surprise me opens an entry',await pg.evaluate("S.view==='codex'&&get(S.sel).type==='location'"))
+        # loom links to the page
+        await pg.evaluate("setView('loom')");await pg.wait_for_timeout(300)
+        await pg.click('.lmtn[data-lopen="item"]');await pg.wait_for_timeout(400)
+        chk('Loom type name opens page',await pg.evaluate("S.view==='type'&&S.tk==='item'"))
+        # edit from the page, delete type from the page returns home
+        await pg.click('[data-tvedit]');await pg.wait_for_timeout(300)
+        chk('Edit details opens the editor',await pg.locator('#te-q').count()==1)
+        await pg.click('[data-mclose]')
+        # custom type page + delete from it
+        await pg.evaluate(f"S.tk='{pid}';setView('type')");await pg.wait_for_timeout(500)
+        await pg.screenshot(path='c20_planets.png')
+        await pg.click('[data-tvedit]');await pg.wait_for_timeout(300)
+        await pg.click('[data-tedel]');await pg.click('[data-tedel]');await pg.wait_for_timeout(600)
+        chk('deleting the open type returns to The Loom',await pg.evaluate("S.view==='loom'&&!T['"+pid+"']"))
+        # themes + empty world
+        for th in ['gilded','ember','neon']:
+            await pg.evaluate(f"setTheme('{th}')");await pg.evaluate("S.tk='character';setView('type')");await pg.wait_for_timeout(500)
+            await pg.screenshot(path=f'c20_theme_{th}.png')
+        # reload keeps types
+        await pg.reload();await pg.wait_for_timeout(600)
+        chk('custom types survive reload',await pg.evaluate("Object.values(T).filter(t=>t.custom).length")==3)
+        print('errs',errs);print('ALL OK' if ok and not errs else 'SOME FAILED')
+        await b.close()
+asyncio.run(main())

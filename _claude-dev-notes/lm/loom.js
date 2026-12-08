@@ -34,7 +34,7 @@ function renderLoom(fresh){
  }
  const cards=stats.map(([k,t,n])=>{
   const list=es.filter(e=>e.type===k).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  return `<div class="gl lmtc" style="--c:${t.c}"><h3><span class="lmti">${icon(tIcon(k))}</span>${esc(t.p)}<b>${n}</b>${S.player?'':`<button type="button" class="add" data-lnew="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button>`}</h3>${list.slice(0,6).map(e=>`<div class="lmte" data-nav="${e.id}" tabindex="0" role="link">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="none">Nothing here yet</p>'}${n>6?`<button type="button" class="tj" data-lopen="${k}">See all ${n} ${esc(t.p.toLowerCase())} →</button>`:''}</div>`}).join('');
+  return `<div class="gl lmtc" style="--c:${t.c}"><h3><span class="lmti">${icon(tIcon(k))}</span><button type="button" class="lmtn" data-lopen="${k}" title="See every ${esc(t.p.toLowerCase())}">${esc(t.p)}</button><b>${n}</b>${S.player?'':`<button type="button" class="add" data-lnew="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button>`}</h3>${list.slice(0,6).map(e=>`<div class="lmte" data-nav="${e.id}" tabindex="0" role="link">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="none">Nothing here yet</p>'}${n>6?`<button type="button" class="tj" data-lopen="${k}">See all ${n} ${esc(t.p.toLowerCase())} →</button>`:''}</div>`}).join('');
  art+=sec('lm-codex','The Codex',`<div class="lmtg">${cards}</div>`);
  if(L.imgs.length||ed)art+=sec('lm-gal','Gallery',ed
   ?`<div class="thumbs">${L.imgs.map((id,i)=>`<div class="th"><img data-img="${esc(id)}" alt=""><button type="button" data-lrmimg="${i}" aria-label="Remove image">×</button></div>`).join('')}<button type="button" class="addimg" data-laddimg>＋<small>Add images</small></button></div><input type="file" id="lmfile" accept="image/*" multiple hidden>`
@@ -91,7 +91,7 @@ async function loomSetCover(f){if(!f)return;const id=await chAddImg(f);if(!id)re
   if(b.dataset.lstart!==undefined){S.le=true;renderLoom();const h=sh.querySelector('.cee');h&&h.focus();return}
   if(b.dataset.lplayer!==undefined){togglePlayer();return}
   if(b.dataset.lnew){askName(b.dataset.lnew,id=>{S.sel=id;S.edit=true;S.newTab=true;setView('codex')});return}
-  if(b.dataset.lopen){const f=live().filter(e=>e.type===b.dataset.lopen).sort((a,c)=>(a.name||'').localeCompare(c.name||''))[0];if(f)S.sel=f.id;setView('codex');return}
+  if(b.dataset.lopen){S.tk=b.dataset.lopen;S.tpq='';setView('type');return}
   if(b.dataset.jump){const x=document.getElementById(b.dataset.jump);x&&x.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.laddimg!==undefined){$('#lmfile').click();return}
   if(b.dataset.lcover!==undefined){$('#lmcov').click();return}

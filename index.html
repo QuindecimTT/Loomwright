@@ -641,6 +641,103 @@ html[data-theme="leather"] .tc.on{border-color:#dcbd72;box-shadow:0 0 0 3px rgba
 html.calm *,html.calm *::before,html.calm *::after{transition:none!important;animation:none!important}
 html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .opt small{display:block;color:var(--mut);font-weight:400;line-height:1.45;margin-top:2px;max-width:46em}.opt b{font-weight:600}.sbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stmsg{color:var(--mut);font-size:var(--f-meta);margin:6px 2px 0}
+/* ---------- Entry type styles ---------- */
+/* creator */
+.mbox .arc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 4px}
+.arb{position:relative;text-align:left;display:flex;flex-direction:column;gap:5px;padding:16px 16px 15px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),var(--panel2);color:var(--tx);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.arb:hover,.arb:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 12px 30px color-mix(in srgb,var(--c) 26%,transparent)}
+.arb .ari{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 26%,transparent);color:var(--c);margin-bottom:4px}
+.arb .ari .ic{width:22px;height:22px}
+.arb b{font:700 24px/1.05 "Cormorant Garamond",Georgia,serif}
+.arb em{font-style:normal;color:var(--tx);font-size:14px;line-height:1.4}
+.arb small{color:var(--c);font-size:12.5px}
+.arb i{font-style:normal;color:var(--mut);font-size:12.5px}
+.mbox .tnh{display:grid;grid-template-columns:1fr 56px auto;gap:10px;align-items:center;margin:4px 0 12px}
+.mbox .tnh #te-l{font-size:18px;padding:10px 12px}
+.mbox .tnh input[type=color]{padding:2px;height:42px}
+.tka{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--tx);cursor:pointer;text-align:left}
+.tka .ic{width:20px;height:20px;color:var(--c)}.tka span{display:flex;flex-direction:column;line-height:1.15}.tka small{color:var(--mut);font-size:11.5px}
+.tlk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;color:var(--mut);font-size:var(--f-meta)}
+.tlk b{margin-right:4px;color:var(--tx)}.tlk span{padding:2px 9px;border:1px solid var(--line);border-radius:99px}
+.tbar2{position:sticky;top:-22px;z-index:2;display:flex;gap:12px;align-items:center;padding:10px 0;margin-top:2px;background:linear-gradient(var(--panel) 75%,transparent)}
+.mbox .tbar2 input{flex:1;width:auto;border-radius:99px;padding:9px 16px}.ten{color:var(--mut);font-size:var(--f-meta);white-space:nowrap}
+.tg{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:0 0 10px;background:color-mix(in srgb,var(--panel2) 70%,transparent)}
+.tg[hidden],.tgi[hidden]{display:none}
+.tg header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tg header b{font:700 18px "Cormorant Garamond",Georgia,serif}
+.tgb{border:0;background:none;color:var(--acc);font-size:12.5px;padding:3px 7px;border-radius:7px;cursor:pointer}.tgb:hover{background:var(--accs)}
+.tgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 12px}
+.tgi{display:flex;align-items:baseline;gap:9px;padding:5px 6px;border-radius:8px;cursor:pointer;line-height:1.3}
+.tgi:hover{background:var(--accs)}
+.mbox .tgi input[type=checkbox]{flex:none;width:17px;height:17px;min-width:17px;padding:0;margin:0;border-radius:5px;accent-color:var(--acc);transform:translateY(3px);cursor:pointer}
+.tgi span{flex:1;min-width:0;font-size:14.5px}.tgi small{color:var(--mut);font-size:11.5px;white-space:nowrap}
+.tmore{margin:4px 0 10px}.tmore>summary{cursor:pointer;padding:9px 4px;color:var(--acc);font-weight:600;list-style:none}
+.tmore>summary::-webkit-details-marker{display:none}.tmore>summary::before{content:"▸ ";display:inline-block;transition:transform .2s}.tmore[open]>summary::before{transform:rotate(90deg)}
+.tmore>summary small{color:var(--mut);font-weight:400;margin-left:6px}
+.tnone{color:var(--mut)}
+.tcust{font:700 20px "Cormorant Garamond",Georgia,serif;margin:16px 0 4px}
+@media (max-width:640px){.mbox .arc{grid-template-columns:1fr}.mbox .tnh{grid-template-columns:1fr 56px}.mbox .tka{grid-column:1/-1}}
+/* sidebar heading is a link to the whole type */
+.grp h3 .gname{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.grp h3 .gname:hover,.grp h3 .gname.on{color:var(--c)}.grp h3 .gname:hover{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 55%,transparent);text-underline-offset:4px}
+/* the browse page */
+.tp .tph{position:relative;overflow:hidden;border-radius:28px;padding:clamp(24px,4vw,52px);margin:8px 0 18px;display:flex;align-items:center;gap:clamp(18px,3vw,38px);border:1px solid color-mix(in srgb,var(--c) 42%,var(--line));background:radial-gradient(120% 150% at 0% 0%,color-mix(in srgb,var(--c) 40%,transparent),transparent 62%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--c) 22%,transparent),transparent 65%),var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tp .tpwm{position:absolute;right:-30px;top:-46px;width:min(340px,48%);aspect-ratio:1;color:var(--c);opacity:.09;transform:rotate(-14deg);pointer-events:none}.tp .tpwm .ic{width:100%;height:100%}
+.tp .tpo{position:relative;flex:none;width:clamp(84px,11vw,124px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 24%,color-mix(in srgb,var(--c) 62%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000));box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 16%,transparent),0 0 70px color-mix(in srgb,var(--c) 55%,transparent);animation:tpfloat 6s ease-in-out infinite}
+.tp .tpo .ic{width:46%;height:46%;filter:drop-shadow(0 3px 10px rgba(0,0,0,.3))}
+.tp .tpo::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);animation:tpspin 40s linear infinite}
+.tp .tpo::after{content:"";position:absolute;inset:-32px;border-radius:50%;border:1px dotted color-mix(in srgb,var(--c) 38%,transparent);animation:tpspin 70s linear infinite reverse}
+.tp .tpx{position:relative;min-width:0}
+.tp .tpx h1{font:700 clamp(38px,6vw,72px)/1 "Cormorant Garamond",Georgia,serif;margin:6px 0 8px;letter-spacing:.005em}
+.tp .tpx p{margin:0;color:var(--mut);font-size:clamp(14px,1.3vw,16px)}
+.tp .lmk{color:var(--c)}
+.tp .tpbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.tp .tpbar input[type=search]{flex:1 1 220px;width:auto;max-width:340px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:9px 16px}
+.tp .tpbar select{width:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--tx)}
+.tp .tpaz{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
+.tp .tpaz button{min-width:30px;height:30px;padding:0 6px;border-radius:9px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:none;color:var(--c);font:600 13px Figtree,sans-serif;cursor:pointer}
+.tp .tpaz button:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
+.tpg{display:grid;gap:18px;padding-bottom:40px}
+.tpg[data-l=cards]{grid-template-columns:repeat(auto-fill,minmax(216px,1fr))}
+.tpc{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid color-mix(in srgb,var(--c) 34%,var(--line));background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.tpc:hover,.tpc:focus-visible{border-color:var(--c);box-shadow:0 20px 46px color-mix(in srgb,var(--c) 30%,transparent);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.tpc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.2),transparent 62%);transition:opacity .25s}.tpc:hover::after{opacity:1}
+.tpm{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 90% at 25% 15%,color-mix(in srgb,var(--c) 65%,transparent),color-mix(in srgb,var(--c) 14%,transparent))}
+.tpm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.tpc:hover .tpm img{transform:scale(1.08)}
+.tpmi{color:#fff;display:grid;place-items:center;filter:drop-shadow(0 4px 14px rgba(0,0,0,.28))}.tpmi .ic{width:54px;height:54px}.tpmi b{font:700 50px "Cormorant Garamond",Georgia,serif}
+.tpbd{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--c);color:var(--c);font-style:normal}.tpbd .ic{width:15px;height:15px}
+.tpt{padding:13px 15px 4px;min-width:0;flex:1}
+.tpt h3{font:700 23px/1.1 "Cormorant Garamond",Georgia,serif;margin:0;overflow-wrap:anywhere}
+.tpt p{margin:3px 0 0;color:var(--c);font-size:13.5px}
+.tpf{margin:9px 0 0;display:grid;gap:3px}.tpf div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.tpf dt{color:var(--mut);white-space:nowrap}.tpf dd{margin:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpc footer{display:flex;justify-content:space-between;gap:8px;padding:10px 15px 13px;color:var(--mut);font-size:12px}
+.tpc footer .tps{color:var(--c)}
+.tpg.in .tpc{animation:tpin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*38ms)}
+/* list layout */
+.tpg[data-l=list]{grid-template-columns:1fr;gap:8px}
+.tpg[data-l=list] .tpc{flex-direction:row;align-items:center;border-radius:16px}
+.tpg[data-l=list] .tpc:hover{transform:translateX(4px)}
+.tpg[data-l=list] .tpm{flex:none;width:62px;aspect-ratio:1;margin:8px;border-radius:13px}.tpg[data-l=list] .tpmi .ic{width:26px;height:26px}.tpg[data-l=list] .tpmi b{font-size:26px}.tpg[data-l=list] .tpbd{display:none}
+.tpg[data-l=list] .tpt{padding:8px 6px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.tpg[data-l=list] .tpt p{margin:0}
+.tpg[data-l=list] .tpf{margin:0;display:flex;gap:16px}.tpg[data-l=list] .tpf div{gap:6px}
+.tpg[data-l=list] .tpc footer{padding:0 16px;flex-direction:column;align-items:flex-end;gap:2px}
+/* wall layout */
+.tpg[data-l=wall]{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.tpg[data-l=wall] .tpc{border-radius:16px;aspect-ratio:1}
+.tpg[data-l=wall] .tpm{position:absolute;inset:0;aspect-ratio:auto;place-items:start center;padding-top:15%}.tpg[data-l=wall] .tpmi b{font-size:42px}.tpg[data-l=wall] .tpmi .ic{width:44px;height:44px}
+.tpg[data-l=wall] .tpt{position:absolute;left:0;right:0;bottom:0;padding:26px 11px 10px;background:linear-gradient(transparent,rgba(5,8,20,.82));color:#fff}
+.tpg[data-l=wall] .tpt h3{font-size:19px}.tpg[data-l=wall] .tpt p{color:rgba(255,255,255,.75);font-size:12px}
+.tpg[data-l=wall] .tpf,.tpg[data-l=wall] .tpc footer,.tpg[data-l=wall] .tpbd{display:none}
+/* empty */
+.tpe{text-align:center;padding:56px 20px 80px;color:var(--mut)}
+.tpe>span{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;margin-bottom:10px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent)}.tpe>span .ic{width:38px;height:38px}
+.tpe h2{font:700 28px "Cormorant Garamond",Georgia,serif;color:var(--tx);margin:4px 0}
+@keyframes tpin{from{opacity:0;transform:translateY(28px) scale(.93)}}
+@keyframes tpfloat{50%{transform:translateY(-7px)}}
+@keyframes tpspin{to{transform:rotate(360deg)}}
+@media (max-width:700px){.tp .tph{flex-direction:column;align-items:flex-start}.tpg[data-l=list] .tpt{flex-direction:column;gap:2px}}
+/* ---------- /Entry type styles ---------- */
 /* ---------- The Loom styles ---------- */
 .ic{width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-.125em}
 .item .dot{margin:0 3.5px}
@@ -709,6 +806,7 @@ html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!im
 .grp h3 .gic{flex:none;width:28px;height:28px;padding:0;border-radius:9px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);display:inline-grid;place-items:center;cursor:pointer;transition:transform .18s,background .18s}
 .grp h3 .gic .ic{width:15px;height:15px}
 .grp h3 button.gic:hover{background:color-mix(in srgb,var(--c) 30%,transparent);transform:scale(1.08)}
+.lmtc h3 .lmtn{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}.lmtc h3 .lmtn:hover{color:var(--c);text-decoration:underline;text-underline-offset:4px}
 /* ---------- /The Loom styles ---------- */
 </style>
 </head>
@@ -1350,7 +1448,7 @@ function renderSide(){
  const q=S.q.toLowerCase();
  $('#list').innerHTML=Object.entries(T).map(([k,t])=>{
   const es=live().filter(e=>e.type===k&&matchQ(e,q)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  return `<div class="grp" style="--c:${t.c}"><h3><span>${S.player?`<i class="gic">${icon(tIcon(k))}</i>`:`<button type="button" class="gic" data-ticon="${k}" title="Change the icon for ${esc(t.p.toLowerCase())}" aria-label="Change the icon for ${esc(t.p.toLowerCase())}">${icon(tIcon(k))}</button>`}${esc(t.p)}<b>${es.length}</b></span>${S.player?'':`<div class="hb"><button type="button" class="add more" data-tedit="${k}" title="Edit or delete ${esc(t.p.toLowerCase())}" aria-label="Edit or delete ${esc(t.p.toLowerCase())}">⋯</button><button class="add" data-add="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button></div>`}</h3>${es.map(e=>`<div class="item ${e.id===S.sel&&S.view!=='loom'?'on':''}" data-id="${e.id}">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="empty">Nothing here yet</p>'}</div>`}).join('')+(S.player?'':'<button class="newt" data-newtype>＋ New entry type…</button>');
+  return `<div class="grp" style="--c:${t.c}"><h3><span>${S.player?`<i class="gic">${icon(tIcon(k))}</i>`:`<button type="button" class="gic" data-ticon="${k}" title="Change the icon for ${esc(t.p.toLowerCase())}" aria-label="Change the icon for ${esc(t.p.toLowerCase())}">${icon(tIcon(k))}</button>`}<button type="button" class="gname${S.view==='type'&&S.tk===k?' on':''}" data-tview="${k}" title="See every ${esc(t.p.toLowerCase())} at once">${esc(t.p)}<b>${es.length}</b></button></span>${S.player?'':`<div class="hb"><button type="button" class="add more" data-tedit="${k}" title="Edit or delete ${esc(t.p.toLowerCase())}" aria-label="Edit or delete ${esc(t.p.toLowerCase())}">⋯</button><button class="add" data-add="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button></div>`}</h3>${es.map(e=>`<div class="item ${e.id===S.sel&&S.view!=='loom'&&S.view!=='type'?'on':''}" data-id="${e.id}">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="empty">Nothing here yet</p>'}</div>`}).join('')+(S.player?'':'<button class="newt" data-newtype>＋ New entry type…</button>');
 }
 const gmb=(e,k)=>`<button type="button" class="gmb ${e.sec&&e.sec[k]?'on':''}" data-gm="${k}" title="GM-only content is hidden in Player view and in exports">GM only</button>`;
 function renderSheet(){
@@ -1379,7 +1477,7 @@ function renderSheet(){
 }
 const segHtml=ed=>`<div class="seg"><button data-mode="read" class="${ed?'':'on'}">Read</button><button data-mode="edit" class="${ed?'on':''}">Edit</button></div>`;
 const TAG={character:'role',location:'kind',item:'rarity',power:'source',faction:'goal',race:'lifespan'};
-const tag=e=>{const k=TAG[e.type]||((T[e.type].f.find(f=>f[2]==='text'||f[2].startsWith('sel:'))||[])[0]);return k&&e.f[k]||''};
+const tag=e=>{const k=TAG[e.type]||(['role','kind','rarity','goal'].find(x=>T[e.type].f.some(y=>y[0]===x&&y[2]!=='ref:'+e.type)))||((T[e.type].f.find(f=>f[2]==='text'||f[2].startsWith('sel:'))||[])[0]);return k&&e.f[k]||''};
 const ini=n=>(n||'?').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const REL={'character.home':'Residents','character.race':'Members of this race','character.faction':'Members','character.power':'Wielders','character.item':'Carried by','location.parent':'Places within','location.ruler':'Rules over','race.homeland':'Peoples of this land','race.power':'Races born with this power','item.owner':'Items owned','item.origin':'Items made here','item.power':'Items carrying this power','faction.base':'Based here','faction.leader':'Leads','character.parents':'Children','character.partners':'Partners','character.superior':'Direct reports','faction.parent':'Sub-organizations'};
 const WL=/\[\[([^\]\n|]{1,80})(?:\|([^\]\n]{1,80}))?\]\]/g;
@@ -1495,7 +1593,7 @@ function renderSplit(){
  if(!e){S.split=null;$('#sheet2').innerHTML='';return}
  renderWiki(e,$('#sheet2'),true);
 }
-const renderAll=()=>{syncTabs();renderTabs();renderSide();renderSheet();renderSplit()};
+const renderAll=()=>{syncTabs();renderTabs();renderSide();renderSheet();renderSplit();if(S.view==='type')renderType()};
 function go(id,ev){ev=ev||{};
  if(ev.shiftKey&&S.view==='codex'&&id!==S.sel&&window.innerWidth>1000){S.split=id;renderAll();return}
  if(ev.ctrlKey||ev.metaKey)S.newTab=true;S.sel=id;renderAll();$('#sheet').scrollTop=0}
@@ -1510,14 +1608,15 @@ $('#ov').onclick=e=>{if(e.target.id==='ov')closeDlg(false)};
 
 $('#q').oninput=e=>{S.q=e.target.value;renderSide()};
 $('#list').onclick=ev=>{
- const a=ev.target.closest('[data-add]'),i=ev.target.closest('.item'),ti=ev.target.closest('[data-ticon]'),te=ev.target.closest('[data-tedit]');
+ const a=ev.target.closest('[data-add]'),i=ev.target.closest('.item'),ti=ev.target.closest('[data-ticon]'),te=ev.target.closest('[data-tedit]'),tv=ev.target.closest('[data-tview]');
  if(ev.target.closest('[data-newtype]'))typeEditor();
+ else if(tv){if(S.tk!==tv.dataset.tview)S.tpq='';S.tk=tv.dataset.tview;setView('type')}
  else if(te)typeEditor(te.dataset.tedit);
  else if(ti)pickTypeIcon(ti.dataset.ticon);
- else if(a)askName(a.dataset.add,id=>{S.sel=id;S.edit=true;S.view==='loom'?setView('codex'):renderAll()});
- else if(i){if(S.view==='loom')openEntry(i.dataset.id,ev);else go(i.dataset.id,ev)}
+ else if(a)askName(a.dataset.add,id=>{S.sel=id;S.edit=true;S.view==='loom'||S.view==='type'?setView('codex'):renderAll()});
+ else if(i){if(S.view==='loom'||S.view==='type')openEntry(i.dataset.id,ev);else go(i.dataset.id,ev)}
 };
-$('#list').addEventListener('auxclick',ev=>{const i=ev.target.closest('.item');if(i&&ev.button===1){ev.preventDefault();if(S.view==='loom')openEntry(i.dataset.id,{ctrlKey:true});else go(i.dataset.id,{ctrlKey:true})}});
+$('#list').addEventListener('auxclick',ev=>{const i=ev.target.closest('.item');if(i&&ev.button===1){ev.preventDefault();if(S.view==='loom'||S.view==='type')openEntry(i.dataset.id,{ctrlKey:true});else go(i.dataset.id,{ctrlKey:true})}});
 $('#sheet').addEventListener('input',ev=>{
  const t=ev.target,e=get(S.sel);if(!e)return;snap(e);
  if(t.dataset.n!==undefined){e.name=t.value;renderSide();renderTabs()}
@@ -1704,9 +1803,9 @@ function showMap(){if(!R&&!initMap())return false;resize();return true}
 
 /* ---------- Shell ---------- */
 function setView(v){
- chFlush();const from=S.view;if(v!=='settings'&&v!=='multi')prevView=v;S.view=v;$('#wbtn').classList.toggle('on',v==='multi');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- ['codex','map','timeline','trees','settings','multi'].forEach(id=>$('#'+id).classList.toggle('on',v===id||(id==='codex'&&v==='loom')));$('#codex').classList.toggle('lmode',v==='loom');$('#setbtn').classList.toggle('on',v==='settings');
- if(v==='multi')mvOpen(from);else if(v==='loom'){renderSide();renderLoom(true)}else if(v==='codex'){renderAll();sceneSync($('#sheet'))}else if(v==='settings')renderSettings();else if(v==='timeline')renderTimeline();else if(v==='trees'){if(S.tr.keep)S.tr.keep=false;else if(S.tr.mode==='family')S.tr.focus=null;S.tr.anim=true;renderTrees()}else if(showMap()){legend();renderAF();if(!dirty)focus()}
+ chFlush();const from=S.view;if(v!=='settings'&&v!=='multi')prevView=v;S.view=v;$('#wbtn').classList.toggle('on',v==='multi');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='type'?'codex':v)));
+ ['codex','map','timeline','trees','settings','multi'].forEach(id=>$('#'+id).classList.toggle('on',v===id||(id==='codex'&&(v==='loom'||v==='type'))));$('#codex').classList.toggle('lmode',v==='loom'||v==='type');$('#setbtn').classList.toggle('on',v==='settings');
+ if(v==='multi')mvOpen(from);else if(v==='loom'){renderSide();renderLoom(true)}else if(v==='type'){renderSide();renderType(true)}else if(v==='codex'){renderAll();sceneSync($('#sheet'))}else if(v==='settings')renderSettings();else if(v==='timeline')renderTimeline();else if(v==='trees'){if(S.tr.keep)S.tr.keep=false;else if(S.tr.mode==='family')S.tr.focus=null;S.tr.anim=true;renderTrees()}else if(showMap()){legend();renderAF();if(!dirty)focus()}
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function setTheme(t){if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;try{localStorage.setItem('lw.theme',t)}catch(e){}$('#theme').textContent=isDark()?'☀':'☾';themeScene();themeFx();if(S.view==='settings')renderSettings()}
@@ -1726,7 +1825,7 @@ $('#setbtn').onclick=()=>setView(S.view==='settings'?prevView:'settings');
 /* ---------- Worlds ---------- */
 const wbtn=$('#wbtn');
 function renderWorlds(){$('#wname').textContent=world().name;wbtn.title='Open the Multiverse (now in '+world().name+')'}
-function switchWorld(id,stay){W.active=id;applyTypes();S.sel=world().entries[0]?.id||null;S.tabs=[];S.at=-1;S.split=null;S.tr.focus=null;S.tr.org='';S.tl.hid=new Set();AF.hideRel=new Set();AF.group='none';AF.q='';AF.depth=0;S.q='';$('#q').value='';pos.clear();save();renderWorlds();renderAll();S.le=false;if(S.view==='loom')renderLoom(true);if(!stay&&S.view!=='codex'&&S.view!=='loom')setView(S.view==='multi'?'loom':S.view)}
+function switchWorld(id,stay){W.active=id;applyTypes();S.sel=world().entries[0]?.id||null;S.tabs=[];S.at=-1;S.split=null;S.tr.focus=null;S.tr.org='';S.tl.hid=new Set();AF.hideRel=new Set();AF.group='none';AF.q='';AF.depth=0;S.q='';$('#q').value='';pos.clear();save();renderWorlds();renderAll();S.le=false;S.tk=null;S.tpq='';if(S.view==='type')setView('loom');if(S.view==='loom')renderLoom(true);if(!stay&&S.view!=='codex'&&S.view!=='loom')setView(S.view==='multi'?'loom':S.view)}
 wbtn.onclick=()=>setView(S.view==='multi'?(prevView||'codex'):'multi');
 /* ---------- Multiverse ---------- */
 const RM0=matchMedia('(prefers-reduced-motion:reduce)').matches;let RM=RM0||!!ST.calm;
@@ -1935,6 +2034,7 @@ function mvFrame(ts){
 const THEMES=[['system','System','Follows your device','linear-gradient(90deg,#080d15 50%,#e6ecf2 50%)','#162132','#62e0c6'],['light','Light','Clean daylight','#e6ecf2','#f9fbfd','#1c7c8f'],['dark','Dark','Deep midnight','#080d15','#0f1723','#62e0c6']];
 const PREM=[['leather','Gilded Tome','Red leather, gold filigree, hand stitching','linear-gradient(160deg,#7a1f2e,#35090f)','#4c161c','#e5bb58'],['ember','Ember Court','Black glass and living embers','linear-gradient(180deg,#150b08,#6a2a0e)','#22120d','#ff8a4a'],['glade','Moonlit Glade','Mossy greens, drifting fireflies','linear-gradient(180deg,#07140f,#1b5a36)','#112519','#9be37a'],['inkwell','Inkwell Archive','Sepia vellum, quill-ink accents','linear-gradient(180deg,#d8c196,#efe3c8)','#f6ecd6','#8a3f1c'],['neon','Neon Rift','Electric night, humming glow','linear-gradient(180deg,#0a0716,#6a1388)','#170f33','#ff3da8'],['starforged','Starforged','Deep space, orbiting rings','linear-gradient(180deg,#04060f,#2a479a)','#0f1830','#7aa2ff']];
 const LOG=[
+ ['0.9.2',['Making a new entry type is completely redone. First you pick what kind of thing it is: a Being (births, family, abilities), a Place (founding, ruler, wars, geography), a Thing (maker, owner, materials, powers) or Anything (every detail there is). Then you tick the details you want from a big catalogue of about 140, or add your own','Click any heading in the left-hand list, or its card on The Loom, to open a page with every entry of that type. It has a search box, sorting, A to Z jumps, Cards, List and Wall layouts and a Surprise me button','New entry types have one name (no singular and plural) and any heading can now be deleted. Deleted built-in headings can be restored from Settings','Built-in types such as Characters and Locations can pick up extra details from the catalogue too','Timeline and Atlas understand the new details (destroyed, when it happens, founded, created) so custom types appear in them']],
  ['0.9.1',['The Family tree now opens on every character as a grid of tiles. Click a name and the others whisk away while that person glides to the middle as the focus','The Family tree no longer reopens on the last person you looked at. It always starts from everyone (the "Open family tree" link on an entry still goes straight to that person)','An entry\'s icon now sits beside its name. It no longer replaces the portrait picture','Every heading in the left-hand list (Races, Characters, Locations and so on) now has an icon. Races use a person, Powers get a random magic icon, and you can click any heading icon to choose your own']],
  ['0.9.0',['A new home page, The Loom, is the first thing you see. It is the front page of your world, laid out like a beautifully written wiki: your world’s name, a one-line tagline, an optional cover picture and a story that reads like a book','Write your world’s story in the same document editor as Chronicle. Link any entry with [[double brackets]], add pictures and tables, and switch between Read and Edit at the top of the page','Feature your favourite entries, take a tour of every part of the Codex, add new entries from the page, and keep a gallery of world art','Rename your world right on The Loom. The new name appears in the Multiverse, along with your tagline when you hover a planet','Every entry can now have an icon. Choose from 167 icons for people, creatures, places, weapons, treasure, magic and more, with search. Icons show in the Codex list, on the entry portrait, in tabs and on The Loom','The Loom and entry icons are included in backups, the website page, the world bible and Markdown exports']],
  ['0.8.2',['Six new themes in Settings: Gilded Tome (dark oxblood leather, antique-gold filigree and hand stitching), Ember Court, Moonlit Glade, Inkwell Archive, Neon Rift and Starforged. They change colours, fonts, textures and add living details like embers, fireflies and orbiting rings','Frosted glass is now easy to see: the side list and cards let the scene glow through softly','Fixed the Settings switches sitting too low, and a bug where turning the Chronicle Markdown view off duplicated the text']],
@@ -2138,7 +2238,7 @@ function tlEvents(){
  live().forEach(e=>{if(S.tl.hid.has(e.type))return;
   (e.ev||[]).forEach(v=>{if(S.player&&v.gm)return;if(!(v.when||v.title||v.note))return;const d=dparse(v.when);
    out.push({e,d,key:d?d.key:null,title:v.title||'(untitled moment)',when:v.when||'',note:v.note||'',ref:v.ref&&get(v.ref)})});
-  if(S.tl.auto)[['born','is born'],['died','dies'],['founded','is founded'],['created','is created']].forEach(([k,vb])=>{
+  if(S.tl.auto)[['born','is born'],['died','dies'],['founded','is founded'],['created','is created'],['destroyed','is destroyed'],['when','takes place']].forEach(([k,vb])=>{
    if(T[e.type].f.some(f=>f[0]===k)&&e.f[k]&&!fsec(e,k)){const d=dparse(e.f[k]);out.push({e,d,key:d?d.key:null,au:1,title:`${e.name||'Untitled'} ${vb}`,when:e.f[k],note:'',ref:null})}})});
  const f=q?out.filter(x=>(x.title+' '+x.note+' '+x.when+' '+(x.e.name||'')).toLowerCase().includes(q)):out;
  const nd=dparse(calOf().now);if(nd&&!q)f.push({now:1,d:nd,key:nd.key,title:'Now',when:calOf().now,note:'The present day of your world.',e:null});
@@ -2215,6 +2315,7 @@ function commands(){
  if(get(S.sel))C.push(['Choose an icon for this entry','◈',()=>{const e=get(S.sel);setView('codex');pickIcon(e.icon,T[e.type].c,k=>setEntryIcon(e,k))}]);
  if(get(S.sel))C.push(['Show history of this entry','⟲',()=>{setView('codex');openHist()}]);
  Object.entries(T).forEach(([k,t])=>C.push([`New ${t.l.toLowerCase()}…`,'＋',()=>askName(k,id=>{S.sel=id;S.edit=true;S.newTab=true;setView('codex')})]));
+ Object.entries(T).forEach(([k,t])=>C.push([`Browse all ${t.p.toLowerCase()}`,'▦',()=>{S.tk=k;S.tpq='';setView('type')}]));
  C.push(['New entry type…','＋',()=>typeEditor()]);
  return C;
 }
@@ -2255,7 +2356,7 @@ document.addEventListener('keydown',ev=>{
 /* tabs, split view and player view */
 function closeTab(id){const i=S.tabs.indexOf(id);if(i<0)return;S.tabs.splice(i,1);if(S.sel===id){S.sel=S.tabs[i]||S.tabs[i-1]||null;S.at=-1}renderAll()}
 function togglePlayer(){S.player=!S.player;if(S.player)S.edit=false;if(S.view==='settings')return;refreshView()}
-function refreshView(){const v=S.view;if(v==='loom')renderLoom();else if(v==='codex')renderAll();else if(v==='timeline')renderTimeline();else if(v==='trees')renderTrees();else if(v==='map'){dirty=true;legend();renderAF()}}
+function refreshView(){const v=S.view;if(v==='loom')renderLoom();else if(v==='type')renderType();else if(v==='codex')renderAll();else if(v==='timeline')renderTimeline();else if(v==='trees')renderTrees();else if(v==='map'){dirty=true;legend();renderAF()}}
 function tbAct(a){
  if(a==='pal')openPal('all');
  else if(a==='player')togglePlayer();
@@ -2329,42 +2430,122 @@ document.addEventListener('click',ev=>{if(!ev.target.closest('#acp'))acHide()});
 
 /* ---------- Custom entry types and fields ---------- */
 const FTY=[['text','Short text'],['long','Long text'],['date','Date'],['sel','Choice list'],['ref','Link to another entry']];
+/* ---------- Entry types ---------- */
+/* Every entry type belongs to one of four kinds. The kind decides which details
+   it starts with; any detail from the catalogue can be added or removed later. */
+const ARCH=[
+ {k:'character',n:'Being',c:'#5fb4ff',ic:'user-tie',blurb:'A person, creature, god or anyone with a life and a story.',eg:'Heroes, villains, monsters, deities',has:'Birth, death, family, allies, abilities'},
+ {k:'place',n:'Place',c:'#55d68f',ic:'globe',blurb:'Anywhere that can be visited, ruled, built or lost.',eg:'Cities, planets, realms, ruins',has:'Founding, ruler, destruction, wars'},
+ {k:'thing',n:'Thing',c:'#ffd166',ic:'cube',blurb:'An object that is made, carried, owned or fought over.',eg:'Weapons, ships, potions, artifacts',has:'Crafted by, owned by, materials, powers'},
+ {k:'misc',n:'Anything',c:'#c78bff',ic:'infinity',blurb:'Events, ideas, groups, spells. Every detail is on offer.',eg:'Wars, orders, religions, magic',has:'Every detail in the catalogue'}];
+const ARCH_IC=Object.fromEntries(ARCH.map(a=>[a.k,a.ic]));
+const archName=k=>(ARCH.find(a=>a.k===k)||ARCH[3]).n;
+const ARCH_OF={character:'character',race:'character',location:'place',item:'thing',power:'misc',faction:'misc'};
+const typeArch=k=>BASE[k]?(ARCH_OF[k]||'misc'):((world().types||[]).find(d=>d.id===k)||{}).arch||'misc';
+const AL='Lawful good,Neutral good,Chaotic good,Lawful neutral,True neutral,Chaotic neutral,Lawful evil,Neutral evil,Chaotic evil';
+/* [key, label, type, core]  ·  type: text, long, date, sel:a,b, or ref:@kind (resolved when the type is saved)
+   core = ticked by default for that kind. Keys match the built-in types so the Timeline, ages and family trees keep working. */
+const CAT=[
+ {a:'character',t:'Basics',f:[['aka','Also known as','text',1],['role','Role or title','text',1],['kind','Species or kind','text'],['gender','Gender and pronouns','text'],['age','Age','text',1],['status','Status','sel:Alive,Deceased,Missing,Unknown',1],['align','Alignment','sel:'+AL,1],['occupation','Occupation','text'],['titles','Titles and honors','text'],['languages','Languages spoken','text']]},
+ {a:'character',t:'Appearance',f:[['height','Height','text'],['build','Build','text'],['hair','Hair','text'],['eyes','Eyes','text'],['skin','Skin, fur or scales','text'],['marks','Distinguishing marks','text'],['clothing','Clothing and gear','text'],['appearance','Appearance','long',1]]},
+ {a:'character',t:'Life',f:[['born','Born','date',1],['birthplace','Birthplace','ref:@place'],['died','Died','date',1],['deathcause','Cause of death','text'],['resting','Resting place','ref:@place'],['home','Home','ref:@place',1]]},
+ {a:'character',t:'Family and bonds',f:[['race','Race','ref:@race',1],['parents','Parents','ref:@self',1],['partners','Partners','ref:@self',1],['mentor','Mentor','ref:@self'],['allies','Allies','ref:@self'],['rivals','Rivals','ref:@self'],['enemies','Enemies','ref:@self'],['companions','Companions and pets','ref:@self']]},
+ {a:'character',t:'Allegiance',f:[['faction','Faction','ref:@group',1],['superior','Reports to','ref:@self'],['religion','Religion or faith','text']]},
+ {a:'character',t:'Abilities',f:[['power','Power','ref:@power',1],['item','Carries','ref:@thing',1],['skills','Skills','text'],['strengths','Strengths','long'],['weaknesses','Weaknesses','long']]},
+ {a:'character',t:'Mind and story',f:[['personality','Personality','long',1],['motivation','Goals and motives','long'],['fears','Fears','long'],['secrets','Secrets','long'],['bio','Biography','long',1],['trivia','Notes and trivia','long',1]]},
+ {a:'place',t:'Basics',f:[['aka','Also known as','text',1],['kind','Kind','sel:City,Town,Village,Region,Realm,Landmark,Fortress,Dungeon,World,Plane,Wilds,Sea',1],['state','Condition','sel:Thriving,Declining,Ruined,Lost,Hidden'],['population','Population','text',1],['size','Size or area','text']]},
+ {a:'place',t:'Geography',f:[['parent','Part of','ref:@self',1],['inside','Located in','ref:@place'],['climate','Climate','text'],['terrain','Terrain','text'],['resources','Resources','text'],['hazards','Dangers','text'],['landmarks','Landmarks and sights','long']]},
+ {a:'place',t:'Society',f:[['ruler','Ruler','ref:@character',1],['government','Government','text'],['inhabitants','Inhabitants','ref:@race'],['controlledby','Controlled by','ref:@group'],['economy','Economy and trade','text'],['culture','Culture and customs','long'],['defenses','Defenses','long']]},
+ {a:'place',t:'History',f:[['founded','Founded','date',1],['founder','Founded by','ref:@character'],['destroyed','Destroyed or abandoned','date'],['fate','Fate','text'],['wars','Wars and conflicts','long']]},
+ {a:'place',t:'Story',f:[['desc','Description','long',1],['history','History','long',1],['secrets','Secrets','long'],['trivia','Notes and trivia','long']]},
+ {a:'thing',t:'Basics',f:[['aka','Also known as','text',1],['kind','Kind of thing','text',1],['rarity','Rarity','sel:Common,Uncommon,Rare,Legendary,Artifact',1],['value','Value or price','text'],['condition','Condition','sel:Pristine,Worn,Damaged,Broken,Lost']]},
+ {a:'thing',t:'Physical',f:[['dims','Dimensions','text'],['weight','Weight','text'],['material','Made of','text']]},
+ {a:'thing',t:'Provenance',f:[['crafter','Crafted by','ref:@character',1],['created','Created','date',1],['origin','Origin','ref:@place',1],['owner','Owner','ref:@character',1],['previous','Previous owners','ref:@character'],['location','Current location','ref:@place'],['belongsto','Belongs to','ref:@group']]},
+ {a:'thing',t:'Properties',f:[['abilities','Properties and abilities','long'],['requirements','Requirements to use','text'],['curse','Curse or drawback','text'],['cost','Cost or limits','text']]},
+ {a:'thing',t:'Story',f:[['desc','Description','long',1],['history','History','long',1],['legends','Legends and rumors','long'],['secrets','Secrets','long'],['trivia','Notes and trivia','long']]},
+ {a:'misc',t:'Group or organization',f:[['leader','Leader','ref:@character'],['goal','Goal','text'],['members','Members','ref:@character'],['base','Headquarters','ref:@place'],['parentorg','Parent organization','ref:@self'],['headcount','Size of the group','text'],['foes','Rival groups','ref:@group']]},
+ {a:'misc',t:'Event',f:[['when','When it happened','date'],['duration','Duration','text'],['where','Where','ref:@place'],['participants','Who took part','ref:@character'],['cause','Cause','long'],['outcome','Outcome','long'],['consequences','Consequences','long']]},
+ {a:'misc',t:'Idea or magic',f:[['source','Source','text'],['rules','Rules and effects','long'],['practitioners','Known practitioners','ref:@character'],['tags','Tags','text']]}];
+const CATF=(()=>{const seen=new Set(),out=[];CAT.forEach(g=>g.f.forEach(f=>{if(!seen.has(f[0])){seen.add(f[0]);out.push(f)}}));return out})();
+/* a few details are shared by every kind */
+const CATKEYS=new Set(CATF.map(f=>f[0]));
+/* a key can be defined differently per kind (e.g. 'kind'); use the definition of the type's own kind first */
+const defFor=(k,arch)=>{const g=CAT.find(g=>g.a===arch&&g.f.some(f=>f[0]===k))||CAT.find(g=>g.f.some(f=>f[0]===k));return g.f.find(f=>f[0]===k)};
+const RT={character:'character',place:'location',thing:'item',race:'race',group:'faction',power:'power'};
+const LNK={character:'a being',place:'a place',thing:'a thing',race:'a race',group:'a group',power:'a power',self:'its own kind'};
+function refTo(m,selfId,selfArch){
+ if(m==='self')return selfId;
+ if(T[RT[m]])return RT[m];
+ const d=(world().types||[]).find(x=>x.arch===m&&x.id!==selfId);
+ return d?d.id:(selfArch===m?selfId:null)}
+const resolveDef=(f,selfId,selfArch)=>{let[k,l,ty]=f;if(ty.startsWith('ref:@')){const t=refTo(ty.slice(5),selfId,selfArch);ty=t?'ref:'+t:'text'}return[k,l,ty]};
+const tyHint=ty=>ty==='long'?'long text':ty==='date'?'date':ty.startsWith('sel:')?'choice':ty.startsWith('ref:@')?'link to '+LNK[ty.slice(5)]:ty.startsWith('ref:')?'link':'short text';
+const archDefaults=a=>a==='misc'?CATF.map(f=>f[0]):[...new Set(CAT.filter(g=>g.a===a).flatMap(g=>g.f.filter(f=>f[3]).map(f=>f[0])))];
+/* the groups to show for a kind: its own first, everything else under "more" */
+function catView(arch,lock){
+ const seen=new Set(lock),mk=g=>({keys:null,t:(arch==='misc'||g.a===arch||g.a==='misc'?'':archName(g.a)+' · ')+g.t,f:g.f.filter(f=>!seen.has(f[0])&&(seen.add(f[0]),true))}),own=[],more=[];
+ CAT.forEach(g=>{if(arch==='misc'||g.a===arch)own.push(mk(g))});
+ if(arch!=='misc')CAT.forEach(g=>{if(g.a!==arch)more.push(mk(g))});
+ const rest=CATF.filter(f=>!seen.has(f[0]));if(rest.length)(arch==='misc'?own:more).push({t:'Shared details',f:rest});
+ return{own:own.filter(g=>g.f.length),more:more.filter(g=>g.f.length)}}
+
 let TE=null;
 const tyName=ty=>ty==='long'?'long text':ty==='date'?'date':ty.startsWith('sel:')?'choice list':ty.startsWith('ref:')?'link to '+((T[ty.slice(4)]||{}).l||'entry').toLowerCase():'short text';
 const toRow=f=>{const[k,l,ty]=f;if(ty.startsWith('sel:'))return{key:k,l,ty:'sel',opts:ty.slice(4)};if(ty.startsWith('ref:'))return{key:k,l,ty:'ref',ref:ty.slice(4)};return{key:k,l,ty}};
 const toTuple=r=>[r.key,r.l.trim(),r.ty==='sel'?'sel:'+(r.opts||'').split(',').map(x=>x.trim()).filter(Boolean).join(','):r.ty==='ref'?'ref:'+r.ref:r.ty];
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,20)||'f';
+function teFrom(o,tuples){o.pick=new Set();o.defs=new Map();o.rows=[];tuples.forEach(t=>{if(CATKEYS.has(t[0])){o.pick.add(t[0]);o.defs.set(t[0],t)}else o.rows.push(toRow(t))});return o}
 function typeEditor(id){
  const w=world();
- if(!id)TE={isNew:true,custom:true,id:'t'+uid().slice(1),l:'',p:'',c:['#e07a5f','#81b29a','#f2cc8f','#9d8cff','#4cc9f0','#f72585','#b5e48c'][(w.types||[]).length%7],rows:[{key:'desc',l:'Description',ty:'long'}],lock:[]};
- else if(BASE[id])TE={custom:false,id,l:BASE[id].l,p:BASE[id].p,c:T[id].c,lock:BASE[id].f.map(f=>f[1]+' · '+tyName(f[2])),rows:((w.xf&&w.xf[id])||[]).map(toRow)};
- else{const d=(w.types||[]).find(x=>x.id===id);if(!d)return;TE={custom:true,id,l:d.p||d.l,p:d.p||d.l,c:d.c,lock:[],rows:d.f.map(toRow)}}
- renderTE();
-}
+ if(!id)TE={mode:'new',step:1,id:'t'+uid().slice(1),name:'',c:['#e07a5f','#81b29a','#f2cc8f','#9d8cff','#4cc9f0','#f72585','#b5e48c'][(w.types||[]).length%7],arch:null,pick:new Set(),defs:new Map(),rows:[]};
+ else if(BASE[id])TE=teFrom({mode:'base',step:2,id,name:BASE[id].p,c:T[id]?T[id].c:BASE[id].c,arch:typeArch(id)},(w.xf&&w.xf[id])||[]);
+ else{const d=(w.types||[]).find(x=>x.id===id);if(!d)return;TE=teFrom({mode:'custom',step:2,id,name:d.p||d.l,c:d.c,arch:d.arch||'misc'},d.f)}
+ renderTE()}
 function renderTE(){
- const o=TE,tgt=[...Object.entries(T).filter(([k])=>k!==o.id).map(([k,t])=>[k,t.l])];if(o.custom)tgt.push([o.id,(o.l||'This type')+' (same type)']);
- const row=(r,i)=>`<div class="tfr" data-ti="${i}"><input data-tf="l" value="${esc(r.l)}" placeholder="Field name" aria-label="Field name"><select data-tf="ty" aria-label="Field type">${FTY.map(([v,n])=>`<option value="${v}" ${v===r.ty?'selected':''}>${n}</option>`).join('')}</select>${r.ty==='sel'?`<input data-tf="opts" value="${esc(r.opts||'')}" placeholder="Option A, Option B, …" aria-label="Options">`:r.ty==='ref'?`<select data-tf="ref" aria-label="Link target">${tgt.map(([k,n])=>`<option value="${k}" ${k===r.ref?'selected':''}>${esc(n)}</option>`).join('')}</select>`:'<span></span>'}<button class="x2" data-tfu="${i}" title="Move up" aria-label="Move up">↑</button><button class="x2" data-tfd="${i}" title="Move down" aria-label="Move down">↓</button><button class="x2" data-tfx="${i}" title="Remove field" aria-label="Remove field">×</button></div>`;
+ const o=TE,box=$('#mbox'),keep=box?box.scrollTop:0;
+ if(o.step===1){
+  mdl(`<h2>New entry type</h2><p>What kind of thing will these entries describe? This sets the details each entry starts with. You can add or remove any detail afterwards.</p><div class="arc">${ARCH.map(a=>`<button type="button" class="arb" data-arch="${a.k}" style="--c:${a.c}"><span class="ari">${icon(a.ic)}</span><b>${a.n}</b><em>${a.blurb}</em><small>${a.has}</small><i>${a.eg}</i></button>`).join('')}</div><div class="row"><button class="btn" data-mclose>Cancel</button></div>`,teClick,teInput);
+  return}
+ const lock=o.mode==='base'?BASE[o.id].f.map(f=>f[0]):[],v=catView(o.arch,lock);
+ const tgt=Object.entries(T).filter(([k])=>k!==o.id).map(([k,t])=>[k,t.p]);if(o.mode!=='base')tgt.push([o.id,(o.name||'This type')+' (same type)']);
+ const row=(r,i)=>`<div class="tfr" data-ti="${i}"><input data-tf="l" value="${esc(r.l)}" placeholder="Detail name" aria-label="Detail name"><select data-tf="ty" aria-label="Detail type">${FTY.map(([x,n])=>`<option value="${x}" ${x===r.ty?'selected':''}>${n}</option>`).join('')}</select>${r.ty==='sel'?`<input data-tf="opts" value="${esc(r.opts||'')}" placeholder="Option A, Option B, …" aria-label="Options">`:r.ty==='ref'?`<select data-tf="ref" aria-label="Link target">${tgt.map(([k,n])=>`<option value="${k}" ${k===r.ref?'selected':''}>${esc(n)}</option>`).join('')}</select>`:'<span></span>'}<button class="x2" data-tfu="${i}" title="Move up" aria-label="Move up">↑</button><button class="x2" data-tfd="${i}" title="Move down" aria-label="Move down">↓</button><button class="x2" data-tfx="${i}" title="Remove" aria-label="Remove">×</button></div>`;
+ const grp=g=>`<section class="tg" data-keys="${g.f.map(f=>f[0]).join(',')}"><header><b>${esc(g.t)}</b><span><button type="button" class="tgb" data-tga>All</button><button type="button" class="tgb" data-tgn>None</button></span></header><div class="tgl">${g.f.map(f=>`<label class="tgi" data-lbl="${esc((f[1]+' '+f[0]).toLowerCase())}"><input type="checkbox" data-tpick="${f[0]}" ${o.pick.has(f[0])?'checked':''}><span>${esc(f[1])}</span><small>${tyHint(f[2])}</small></label>`).join('')}</div></section>`;
+ const a=ARCH.find(x=>x.k===o.arch)||ARCH[3],morePicked=v.more.some(g=>g.f.some(f=>o.pick.has(f[0])));
  const used=S.entries.filter(e=>e.type===o.id).length;
- mdl(`<h2>${o.isNew?'New entry type':'Fields for '+esc(o.p)}</h2>
- ${o.custom?`<p>Name the header, pick a color, and choose the fields each entry will have.</p><div class="tfr" style="grid-template-columns:1fr 56px"><input id="te-l" value="${esc(o.l)}" placeholder="Name, e.g. Deities" aria-label="Name of the header"><input type="color" id="te-c" value="${esc(o.c)}" aria-label="Color" style="padding:2px"></div>`:'<p>The built-in fields stay as they are. Add extra fields of your own below.</p>'}
- ${o.lock.map(l=>`<div class="tfl">🔒 ${esc(l)}</div>`).join('')}
- ${o.rows.map(row).join('')}
- <button class="btn" data-tfadd>＋ Add field</button>
+ mdl(`<h2>${o.mode==='new'?'Create a new '+esc(a.n.toLowerCase())+' type':o.mode==='base'?'Details for '+esc(o.name):'Edit '+esc(o.name||'this type')}</h2>
+ ${o.mode==='base'?`<p>The built-in details stay as they are. Tick any extra details you would like entries of this type to have.</p><div class="tlk"><b>Built in</b>${BASE[o.id].f.map(f=>`<span>${esc(f[1])}</span>`).join('')}</div>`
+  :`<p>Name the header, pick a colour, then tick the details each entry should have.</p><div class="tnh"><input id="te-l" value="${esc(o.name)}" placeholder="Name, e.g. Planets" maxlength="40" aria-label="Name of the header"><input type="color" id="te-c" value="${esc(o.c)}" aria-label="Colour"><button type="button" class="tka" data-tearch style="--c:${a.c}">${icon(a.ic)}<span><b>${a.n}</b><small>Change kind</small></span></button></div>`}
+ <div class="tbar2"><input type="search" id="te-q" placeholder="Find a detail…" aria-label="Find a detail" autocomplete="off"><span id="te-n" class="ten"></span></div>
+ <div id="te-g">${v.own.map(grp).join('')}${v.more.length?`<details class="tmore" ${morePicked?'open':''}><summary>More details from other kinds <small>${v.more.reduce((n,g)=>n+g.f.length,0)} more</small></summary>${v.more.map(grp).join('')}</details>`:''}<p class="tnone" id="te-none" hidden>No detail matches that.</p></div>
+ <h3 class="tcust">Your own details</h3>${o.rows.map(row).join('')}
+ <button class="btn" data-tfadd>＋ Add your own detail</button>
  <p id="te-err" style="color:#e5586e;margin:10px 0 0"></p>
- <div class="row">${!o.isNew?`<button class="btn danger" data-tedel title="${used?'Deletes the header and every entry in it':'Delete this header'}">${used?'Delete header and '+used+(used===1?' entry':' entries'):'Delete header'}</button>`:''}<button class="btn" data-mclose>Cancel</button><button class="btn pri" data-tesave>Save</button></div>`,
- ev=>{const b=ev.target.closest('button');if(!b)return;
-  if('tfadd' in b.dataset){TE.rows.push({key:'',l:'',ty:'text'});renderTE();const i=document.querySelectorAll('.tfr[data-ti]');i.length&&i[i.length-1].querySelector('input').focus()}
-  else if(b.dataset.tfx!==undefined){TE.rows.splice(+b.dataset.tfx,1);renderTE()}
-  else if(b.dataset.tfu!==undefined){const i=+b.dataset.tfu;if(i>0){[TE.rows[i-1],TE.rows[i]]=[TE.rows[i],TE.rows[i-1]];renderTE()}}
-  else if(b.dataset.tfd!==undefined){const i=+b.dataset.tfd;if(i<TE.rows.length-1){[TE.rows[i+1],TE.rows[i]]=[TE.rows[i],TE.rows[i+1]];renderTE()}}
-  else if('tesave' in b.dataset)saveTE();
-  else if('tedel' in b.dataset){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent=used?'Click again. This deletes '+used+(used===1?' entry':' entries')+' for good':'Click again to delete'}else delType(TE.id)}},
- ev=>{const t=ev.target;
-  if(t.id==='te-l'){TE.l=TE.p=t.value}else if(t.id==='te-c'){TE.c=t.value}
-  else if(t.dataset.tf){const i=+t.closest('.tfr').dataset.ti,r=TE.rows[i];if(!r)return;
-   if(t.dataset.tf==='ty'){r.ty=t.value;if(r.ty==='ref'&&!r.ref){const f=document.querySelector('.tfr[data-ti="'+i+'"]');r.ref=Object.keys(T).find(k=>k!==TE.id)||TE.id}renderTE()}
-   else r[t.dataset.tf]=t.value}});
-}
+ <div class="row">${o.mode!=='new'?`<button class="btn danger" data-tedel title="${used?'Deletes the header and every entry in it':'Delete this header'}">${used?'Delete header and '+used+(used===1?' entry':' entries'):'Delete header'}</button>`:''}<button class="btn" data-mclose>Cancel</button><button class="btn pri" data-tesave>${o.mode==='new'?'Create entry type':'Save'}</button></div>`,teClick,teInput);
+ const b2=$('#mbox');if(b2)b2.scrollTop=keep;teCount()}
+function teCount(){const n=$('#te-n');if(!n)return;const m=TE.pick.size+TE.rows.filter(r=>r.l.trim()).length;n.textContent=m+(m===1?' detail':' details')+' chosen'}
+function teFilter(q){q=q.trim().toLowerCase();let any=0;
+ document.querySelectorAll('#te-g .tgi').forEach(l=>{const h=!!q&&!l.dataset.lbl.includes(q);l.hidden=h;if(!h)any++});
+ document.querySelectorAll('#te-g .tg').forEach(s=>{s.hidden=!!q&&![...s.querySelectorAll('.tgi')].some(l=>!l.hidden)});
+ const d=document.querySelector('#te-g .tmore');if(d&&q)d.open=true;
+ const z=$('#te-none');if(z)z.hidden=any>0||!q}
+function teClick(ev){
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.arch){TE.arch=d.arch;if(TE.mode==='new'){TE.pick=new Set(archDefaults(d.arch));TE.defs=new Map()}TE.step=2;renderTE();const n=$('#te-l');if(n&&!n.value)n.focus()}
+ else if('tearch' in d){TE.step=1;renderTE()}
+ else if('tga' in d||'tgn' in d){const s=b.closest('.tg'),on='tga' in d;s.dataset.keys.split(',').forEach(k=>on?TE.pick.add(k):TE.pick.delete(k));s.querySelectorAll('input[data-tpick]').forEach(i=>i.checked=on);teCount()}
+ else if('tfadd' in d){TE.rows.push({key:'',l:'',ty:'text'});renderTE();const i=document.querySelectorAll('.tfr[data-ti]');i.length&&i[i.length-1].querySelector('input').focus()}
+ else if(d.tfx!==undefined){TE.rows.splice(+d.tfx,1);renderTE()}
+ else if(d.tfu!==undefined){const i=+d.tfu;if(i>0){[TE.rows[i-1],TE.rows[i]]=[TE.rows[i],TE.rows[i-1]];renderTE()}}
+ else if(d.tfd!==undefined){const i=+d.tfd;if(i<TE.rows.length-1){[TE.rows[i+1],TE.rows[i]]=[TE.rows[i],TE.rows[i+1]];renderTE()}}
+ else if('tesave' in d)saveTE();
+ else if('tedel' in d){const used=S.entries.filter(e=>e.type===TE.id).length;if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent=used?'Click again. This deletes '+used+(used===1?' entry':' entries')+' for good':'Click again to delete'}else delType(TE.id)}}
+function teInput(ev){const t=ev.target;
+ if(t.id==='te-l')TE.name=t.value;else if(t.id==='te-c')TE.c=t.value;
+ else if(t.id==='te-q')teFilter(t.value);
+ else if(t.dataset.tpick){if(t.checked)TE.pick.add(t.dataset.tpick);else TE.pick.delete(t.dataset.tpick);teCount()}
+ else if(t.dataset.tf){const i=+t.closest('.tfr').dataset.ti,r=TE.rows[i];if(!r)return;
+  if(t.dataset.tf==='ty'){r.ty=t.value;if(r.ty==='ref'&&!r.ref)r.ref=Object.keys(T).find(k=>k!==TE.id)||TE.id;renderTE()}
+  else{r[t.dataset.tf]=t.value;if(t.dataset.tf==='l')teCount()}}}
 function delType(id){
  const w=world(),gone=new Set(S.entries.filter(e=>e.type===id).map(e=>e.id));
  S.entries.filter(e=>gone.has(e.id)).forEach(e=>(e.imgs||[]).forEach(i=>i.startsWith('http')||IDB.del(i).catch(()=>{})));
@@ -2373,21 +2554,81 @@ function delType(id){
  if(w.loom&&w.loom.pins)w.loom.pins=w.loom.pins.filter(i=>!gone.has(i));
  S.tabs=S.tabs.filter(i=>!gone.has(i));if(gone.has(S.sel))S.sel=S.entries[0]?.id||null;if(gone.has(S.split))S.split=null;if(gone.has(S.tr.focus))S.tr.focus=null;if(gone.has(S.tr.org))S.tr.org='';S.at=S.tabs.indexOf(S.sel);
  if(BASE[id]){w.gone=w.gone||[];if(!w.gone.includes(id))w.gone.push(id);if(w.xf)delete w.xf[id]}else w.types=(w.types||[]).filter(x=>x.id!==id);
- if(w.tic)delete w.tic[id];delete ST.colors[id];saveST();applyTypes();save();mclose();pos.clear();renderAll();
- if(S.view==='settings')renderSettings();else refreshView();toast('Header deleted.')}
+ if(w.tic)delete w.tic[id];delete ST.colors[id];saveST();applyTypes();save();mclose();pos.clear();
+ const wasHere=S.view==='type'&&S.tk===id;if(wasHere)S.tk=null;
+ renderAll();if(wasHere)setView('loom');else if(S.view==='settings')renderSettings();else refreshView();toast('Header deleted.')}
 function restoreType(id){const w=world();w.gone=(w.gone||[]).filter(x=>x!==id);applyTypes();save();renderAll();if(S.view==='settings')renderSettings()}
 function saveTE(){
  const o=TE,w=world(),err=$('#te-err');
- if(o.custom){o.l=o.p=$('#te-l').value.trim();o.c=$('#te-c').value;if(!o.l){err.textContent='Please give the header a name, for example Deities.';return}}
- const rows=o.rows.filter(r=>r.l.trim()),used=new Set(o.rows.map(r=>r.key).filter(Boolean));(BASE[o.id]?BASE[o.id].f:[]).forEach(f=>used.add(f[0]));
+ if(o.mode!=='base'){const name=($('#te-l').value||'').trim();
+  if(!name){err.textContent='Please give the header a name, for example Planets.';return}
+  if(Object.entries(T).some(([k,t])=>k!==o.id&&(t.p.toLowerCase()===name.toLowerCase()||t.l.toLowerCase()===name.toLowerCase()))){err.textContent='There is already a header with that name.';return}
+  o.name=name;o.c=$('#te-c').value}
+ const lock=o.mode==='base'?BASE[o.id].f.map(f=>f[0]):[];
+ const picked=CATF.filter(f=>o.pick.has(f[0])&&!lock.includes(f[0])).map(f=>o.defs.get(f[0])||resolveDef(defFor(f[0],o.arch),o.id,o.arch));
+ const rows=o.rows.filter(r=>r.l.trim()),used=new Set([...lock,...picked.map(t=>t[0]),...o.rows.map(r=>r.key).filter(Boolean)]);
  rows.forEach(r=>{if(!r.key){let k='x_'+slug(r.l),n=2;while(used.has(k))k='x_'+slug(r.l)+'_'+n++;r.key=k;used.add(k)}});
- const tuples=rows.map(toTuple);
- if(o.custom){w.types=w.types||[];const d={id:o.id,l:o.l,p:o.p,c:o.c,f:tuples},i=w.types.findIndex(x=>x.id===o.id);if(i>=0)w.types[i]=d;else w.types.push(d);delete ST.colors[o.id];saveST()}
+ const tuples=picked.concat(rows.map(toTuple));
+ if(o.mode!=='base'){w.types=w.types||[];const d={id:o.id,l:o.name,p:o.name,c:o.c,f:tuples,arch:o.arch},i=w.types.findIndex(x=>x.id===o.id);if(i>=0)w.types[i]=d;else w.types.push(d);delete ST.colors[o.id];saveST();w.tic=w.tic||{};if(!w.tic[o.id])w.tic[o.id]=ARCH_IC[o.arch]}
  else{w.xf=w.xf||{};if(tuples.length)w.xf[o.id]=tuples;else delete w.xf[o.id]}
- applyTypes();save();mclose();renderAll();if(S.view==='settings')renderSettings();else refreshView();
-}
+ applyTypes();save();mclose();renderAll();
+ if(o.mode==='new'){S.tk=o.id;setView('type')}else if(S.view==='settings')renderSettings();else refreshView()}
+
+/* ---------- Browse a whole type (click a header) ---------- */
+S.tk=null;S.tvw='cards';S.tso='az';S.tpq='';
+const TSORT=[['az','A to Z'],['za','Z to A'],['links','Most connected'],['new','Newest first'],['old','Oldest first']];
+const tLetter=e=>{const c=(e.name||'').trim().charAt(0).toUpperCase();return/[A-Z]/.test(c)?c:'#'};
+function tpList(k){
+ const q=(S.tpq||'').trim().toLowerCase(),all=live().filter(e=>e.type===k),idx=new Map(all.map((e,i)=>[e.id,i]));
+ let l=all.filter(e=>!q||(e.name||'').toLowerCase().includes(q)||Object.values(e.f||{}).some(v=>typeof v==='string'&&v.length<80&&v.toLowerCase().includes(q)));
+ const by=(a,b)=>(a.name||'').localeCompare(b.name||'');
+ if(S.tso==='za')l.sort((a,b)=>by(b,a));else if(S.tso==='links')l.sort((a,b)=>conns(b).length-conns(a).length||by(a,b));else if(S.tso==='new')l.sort((a,b)=>idx.get(b.id)-idx.get(a.id));else if(S.tso==='old')l.sort((a,b)=>idx.get(a.id)-idx.get(b.id));else l.sort(by);
+ return{all,list:l}}
+function tpFacts(e){
+ const t=T[e.type],tg=TAG[e.type]||['role','kind','rarity','goal'].find(x=>t.f.some(y=>y[0]===x)),out=[];
+ for(const f of t.f){if(out.length>=2)break;if(f[0]===tg||!isShort(f[2]))continue;const v=e.f[f[0]];if(typeof v==='string'&&v&&!fsec(e,f[0]))out.push([f[1],v])}
+ return out.length?`<dl class="tpf">${out.map(([l,v])=>`<div><dt>${esc(l)}</dt><dd>${esc(v.length>34?v.slice(0,33)+'…':v)}</dd></div>`).join('')}</dl>`:''}
+function tpCard(e,i){
+ const im=(e.imgs||[])[0],n=conns(e).length,tg=tag(e);
+ return`<article class="tpc" data-nav="${e.id}" data-ltr="${tLetter(e)}" tabindex="0" role="link" aria-label="${esc(e.name||'Untitled')}" style="--i:${Math.min(i,28)}"><div class="tpm">${im?`<img data-img="${esc(im)}" alt="">`:`<span class="tpmi">${eIcon(e)?icon(eIcon(e)):`<b>${esc(ini(e.name))}</b>`}</span>`}${im&&eIcon(e)?`<i class="tpbd">${icon(eIcon(e))}</i>`:''}</div><div class="tpt"><h3>${esc(e.name||'Untitled')}</h3>${tg?`<p>${esc(tg)}</p>`:''}${tpFacts(e)}</div><footer><span>${n} ${n===1?'link':'links'}</span>${e.story?'<span class="tps">Has a story</span>':''}</footer></article>`}
+function tpGrid(k,anim){
+ const{all,list}=tpList(k),t=T[k],az=(S.tso==='az'||S.tso==='za')&&all.length>6;
+ const letters=[...new Set(list.map(tLetter))];
+ const strip=az?`<nav class="tpaz" aria-label="Jump to a letter">${letters.map(c=>`<button type="button" data-tvaz="${c}">${c}</button>`).join('')}</nav>`:'';
+ const body=!all.length?`<div class="tpe"><span>${icon(tIcon(k))}</span><h2>Nothing here yet</h2><p>This page fills up as you add ${esc(t.p.toLowerCase())}. Each one gets its own card.</p>${S.player?'':`<button class="btn pri" data-lnew="${k}">＋ Create the first ${esc(tOne(t)==='entry'?'entry':t.l.toLowerCase())}</button>`}</div>`
+  :!list.length?`<div class="tpe"><span>${icon('search')||''}</span><h2>No match</h2><p>Nothing in ${esc(t.p.toLowerCase())} matches “${esc(S.tpq)}”.</p></div>`
+  :`<div class="tpg${anim?' in':''}" data-l="${S.tvw}">${list.map(tpCard).join('')}</div>`;
+ return strip+body}
+function tpStats(k){const all=live().filter(e=>e.type===k),pic=all.filter(e=>(e.imgs||[]).length).length,st=all.filter(e=>e.story).length;
+ return all.length?`${all.length} ${all.length===1?esc(T[k].l):esc(T[k].p)} in ${esc(world().name)}`+(pic?` · ${pic} with pictures`:'')+(st?` · ${st} with a story`:''):`No ${esc(T[k].p.toLowerCase())} in ${esc(world().name)} yet`}
+function renderType(fresh){
+ chFlush();const el=$('#loomsheet');if(!el)return;
+ const k=S.tk,t=T[k];if(!t){S.tk=null;setView('loom');return}
+ const keep=fresh?0:el.scrollTop;
+ el.innerHTML=`<div class="wk tp" style="--c:${t.c}">
+ <div class="wa2"><button class="btn" data-tvhome>← The Loom</button><span class="sp"></span>${S.player?'':`<button class="btn" data-tvedit>Edit details</button><button class="btn pri" data-lnew="${k}">＋ New ${esc(tOne(t))}</button>`}</div>
+ <header class="tph"><span class="tpwm" aria-hidden="true">${icon(tIcon(k))}</span><div class="tpo" aria-hidden="true"><span>${icon(tIcon(k))}</span></div><div class="tpx"><span class="lmk">${esc(archName(typeArch(k)))}${BASE[k]?'':' · your own type'}</span><h1>${esc(t.p)}</h1><p id="tpst">${tpStats(k)}</p></div></header>
+ ${live().some(e=>e.type===k)?`<div class="tpbar"><input type="search" id="tpq" data-tvq value="${esc(S.tpq)}" placeholder="Search ${esc(t.p.toLowerCase())}…" aria-label="Search" autocomplete="off"><select data-tvs aria-label="Sort">${TSORT.map(([v,n])=>`<option value="${v}" ${v===S.tso?'selected':''}>${n}</option>`).join('')}</select><div class="seg" role="group" aria-label="Layout">${[['cards','Cards'],['list','List'],['wall','Wall']].map(([v,n])=>`<button type="button" data-tvl="${v}" class="${v===S.tvw?'on':''}">${n}</button>`).join('')}</div><button type="button" class="btn" data-tvsurp title="Open a random one">✦ Surprise me</button></div>`:''}
+ <div id="tpgw">${tpGrid(k,true)}</div></div>`;
+ hydrate(el);el.scrollTop=keep;sceneSync(el)}
+function tpRegrid(anim){const k=S.tk,w=$('#tpgw');if(!w)return;w.innerHTML=tpGrid(k,anim);hydrate(w);const s=$('#tpst');if(s)s.innerHTML=tpStats(k)}
+(function(){
+ const sh=$('#loomsheet');
+ sh.addEventListener('click',ev=>{if(S.view!=='type')return;const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if('tvhome' in d)setView('loom');
+  else if('tvedit' in d)typeEditor(S.tk);
+  else if(d.tvl){S.tvw=d.tvl;sh.querySelectorAll('[data-tvl]').forEach(x=>x.classList.toggle('on',x===b));tpRegrid(true)}
+  else if('tvsurp' in d){const{list}=tpList(S.tk);if(list.length)openEntry(list[Math.floor(Math.random()*list.length)].id,{})}
+  else if(d.tvaz){const c=sh.querySelector('.tpc[data-ltr="'+d.tvaz+'"]');if(c)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
+ sh.addEventListener('input',ev=>{if(S.view==='type'&&ev.target.dataset.tvq!==undefined){S.tpq=ev.target.value;tpRegrid(false)}});
+ sh.addEventListener('change',ev=>{if(S.view==='type'&&ev.target.dataset.tvs!==undefined){S.tso=ev.target.value;tpRegrid(true)}});
+ sh.addEventListener('pointermove',ev=>{if(S.view!=='type'||RM||ev.pointerType==='touch')return;const c=ev.target.closest('.tpc');if(!c||S.tvw!=='cards')return;const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%')});
+ sh.addEventListener('pointerout',ev=>{const c=ev.target.closest&&ev.target.closest('.tpc');if(c&&!c.contains(ev.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+ sh.addEventListener('keydown',ev=>{if(S.view==='type'&&(ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('tpc')){ev.preventDefault();openEntry(ev.target.dataset.nav,ev)}});
+})();
+/* ---------- /Entry types ---------- */
 function typesSec(){
- return `<section class="sec"><h2>Entry types</h2><p>Create your own kinds of entries, like Deities, Spells or Ships, and add extra fields to the built-in types.</p>${Object.entries(T).map(([k,t])=>`<div class="row2 typl" style="--c:${t.c}"><i class="dot"></i><span>${esc(t.p)}<br><small>${t.f.length} fields · ${t.custom?'your own type':'built in'} · ${S.entries.filter(e=>e.type===k).length} entries</small></span><button class="btn" data-te="${k}">Edit fields</button></div>`).join('')}${(world().gone||[]).filter(k=>BASE[k]).map(k=>`<div class="row2 typl" style="--c:${BASE[k].c}"><i class="dot"></i><span>${esc(BASE[k].p)}<br><small>built-in header you deleted</small></span><button class="btn" data-terestore="${k}">Bring it back</button></div>`).join('')}<div class="row2"><span></span><button class="btn pri" data-te="">＋ New entry type</button></div></section>`;
+ return `<section class="sec"><h2>Entry types</h2><p>Create your own kinds of entries, like Deities, Spells or Ships, and add extra fields to the built-in types.</p>${Object.entries(T).map(([k,t])=>`<div class="row2 typl" style="--c:${t.c}"><i class="dot"></i><span>${esc(t.p)}<br><small>${archName(typeArch(k))} · ${t.f.length} details · ${t.custom?'your own type':'built in'} · ${S.entries.filter(e=>e.type===k).length} entries</small></span><button class="btn" data-te="${k}">Edit details</button></div>`).join('')}${(world().gone||[]).filter(k=>BASE[k]).map(k=>`<div class="row2 typl" style="--c:${BASE[k].c}"><i class="dot"></i><span>${esc(BASE[k].p)}<br><small>built-in header you deleted</small></span><button class="btn" data-terestore="${k}">Bring it back</button></div>`).join('')}<div class="row2"><span></span><button class="btn pri" data-te="">＋ New entry type</button></div></section>`;
 }
 
 /* ---------- Trees: family trees and organization charts ---------- */
@@ -2791,7 +3032,7 @@ function renderLoom(fresh){
  }
  const cards=stats.map(([k,t,n])=>{
   const list=es.filter(e=>e.type===k).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  return `<div class="gl lmtc" style="--c:${t.c}"><h3><span class="lmti">${icon(tIcon(k))}</span>${esc(t.p)}<b>${n}</b>${S.player?'':`<button type="button" class="add" data-lnew="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button>`}</h3>${list.slice(0,6).map(e=>`<div class="lmte" data-nav="${e.id}" tabindex="0" role="link">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="none">Nothing here yet</p>'}${n>6?`<button type="button" class="tj" data-lopen="${k}">See all ${n} ${esc(t.p.toLowerCase())} →</button>`:''}</div>`}).join('');
+  return `<div class="gl lmtc" style="--c:${t.c}"><h3><span class="lmti">${icon(tIcon(k))}</span><button type="button" class="lmtn" data-lopen="${k}" title="See every ${esc(t.p.toLowerCase())}">${esc(t.p)}</button><b>${n}</b>${S.player?'':`<button type="button" class="add" data-lnew="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button>`}</h3>${list.slice(0,6).map(e=>`<div class="lmte" data-nav="${e.id}" tabindex="0" role="link">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="none">Nothing here yet</p>'}${n>6?`<button type="button" class="tj" data-lopen="${k}">See all ${n} ${esc(t.p.toLowerCase())} →</button>`:''}</div>`}).join('');
  art+=sec('lm-codex','The Codex',`<div class="lmtg">${cards}</div>`);
  if(L.imgs.length||ed)art+=sec('lm-gal','Gallery',ed
   ?`<div class="thumbs">${L.imgs.map((id,i)=>`<div class="th"><img data-img="${esc(id)}" alt=""><button type="button" data-lrmimg="${i}" aria-label="Remove image">×</button></div>`).join('')}<button type="button" class="addimg" data-laddimg>＋<small>Add images</small></button></div><input type="file" id="lmfile" accept="image/*" multiple hidden>`
@@ -2848,7 +3089,7 @@ async function loomSetCover(f){if(!f)return;const id=await chAddImg(f);if(!id)re
   if(b.dataset.lstart!==undefined){S.le=true;renderLoom();const h=sh.querySelector('.cee');h&&h.focus();return}
   if(b.dataset.lplayer!==undefined){togglePlayer();return}
   if(b.dataset.lnew){askName(b.dataset.lnew,id=>{S.sel=id;S.edit=true;S.newTab=true;setView('codex')});return}
-  if(b.dataset.lopen){const f=live().filter(e=>e.type===b.dataset.lopen).sort((a,c)=>(a.name||'').localeCompare(c.name||''))[0];if(f)S.sel=f.id;setView('codex');return}
+  if(b.dataset.lopen){S.tk=b.dataset.lopen;S.tpq='';setView('type');return}
   if(b.dataset.jump){const x=document.getElementById(b.dataset.jump);x&&x.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.laddimg!==undefined){$('#lmfile').click();return}
   if(b.dataset.lcover!==undefined){$('#lmcov').click();return}

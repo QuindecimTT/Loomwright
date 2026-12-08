@@ -331,5 +331,5 @@ function cacPick(i){
    return}
   if(ev.target.closest('[data-chron-done]')){chFlush();renderSheet();renderSide();return}
  });
- root.addEventListener('change',ev=>{const c=ev.target;if(c.matches&&c.matches('.md input[type=checkbox][data-task]')&&!c.closest('.cee')){const e=get(S.sel);if(e&&e.story&&!S.player){snap(e);e.story=MD.toggleTask(e.story,+c.dataset.task);save()}else c.checked=!c.checked}});
+ root.addEventListener('change',ev=>{const c=ev.target;if(c.matches&&c.matches('.md input[type=checkbox][data-task]')&&!c.closest('.cee')){const e=S.view==='loom'?loomOf():get(S.sel);if(e&&e.story&&!S.player){snap(e);e.story=MD.toggleTask(e.story,+c.dataset.task);save()}else c.checked=!c.checked}});
 })();

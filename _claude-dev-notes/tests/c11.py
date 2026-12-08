@@ -8,7 +8,8 @@ async def main():
             errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.goto('http://localhost:8766/page.html');await pg.wait_for_timeout(500)
             if name=='light': await pg.evaluate("document.documentElement.dataset.theme='light'")
-            await pg.click('.item[data-id="c1"]') if vw>900 else None
+            await pg.click('.tabs button[data-v="codex"]')
+            if vw>900: await pg.click('.item[data-id="c1"]')
             await pg.wait_for_timeout(300)
             await pg.click('[data-chron-edit]');await pg.wait_for_timeout(500)
             await pg.evaluate("window.scrollTo(0,0);document.querySelector('.ce').scrollIntoView({block:'start'})");await pg.wait_for_timeout(300)

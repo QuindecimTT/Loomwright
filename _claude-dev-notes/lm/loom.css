@@ -1,0 +1,64 @@
+/* ---------- The Loom styles ---------- */
+.ic{width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-.125em}
+.item .dot{margin:0 3.5px}
+.item .ei{width:16px;height:16px;color:var(--c)}
+.tab .ei{width:13px;height:13px;color:var(--c)}
+.med .mi .mic{position:static;inset:auto;width:46%;height:46%;color:#fff;filter:drop-shadow(0 2px 14px rgba(0,0,0,.35))}
+.med .mib{position:absolute;right:4px;bottom:4px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--c);color:var(--c);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.med .mib .ic{position:static;inset:auto;width:22px;height:22px}
+.tline{display:flex;align-items:center;gap:14px}.tline .title{flex:1;min-width:0}
+.icbtn{flex:none;width:64px;height:64px;margin-top:6px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--tc,var(--acc)) 55%,var(--line));background:color-mix(in srgb,var(--tc,var(--acc)) 9%,transparent);color:var(--tc,var(--acc));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.icbtn.has{border-style:solid;background:color-mix(in srgb,var(--tc,var(--acc)) 16%,transparent)}
+.icbtn:hover{border-style:solid;background:color-mix(in srgb,var(--tc,var(--acc)) 24%,transparent)}
+.icbtn .ic{width:26px;height:26px}.icbtn span{font-size:24px;line-height:1}.icbtn small{font-size:11px;color:var(--mut)}
+.icq{display:block;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.icg{max-height:50vh;overflow:auto;margin:12px 0 4px;padding-right:4px}
+.icg h4{font:700 15px "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+.icgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.icb{height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;color:var(--ic,var(--acc))}
+.icb .ic{width:25px;height:25px}
+.icb:hover{border-color:var(--ic,var(--acc));background:color-mix(in srgb,var(--ic,var(--acc)) 16%,var(--panel2))}
+.icb.on{border-color:var(--ic,var(--acc));background:color-mix(in srgb,var(--ic,var(--acc)) 28%,var(--panel2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ic,var(--acc)) 25%,transparent)}
+.icn{color:var(--mut);padding:24px;text-align:center;margin:0}
+.mbox .row .icc{margin-right:auto;color:var(--mut);font-size:12.5px;align-self:center}
+
+#loomsheet{display:none;flex:1;min-height:0}
+#codex.lmode #loomsheet{display:block}
+#codex.lmode .tabbar,#codex.lmode .panes,#codex.lmode .pbn{display:none!important}
+.lm .wa2{padding-top:10px;min-height:46px}
+.lmhero{position:relative;margin-top:clamp(10px,3vw,34px);border-radius:28px;overflow:hidden;min-height:clamp(250px,32vw,380px);display:flex;align-items:flex-end;border:1px solid var(--gl);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--acc) 24%,transparent),var(--glass) 70%);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.lmcov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.lmart{position:absolute;inset:0;color:var(--acc);opacity:.55;pointer-events:none}.lmart svg{width:100%;height:100%;display:block}
+.lmscrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 18%,color-mix(in srgb,var(--bg) 78%,transparent) 100%)}
+.lmin{position:relative;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+.lmk{display:inline-flex;align-items:center;gap:9px;font:600 var(--f-meta) Figtree,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.lmk .ic{width:15px;height:15px}
+.lm h1.lmt,.lm input.lmt{font:700 var(--f-hero)/1.02 "Cormorant Garamond",Georgia,serif;margin:0;text-shadow:var(--ts);overflow-wrap:anywhere;border-bottom:1px solid transparent}
+.lm input.lmt{padding:2px 0}.lm input.lmt:focus,.lm input.lmg:focus{border-bottom-color:var(--acc)}
+.lm .lmg{margin:0;font:italic 500 calc(var(--f-lead)*1.12)/1.4 "Cormorant Garamond",Georgia,serif;color:var(--tx);opacity:.92;text-shadow:var(--ts);max-width:46em;border-bottom:1px solid transparent}
+.lm input.lmg{padding:3px 0}
+.lmst{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.lmp{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;font-size:var(--f-meta);font-weight:500;color:color-mix(in srgb,var(--c) 60%,var(--tx));background:color-mix(in srgb,var(--c) 14%,var(--glass));border:1px solid color-mix(in srgb,var(--c) 36%,transparent)}
+.lmp .ic{width:13px;height:13px;color:var(--c)}.lmp b{font-weight:700}
+.lm .cols{margin-top:38px}
+.lmtg{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.lmtc h3{display:flex;align-items:center;gap:10px}
+.lmtc h3 .lmti{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.lmtc h3 .lmti .ic{width:16px;height:16px}
+.lmtc h3 b{margin-left:auto;font:600 var(--f-meta) Figtree,sans-serif;color:var(--mut)}
+.lmtc h3 .add{flex:none;background:var(--glass)}
+.lmte{display:flex;align-items:center;gap:10px;padding:9px 22px;border-top:1px solid var(--gl);cursor:pointer;font-size:var(--f-body)}
+.lmte:hover{background:color-mix(in srgb,var(--c) 13%,transparent)}
+.lmte .ic{width:16px;height:16px;color:var(--c)}.lmte .dot{margin:0 3.5px}
+.lmte span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lmtc .tj{border-top:1px solid var(--gl)}
+.tj.sub{padding-left:38px;font-size:calc(var(--f-body)*.94)}
+.lmpin{position:relative}.lmpin span .ic{width:15px;height:15px;color:var(--c)}
+.lmx{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:17px;line-height:1}
+.lmx:hover{background:#e5586e}
+.lmsel{margin-top:14px;max-width:360px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.lm article section.chron.editing .cehost{margin-top:4px}
+.lm .md h1,.lm .md h2,.lm .md h3{scroll-margin-top:20px}
+.lm article section.chron.empty{margin:0 0 46px;opacity:1;font-size:inherit;color:inherit}
+.lm #lm-story>.md>p:first-of-type::first-letter{float:left;font:700 calc(58px*var(--k))/.8 "Cormorant Garamond",Georgia,serif;padding:6px 12px 0 0;color:color-mix(in srgb,var(--acc) 80%,var(--tx))}
+/* ---------- /The Loom styles ---------- */

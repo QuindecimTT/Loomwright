@@ -6,10 +6,13 @@ Loomwright helps you keep every detail of an invented world in one beautiful pla
 
 ## What it does
 
+### The Loom
+The front page of your world. Loomwright opens on **The Loom**, a beautifully laid out wiki page for the whole world: its name, a tagline, a cover picture, and **the story itself**, written in the same rich editor as the Chronicle (headings, tables, pictures, secret GM notes, and `[[links]]` to any Codex entry). Pin your favourite entries as **Featured**, browse the Codex by type, and add a gallery. The world's name shows up in the Multiverse and in your exports.
+
 ### Codex
 Your world's fact sheets. Create entries for **Races, Characters, Locations, Items, Powers, and Factions**, each with its own set of fields: lifespan, role, alignment, rarity, headquarters, biography, and more.
 
-Fields that refer to other things in your world are smart dropdowns. Choosing a character's race lets you pick from the races you've already made, or **create a new one on the spot** without leaving the page. Every entry also shows its connections, so you can jump from a character to their home city, to the faction they lead, to the sword they carry.
+Fields that refer to other things in your world are smart dropdowns. Choosing a character's race lets you pick from the races you've already made, or **create a new one on the spot** without leaving the page. **Every entry can have its own icon.** Pick one from a library of about 170 pictures (people, creatures, places, items, tools, magic and more) and it appears in lists, tabs, the Loom and your exports. Every entry also shows its connections, so you can jump from a character to their home city, to the faction they lead, to the sword they carry.
 
 ### Atlas
 An interactive 3D map of your world. Every entry becomes a glowing node, and every link between them becomes a line. Drag to orbit, scroll to zoom, and click any node to see its details and everything connected to it. Hide whole categories to focus on what matters.
@@ -44,3 +47,5 @@ Exporting and importing worlds for backups and sharing is on the way, along with
 ---
 
 *Loomwright is an early version and is growing quickly.*
+
+Most icons are from [Font Awesome Free](https://fontawesome.com) by Fonticons, Inc., used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). A few icons were drawn for Loomwright.

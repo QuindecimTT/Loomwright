@@ -84,7 +84,7 @@ function renderTE(){
  const a=ARCH.find(x=>x.k===o.arch)||ARCH[3],morePicked=v.more.some(g=>g.f.some(f=>o.pick.has(f[0])));
  const used=S.entries.filter(e=>e.type===o.id).length;
  mdl(`<h2>${o.mode==='new'?'Create a new '+esc(a.n.toLowerCase())+' type':o.mode==='base'?'Details for '+esc(o.name):'Edit '+esc(o.name||'this type')}</h2>
- ${o.mode==='base'?`<p>The built-in details stay as they are. Tick any extra details you would like entries of this type to have.</p><div class="tlk"><b>Built in</b>${BASE[o.id].f.map(f=>`<span>${esc(f[1])}</span>`).join('')}</div>`
+ ${o.mode==='base'?`<p>The built-in details stay as they are. Tick any extra details you would like entries of this type to have.</p><div class="tbi"><b>Built in</b>${BASE[o.id].f.map(f=>`<span>${esc(f[1])}</span>`).join('')}</div>`
   :`<p>Name the header, pick a colour, then tick the details each entry should have.</p><div class="tnh"><input id="te-l" value="${esc(o.name)}" placeholder="Name, e.g. Planets" maxlength="40" aria-label="Name of the header"><input type="color" id="te-c" value="${esc(o.c)}" aria-label="Colour"><button type="button" class="tka" data-tearch style="--c:${a.c}">${icon(a.ic)}<span><b>${a.n}</b><small>Change kind</small></span></button></div>`}
  <label class="tdl" for="te-d">Description <small>optional. What does this type mean in your world?</small></label><textarea id="te-d" class="tdesc" rows="3" maxlength="600" placeholder="For example: Magic that anyone can learn, but that always costs something." aria-label="Description">${esc(o.desc||'')}</textarea>
  <div class="tbar2"><input type="search" id="te-q" placeholder="Find a detail…" aria-label="Find a detail" autocomplete="off"><span id="te-n" class="ten"></span></div>

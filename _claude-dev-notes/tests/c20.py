@@ -55,7 +55,7 @@ async def main():
         chk('Thing: crafted by, owned by',st['crafter']=='ref:character' and st['owner']=='ref:character' and 'born' not in st)
         # edit built-in: add a detail
         await pg.click('#list [data-tedit="item"]',force=True);await pg.wait_for_timeout(300)
-        chk('built-in editor shows locked details',await pg.locator('.tlk span').count()>=5)
+        chk('built-in editor shows locked details',await pg.locator('.tbi span').count()>=5)
         chk('built-in details are not offered again',await pg.locator('.tgi [data-tpick=rarity]').count()==0)
         await pg.check('[data-tpick=crafter]',force=True);await pg.click('[data-tesave]');await pg.wait_for_timeout(500)
         chk('extra detail added to Items',await pg.evaluate("T.item.f.some(f=>f[0]==='crafter')"))

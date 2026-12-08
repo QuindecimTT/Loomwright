@@ -14,7 +14,7 @@ working files from earlier chats.
   simply, no jargon.
 - Claude should upload changes to GitHub itself (push to `main`).
 - Version rule (from the owner): the next minor update is 0.8.x and the next
-  major update is 0.9.x. Current: **0.9.3** (type descriptions, `world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
+  major update is 0.9.x. Current: **0.9.4** (Atlas rebuilt in Canvas2D, timeline connectors, tree drag + grid, bigger Multiverse worlds). 0.9.3 was type descriptions (`world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
   (it was once mislabelled "8.2.0" on GitHub; that title should read 0.8.2).
   Always write versions as 0.x.y, tag `v0.x.y`. Next: 0.9.2 (fixes) or 0.10.0.
 - Release notes for work not yet released are queued in
@@ -34,8 +34,10 @@ auto-updates from GitHub Releases.
 
 ## Files in the repo root
 - `index.html`  the whole app (HTML, CSS, JS). This is the thing to edit.
-  Uses `<script src="three.min.js">`; the web-preview copy uses the cdnjs URL
-  `https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js` instead.
+  Since 0.9.4 the Atlas is plain Canvas2D (source `at/atlas.js` + `at/atlas.css`, spliced
+  with `scripts/resplice_at.py`), so `index.html` no longer loads three.js. The build
+  files (`copy-three.js`, the package.json dependency) are left alone and are harmless.
+  Atlas state: `AT` (camera, pan, zoom), `AF` (filters: depth = grouping steps, glow = glowing-link steps).
 - `main.js`  Electron main process (single-instance lock, cache clear IPC,
   external links open in the browser). `preload.js` exposes `clearCache`.
 - `package.json`  version lives here. The release workflow also stamps the tag.
@@ -100,12 +102,12 @@ auto-updates from GitHub Releases.
 - Run every script from inside this folder (`_claude-dev-notes`).
 
 ## Testing (headless browser, not the real Windows app)
-1. `python3 scripts/mkpage.py` (makes `page.html` with a fake three.js)
+1. `python3 scripts/mkpage.py` (makes `page.html`)
 2. `python3 -m http.server 8766 &` (inside this folder)
 3. `python3 tests/c8.py` etc. Each `tests/cN.py` is a Playwright script:
    c2 typing shortcuts, c7 toolbar, c8 Markdown round-trip, c9 player view,
    c10 export/import, c12 settings, c13 source toggle and switches,
-   c14 theme screenshots, c15 Gilded Tome screenshots, c17 The Loom + icons, c18 Trees roster/whisk + heading icons, c19 header (type) editor and deletion
+   c14 theme screenshots, c15 Gilded Tome screenshots, c17 The Loom + icons, c18 Trees roster/whisk + heading icons, c19 header (type) editor and deletion, c23 Atlas (needs the private Test World file), c24 Multiverse/Timeline/Trees screenshots + tree dragging. Note: the type editor's "Built in" list class is `.tbi` (it used to be `.tlk`, which clashed with the Timeline and hid its main line)
    (the app now starts on The Loom, so tests that need the Codex click the
    Codex tab first).
 Electron-only features (cache clear, single-instance lock) can only be tested

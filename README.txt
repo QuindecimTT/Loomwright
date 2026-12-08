@@ -17,7 +17,10 @@ Your world's fact sheets. Create entries for **Races, Characters, Locations, Ite
 Fields that refer to other things in your world are smart dropdowns. Choosing a character's race lets you pick from the races you've already made, or **create a new one on the spot** without leaving the page. **Every entry can have its own icon.** Pick one from a library of about 170 pictures (people, creatures, places, items, tools, magic and more) and it appears beside the entry's name, in lists, tabs, the Loom and your exports. The headings in the left-hand list have icons too, and you can change them. Every entry also shows its connections, so you can jump from a character to their home city, to the faction they lead, to the sword they carry.
 
 ### Atlas
-An interactive 3D map of your world. Every entry becomes a glowing node, and every link between them becomes a line. Drag to orbit, scroll to zoom, and click any node to see its details and everything connected to it. Hide whole categories to focus on what matters.
+An interactive star chart of your world. Every entry becomes a glowing star, grouped by type, and every link between them becomes a line. Drag to orbit, right-drag or Shift-drag to move the camera, scroll to zoom (you can zoom out a long way), and click any star to see its details. Its connections glow, and you choose how many steps away the glow and the grouping reach, separately. Hide whole categories to focus on what matters.
+
+### Timeline
+Every dated moment hangs from one glowing main line, with a thread of light from each card down (or up) to it.
 
 ### Trees
 Open **Trees** and you see every character as a tile. Click a name and the rest are whisked away while that person glides to the middle with their family around them. Pick **Everyone** to bring them all back. Organization charts work the same way you already know.

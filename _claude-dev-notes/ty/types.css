@@ -14,8 +14,8 @@
 .mbox .tnh input[type=color]{padding:2px;height:42px}
 .tka{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--tx);cursor:pointer;text-align:left}
 .tka .ic{width:20px;height:20px;color:var(--c)}.tka span{display:flex;flex-direction:column;line-height:1.15}.tka small{color:var(--mut);font-size:11.5px}
-.tlk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;color:var(--mut);font-size:var(--f-meta)}
-.tlk b{margin-right:4px;color:var(--tx)}.tlk span{padding:2px 9px;border:1px solid var(--line);border-radius:99px}
+.tbi{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;color:var(--mut);font-size:var(--f-meta)}
+.tbi b{margin-right:4px;color:var(--tx)}.tbi span{padding:2px 9px;border:1px solid var(--line);border-radius:99px}
 .tbar2{position:sticky;top:-22px;z-index:2;display:flex;gap:12px;align-items:center;padding:10px 0;margin-top:2px;background:linear-gradient(var(--panel) 75%,transparent)}
 .mbox .tbar2 input{flex:1;width:auto;border-radius:99px;padding:9px 16px}.ten{color:var(--mut);font-size:var(--f-meta);white-space:nowrap}
 .tg{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:0 0 10px;background:color-mix(in srgb,var(--panel2) 70%,transparent)}

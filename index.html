@@ -41,6 +41,7 @@ main{flex:1;min-height:0;position:relative}
 .grp h3 b{font:600 var(--f-meta) Figtree,sans-serif;color:var(--mut);background:var(--panel2);border-radius:99px;padding:1px 9px}
 .add{width:28px;height:28px;font-size:18px;border-radius:8px;border:1px solid var(--line);background:none;line-height:1;color:var(--mut)}
 .add:hover{color:var(--c);border-color:var(--c)}
+.grp h3 .hb{display:flex;gap:5px;align-items:center}.grp h3 .more{opacity:0;font-size:16px;letter-spacing:.5px;transition:opacity .15s,color .15s,border-color .15s}.grp h3:hover .more,.grp h3 .more:focus-visible{opacity:1}@media (hover:none){.grp h3 .more{opacity:.75}}
 .item{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;cursor:pointer;color:var(--mut)}
 .item:hover{background:var(--panel2);color:var(--tx)}
 .item.on{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--tx);font-weight:600;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 42%,transparent)}
@@ -800,9 +801,10 @@ try{Object.assign(ST,JSON.parse(localStorage.getItem(SK)))}catch(e){}
 const applyTS=()=>document.documentElement.style.setProperty('--k',String(Math.min(1.5,Math.max(.8,+ST.ts||1))));applyTS();
 const saveST=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}};
 const BASE=JSON.parse(JSON.stringify(T)),DEF={};
+const tOne=t=>t.custom&&t.l===t.p?'entry':t.l.toLowerCase();
 const paint=()=>{for(const k in T)T[k].c=ST.colors[k]||DEF[k]};
 function applyTypes(){const w=world();for(const k of Object.keys(T))delete T[k];
- for(const k in BASE)T[k]={...BASE[k],f:BASE[k].f.concat((w.xf&&w.xf[k])||[])};
+ for(const k in BASE)if(!(w.gone||[]).includes(k))T[k]={...BASE[k],f:BASE[k].f.concat((w.xf&&w.xf[k])||[])};
  (w.types||[]).forEach(d=>{T[d.id]={l:d.l,p:d.p,c:d.c,f:d.f,custom:1}});
  for(const k in T)T[k].f=T[k].f.filter(f=>!f[2].startsWith('ref:')||T[f[2].slice(4)]);
  for(const k of Object.keys(DEF))delete DEF[k];for(const k in T)DEF[k]=(BASE[k]||T[k]).c;paint()}
@@ -1348,7 +1350,7 @@ function renderSide(){
  const q=S.q.toLowerCase();
  $('#list').innerHTML=Object.entries(T).map(([k,t])=>{
   const es=live().filter(e=>e.type===k&&matchQ(e,q)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  return `<div class="grp" style="--c:${t.c}"><h3><span>${S.player?`<i class="gic">${icon(tIcon(k))}</i>`:`<button type="button" class="gic" data-ticon="${k}" title="Change the icon for ${esc(t.p.toLowerCase())}" aria-label="Change the icon for ${esc(t.p.toLowerCase())}">${icon(tIcon(k))}</button>`}${esc(t.p)}<b>${es.length}</b></span>${S.player?'':`<button class="add" data-add="${k}" title="New ${esc(t.l.toLowerCase())}" aria-label="New ${esc(t.l.toLowerCase())}">+</button>`}</h3>${es.map(e=>`<div class="item ${e.id===S.sel&&S.view!=='loom'?'on':''}" data-id="${e.id}">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="empty">Nothing here yet</p>'}</div>`}).join('')+(S.player?'':'<button class="newt" data-newtype>＋ New entry type…</button>');
+  return `<div class="grp" style="--c:${t.c}"><h3><span>${S.player?`<i class="gic">${icon(tIcon(k))}</i>`:`<button type="button" class="gic" data-ticon="${k}" title="Change the icon for ${esc(t.p.toLowerCase())}" aria-label="Change the icon for ${esc(t.p.toLowerCase())}">${icon(tIcon(k))}</button>`}${esc(t.p)}<b>${es.length}</b></span>${S.player?'':`<div class="hb"><button type="button" class="add more" data-tedit="${k}" title="Edit or delete ${esc(t.p.toLowerCase())}" aria-label="Edit or delete ${esc(t.p.toLowerCase())}">⋯</button><button class="add" data-add="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button></div>`}</h3>${es.map(e=>`<div class="item ${e.id===S.sel&&S.view!=='loom'?'on':''}" data-id="${e.id}">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="empty">Nothing here yet</p>'}</div>`}).join('')+(S.player?'':'<button class="newt" data-newtype>＋ New entry type…</button>');
 }
 const gmb=(e,k)=>`<button type="button" class="gmb ${e.sec&&e.sec[k]?'on':''}" data-gm="${k}" title="GM-only content is hidden in Player view and in exports">GM only</button>`;
 function renderSheet(){
@@ -1372,7 +1374,7 @@ function renderSheet(){
    c=`<div class="multi"><div class="chips">${cur.map(get).filter(Boolean).map(x=>`<span class="chip" style="--c:${T[x.type].c}"><i class="dot"></i>${esc(x.name||'Untitled')}<button class="x" data-rm="${k}|${x.id}" aria-label="Remove">×</button></span>`).join('')}</div><div class="selwrap"><select data-k="${k}" data-add><option value="">Add ${esc(l.toLowerCase())}…</option>${opts.map(x=>`<option value="${x.id}">${esc(x.name||'Untitled')}</option>`).join('')}<option disabled>──────────</option><option value="__new__">＋ Create new ${esc(T[rt].l.toLowerCase())}…</option></select></div></div>`}
   const w=ty.startsWith('ref:')?'div':'label';return `<${w} class="fld ${ty==='long'?'wide':''}"><span>${esc(l)}${gmb(e,k)}</span>${c}</${w}>`}).join('');
  const cs=conns(e);
- el.innerHTML=`<div class="paper"><div class="head"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${esc(t.l)}</span><div class="sp"></div>${segHtml(true)}<button class="btn" id="hist">History</button><button class="btn gmw ${e.sec&&e.sec._?'on':''}" data-gm="_" title="Hide this whole entry in Player view and in exports">${e.sec&&e.sec._?'GM-only entry ✓':'Make GM-only'}</button><button class="btn" id="mapgo">Show in Atlas</button><button class="btn danger" id="del">Delete</button></div><div class="tline"><button type="button" class="icbtn ${eIcon(e)?'has':''}" data-pickicon title="Choose an icon for this entry" aria-label="Choose an icon">${eIcon(e)?icon(eIcon(e)):'<span>＋</span>'}<small>Icon</small></button><input class="title" data-n value="${esc(e.name)}" placeholder="Untitled ${esc(t.l.toLowerCase())}" aria-label="Name"></div><div class="grid">${imgBox(e)}${fields}<div class="fld wide" id="chronbox"><span>Chronicle <small class="hintx">(a story, history or notes. Markdown works as you type)</small>${gmb(e,'story')}</span><div class="cehost"></div></div>${evBox(e)}<div class="fld wide"><span>Connections</span><div class="chips">${cs.map(chip).join('')||'<em style="color:var(--mut)">Link this entry to others using the fields above.</em>'}</div></div></div></div>`;
+ el.innerHTML=`<div class="paper"><div class="head"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${esc(t.l)}</span><div class="sp"></div>${segHtml(true)}<button class="btn" id="hist">History</button><button class="btn gmw ${e.sec&&e.sec._?'on':''}" data-gm="_" title="Hide this whole entry in Player view and in exports">${e.sec&&e.sec._?'GM-only entry ✓':'Make GM-only'}</button><button class="btn" id="mapgo">Show in Atlas</button><button class="btn danger" id="del">Delete</button></div><div class="tline"><button type="button" class="icbtn ${eIcon(e)?'has':''}" data-pickicon title="Choose an icon for this entry" aria-label="Choose an icon">${eIcon(e)?icon(eIcon(e)):'<span>＋</span>'}<small>Icon</small></button><input class="title" data-n value="${esc(e.name)}" placeholder="Untitled ${esc(tOne(t))}" aria-label="Name"></div><div class="grid">${imgBox(e)}${fields}<div class="fld wide" id="chronbox"><span>Chronicle <small class="hintx">(a story, history or notes. Markdown works as you type)</small>${gmb(e,'story')}</span><div class="cehost"></div></div>${evBox(e)}<div class="fld wide"><span>Connections</span><div class="chips">${cs.map(chip).join('')||'<em style="color:var(--mut)">Link this entry to others using the fields above.</em>'}</div></div></div></div>`;
  el.querySelectorAll('textarea').forEach(grow);hydrate(el);mountChron(el.querySelector('#chronbox .cehost'),e);
 }
 const segHtml=ed=>`<div class="seg"><button data-mode="read" class="${ed?'':'on'}">Read</button><button data-mode="edit" class="${ed?'on':''}">Edit</button></div>`;
@@ -1508,8 +1510,9 @@ $('#ov').onclick=e=>{if(e.target.id==='ov')closeDlg(false)};
 
 $('#q').oninput=e=>{S.q=e.target.value;renderSide()};
 $('#list').onclick=ev=>{
- const a=ev.target.closest('[data-add]'),i=ev.target.closest('.item'),ti=ev.target.closest('[data-ticon]');
+ const a=ev.target.closest('[data-add]'),i=ev.target.closest('.item'),ti=ev.target.closest('[data-ticon]'),te=ev.target.closest('[data-tedit]');
  if(ev.target.closest('[data-newtype]'))typeEditor();
+ else if(te)typeEditor(te.dataset.tedit);
  else if(ti)pickTypeIcon(ti.dataset.ticon);
  else if(a)askName(a.dataset.add,id=>{S.sel=id;S.edit=true;S.view==='loom'?setView('codex'):renderAll()});
  else if(i){if(S.view==='loom')openEntry(i.dataset.id,ev);else go(i.dataset.id,ev)}
@@ -2335,7 +2338,7 @@ function typeEditor(id){
  const w=world();
  if(!id)TE={isNew:true,custom:true,id:'t'+uid().slice(1),l:'',p:'',c:['#e07a5f','#81b29a','#f2cc8f','#9d8cff','#4cc9f0','#f72585','#b5e48c'][(w.types||[]).length%7],rows:[{key:'desc',l:'Description',ty:'long'}],lock:[]};
  else if(BASE[id])TE={custom:false,id,l:BASE[id].l,p:BASE[id].p,c:T[id].c,lock:BASE[id].f.map(f=>f[1]+' · '+tyName(f[2])),rows:((w.xf&&w.xf[id])||[]).map(toRow)};
- else{const d=(w.types||[]).find(x=>x.id===id);if(!d)return;TE={custom:true,id,l:d.l,p:d.p,c:d.c,lock:[],rows:d.f.map(toRow)}}
+ else{const d=(w.types||[]).find(x=>x.id===id);if(!d)return;TE={custom:true,id,l:d.p||d.l,p:d.p||d.l,c:d.c,lock:[],rows:d.f.map(toRow)}}
  renderTE();
 }
 function renderTE(){
@@ -2343,28 +2346,39 @@ function renderTE(){
  const row=(r,i)=>`<div class="tfr" data-ti="${i}"><input data-tf="l" value="${esc(r.l)}" placeholder="Field name" aria-label="Field name"><select data-tf="ty" aria-label="Field type">${FTY.map(([v,n])=>`<option value="${v}" ${v===r.ty?'selected':''}>${n}</option>`).join('')}</select>${r.ty==='sel'?`<input data-tf="opts" value="${esc(r.opts||'')}" placeholder="Option A, Option B, …" aria-label="Options">`:r.ty==='ref'?`<select data-tf="ref" aria-label="Link target">${tgt.map(([k,n])=>`<option value="${k}" ${k===r.ref?'selected':''}>${esc(n)}</option>`).join('')}</select>`:'<span></span>'}<button class="x2" data-tfu="${i}" title="Move up" aria-label="Move up">↑</button><button class="x2" data-tfd="${i}" title="Move down" aria-label="Move down">↓</button><button class="x2" data-tfx="${i}" title="Remove field" aria-label="Remove field">×</button></div>`;
  const used=S.entries.filter(e=>e.type===o.id).length;
  mdl(`<h2>${o.isNew?'New entry type':'Fields for '+esc(o.p)}</h2>
- ${o.custom?`<p>Name your type, pick a color, and choose the fields each entry will have.</p><div class="tfr" style="grid-template-columns:1fr 1fr 56px"><input id="te-l" value="${esc(o.l)}" placeholder="Singular, e.g. Deity" aria-label="Singular name"><input id="te-p" value="${esc(o.p)}" placeholder="Plural, e.g. Deities" aria-label="Plural name"><input type="color" id="te-c" value="${esc(o.c)}" aria-label="Color" style="padding:2px"></div>`:'<p>The built-in fields stay as they are. Add extra fields of your own below.</p>'}
+ ${o.custom?`<p>Name the header, pick a color, and choose the fields each entry will have.</p><div class="tfr" style="grid-template-columns:1fr 56px"><input id="te-l" value="${esc(o.l)}" placeholder="Name, e.g. Deities" aria-label="Name of the header"><input type="color" id="te-c" value="${esc(o.c)}" aria-label="Color" style="padding:2px"></div>`:'<p>The built-in fields stay as they are. Add extra fields of your own below.</p>'}
  ${o.lock.map(l=>`<div class="tfl">🔒 ${esc(l)}</div>`).join('')}
  ${o.rows.map(row).join('')}
  <button class="btn" data-tfadd>＋ Add field</button>
  <p id="te-err" style="color:#e5586e;margin:10px 0 0"></p>
- <div class="row">${o.custom&&!o.isNew?`<button class="btn danger" data-tedel ${used?'disabled title="Delete its entries first"':''}>${used?'Has '+used+' entries':'Delete type'}</button>`:''}<button class="btn" data-mclose>Cancel</button><button class="btn pri" data-tesave>Save</button></div>`,
+ <div class="row">${!o.isNew?`<button class="btn danger" data-tedel title="${used?'Deletes the header and every entry in it':'Delete this header'}">${used?'Delete header and '+used+(used===1?' entry':' entries'):'Delete header'}</button>`:''}<button class="btn" data-mclose>Cancel</button><button class="btn pri" data-tesave>Save</button></div>`,
  ev=>{const b=ev.target.closest('button');if(!b)return;
   if('tfadd' in b.dataset){TE.rows.push({key:'',l:'',ty:'text'});renderTE();const i=document.querySelectorAll('.tfr[data-ti]');i.length&&i[i.length-1].querySelector('input').focus()}
   else if(b.dataset.tfx!==undefined){TE.rows.splice(+b.dataset.tfx,1);renderTE()}
   else if(b.dataset.tfu!==undefined){const i=+b.dataset.tfu;if(i>0){[TE.rows[i-1],TE.rows[i]]=[TE.rows[i],TE.rows[i-1]];renderTE()}}
   else if(b.dataset.tfd!==undefined){const i=+b.dataset.tfd;if(i<TE.rows.length-1){[TE.rows[i+1],TE.rows[i]]=[TE.rows[i],TE.rows[i+1]];renderTE()}}
   else if('tesave' in b.dataset)saveTE();
-  else if('tedel' in b.dataset&&!b.disabled){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again to delete'}else{const w=world();w.types=(w.types||[]).filter(x=>x.id!==TE.id);delete ST.colors[TE.id];saveST();applyTypes();save();mclose();renderAll();if(S.view==='settings')renderSettings()}}},
+  else if('tedel' in b.dataset){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent=used?'Click again. This deletes '+used+(used===1?' entry':' entries')+' for good':'Click again to delete'}else delType(TE.id)}},
  ev=>{const t=ev.target;
-  if(t.id==='te-l'){TE.l=t.value}else if(t.id==='te-p'){TE.p=t.value}else if(t.id==='te-c'){TE.c=t.value}
+  if(t.id==='te-l'){TE.l=TE.p=t.value}else if(t.id==='te-c'){TE.c=t.value}
   else if(t.dataset.tf){const i=+t.closest('.tfr').dataset.ti,r=TE.rows[i];if(!r)return;
    if(t.dataset.tf==='ty'){r.ty=t.value;if(r.ty==='ref'&&!r.ref){const f=document.querySelector('.tfr[data-ti="'+i+'"]');r.ref=Object.keys(T).find(k=>k!==TE.id)||TE.id}renderTE()}
    else r[t.dataset.tf]=t.value}});
 }
+function delType(id){
+ const w=world(),gone=new Set(S.entries.filter(e=>e.type===id).map(e=>e.id));
+ S.entries.filter(e=>gone.has(e.id)).forEach(e=>(e.imgs||[]).forEach(i=>i.startsWith('http')||IDB.del(i).catch(()=>{})));
+ S.entries=S.entries.filter(e=>!gone.has(e.id));
+ S.entries.forEach(x=>{(x.ev||[]).forEach(v=>{if(gone.has(v.ref))v.ref=''});for(const k in x.f){if(Array.isArray(x.f[k]))x.f[k]=x.f[k].filter(i=>!gone.has(i));else if(gone.has(x.f[k]))x.f[k]=''}});
+ if(w.loom&&w.loom.pins)w.loom.pins=w.loom.pins.filter(i=>!gone.has(i));
+ S.tabs=S.tabs.filter(i=>!gone.has(i));if(gone.has(S.sel))S.sel=S.entries[0]?.id||null;if(gone.has(S.split))S.split=null;if(gone.has(S.tr.focus))S.tr.focus=null;if(gone.has(S.tr.org))S.tr.org='';S.at=S.tabs.indexOf(S.sel);
+ if(BASE[id]){w.gone=w.gone||[];if(!w.gone.includes(id))w.gone.push(id);if(w.xf)delete w.xf[id]}else w.types=(w.types||[]).filter(x=>x.id!==id);
+ if(w.tic)delete w.tic[id];delete ST.colors[id];saveST();applyTypes();save();mclose();pos.clear();renderAll();
+ if(S.view==='settings')renderSettings();else refreshView();toast('Header deleted.')}
+function restoreType(id){const w=world();w.gone=(w.gone||[]).filter(x=>x!==id);applyTypes();save();renderAll();if(S.view==='settings')renderSettings()}
 function saveTE(){
  const o=TE,w=world(),err=$('#te-err');
- if(o.custom){o.l=$('#te-l').value.trim();o.p=$('#te-p').value.trim();o.c=$('#te-c').value;if(!o.l||!o.p){err.textContent='Please name the type in singular and plural, for example Deity and Deities.';return}}
+ if(o.custom){o.l=o.p=$('#te-l').value.trim();o.c=$('#te-c').value;if(!o.l){err.textContent='Please give the header a name, for example Deities.';return}}
  const rows=o.rows.filter(r=>r.l.trim()),used=new Set(o.rows.map(r=>r.key).filter(Boolean));(BASE[o.id]?BASE[o.id].f:[]).forEach(f=>used.add(f[0]));
  rows.forEach(r=>{if(!r.key){let k='x_'+slug(r.l),n=2;while(used.has(k))k='x_'+slug(r.l)+'_'+n++;r.key=k;used.add(k)}});
  const tuples=rows.map(toTuple);
@@ -2373,7 +2387,7 @@ function saveTE(){
  applyTypes();save();mclose();renderAll();if(S.view==='settings')renderSettings();else refreshView();
 }
 function typesSec(){
- return `<section class="sec"><h2>Entry types</h2><p>Create your own kinds of entries, like Deities, Spells or Ships, and add extra fields to the built-in types.</p>${Object.entries(T).map(([k,t])=>`<div class="row2 typl" style="--c:${t.c}"><i class="dot"></i><span>${esc(t.p)}<br><small>${t.f.length} fields · ${t.custom?'your own type':'built in'} · ${S.entries.filter(e=>e.type===k).length} entries</small></span><button class="btn" data-te="${k}">Edit fields</button></div>`).join('')}<div class="row2"><span></span><button class="btn pri" data-te="">＋ New entry type</button></div></section>`;
+ return `<section class="sec"><h2>Entry types</h2><p>Create your own kinds of entries, like Deities, Spells or Ships, and add extra fields to the built-in types.</p>${Object.entries(T).map(([k,t])=>`<div class="row2 typl" style="--c:${t.c}"><i class="dot"></i><span>${esc(t.p)}<br><small>${t.f.length} fields · ${t.custom?'your own type':'built in'} · ${S.entries.filter(e=>e.type===k).length} entries</small></span><button class="btn" data-te="${k}">Edit fields</button></div>`).join('')}${(world().gone||[]).filter(k=>BASE[k]).map(k=>`<div class="row2 typl" style="--c:${BASE[k].c}"><i class="dot"></i><span>${esc(BASE[k].p)}<br><small>built-in header you deleted</small></span><button class="btn" data-terestore="${k}">Bring it back</button></div>`).join('')}<div class="row2"><span></span><button class="btn pri" data-te="">＋ New entry type</button></div></section>`;
 }
 
 /* ---------- Trees: family trees and organization charts ---------- */
@@ -2593,7 +2607,7 @@ async function exportMd(){
   if(embeds.length)body+='## Gallery\n\n'+embeds.join('\n')+'\n';
   files.push({n:path.get(e.id),d:enc.encode(fm.join('\n')+body)});
  }
- files.push({n:'_loomwright/world.json',d:enc.encode(JSON.stringify({name:w.name,types:w.types||[],xf:w.xf||{},cal:w.cal||null}))});
+ files.push({n:'_loomwright/world.json',d:enc.encode(JSON.stringify({name:w.name,types:w.types||[],xf:w.xf||{},cal:w.cal||null,gone:w.gone||[],tic:w.tic||{}}))});
  {const L=w.loom||{};let st=L.story?(gm?L.story:MD.stripGm(L.story)):'',home=`# ${w.name}\n\n`;if(L.tag)home+=`*${L.tag}*\n\n`;
   for(const id of new Set(MD.imgIds(st))){const b=await imgBlob(id);if(b){const ext=((b.type||'image/webp').split('/')[1]||'webp').replace('jpeg','jpg').replace('svg+xml','svg'),nm=`${id}.${ext}`;if(!files.some(f=>f.n===`_attachments/${nm}`))files.push({n:`_attachments/${nm}`,d:new Uint8Array(await b.arrayBuffer())});st=st.split('lwimg:'+id).join('_attachments/'+nm)}}
   if(st)home+=st+'\n\n---\n\n';
@@ -2615,8 +2629,8 @@ async function importFiles(list){
  const dec=new TextDecoder(),md=list.filter(f=>/\.md$/i.test(f.n)&&!/(^|\/)README\.md$/i.test(f.n)),att=new Map(list.filter(f=>!/\.(md|json)$/i.test(f.n)).map(f=>[f.n.split('/').pop().toLowerCase(),f]));
  if(!md.length)throw new Error('No Markdown notes were found in that file.');
  const nw={id:uid(),name:'Imported notes',entries:[]},meta=list.find(f=>/(^|\/)_loomwright\/world\.json$/.test(f.n));
- if(meta){try{const o=JSON.parse(dec.decode(meta.d));nw.name=(o.name||nw.name)+' (imported)';if(o.types&&o.types.length)nw.types=o.types;if(o.xf&&Object.keys(o.xf).length)nw.xf=o.xf;if(o.cal)nw.cal=o.cal}catch(e){}}
- const TT={};for(const k in BASE)TT[k]={...BASE[k],f:BASE[k].f.concat((nw.xf&&nw.xf[k])||[])};(nw.types||[]).forEach(d=>{TT[d.id]={l:d.l,p:d.p,c:d.c,f:d.f}});
+ if(meta){try{const o=JSON.parse(dec.decode(meta.d));nw.name=(o.name||nw.name)+' (imported)';if(o.types&&o.types.length)nw.types=o.types;if(o.xf&&Object.keys(o.xf).length)nw.xf=o.xf;if(o.cal)nw.cal=o.cal;if(Array.isArray(o.gone)&&o.gone.length)nw.gone=o.gone;if(o.tic&&Object.keys(o.tic).length)nw.tic=o.tic}catch(e){}}
+ const TT={};for(const k in BASE)if(!(nw.gone||[]).includes(k))TT[k]={...BASE[k],f:BASE[k].f.concat((nw.xf&&nw.xf[k])||[])};(nw.types||[]).forEach(d=>{TT[d.id]={l:d.l,p:d.p,c:d.c,f:d.f}});
  const findType=s=>{s=String(s||'').trim().toLowerCase();return s&&Object.keys(TT).find(k=>k.toLowerCase()===s||TT[k].l.toLowerCase()===s||TT[k].p.toLowerCase()===s)};
  const ensureNote=()=>{if(!TT.tnote){nw.types=nw.types||[];nw.types.push({id:'tnote',l:'Note',p:'Notes',c:'#9aa7b5',f:[['desc','Notes','long']]});TT.tnote={l:'Note',p:'Notes',c:'#9aa7b5',f:[['desc','Notes','long']]}}return'tnote'};
  const by=new Map(),pend=[],evPend=[];
@@ -2735,6 +2749,7 @@ function worldSec(){
 function setClick(b){
  if(calClick(b))return true;
  if(b.dataset.te!==undefined){typeEditor(b.dataset.te||undefined);return true}
+ if(b.dataset.terestore){restoreType(b.dataset.terestore);return true}
  const io=b.dataset.io;
  if(io){({backup:exportBackup,md:exportMd,site:exportSite,book:exportBook,import:importPick})[io]();return true}
  return false;
@@ -2776,7 +2791,7 @@ function renderLoom(fresh){
  }
  const cards=stats.map(([k,t,n])=>{
   const list=es.filter(e=>e.type===k).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  return `<div class="gl lmtc" style="--c:${t.c}"><h3><span class="lmti">${icon(tIcon(k))}</span>${esc(t.p)}<b>${n}</b>${S.player?'':`<button type="button" class="add" data-lnew="${k}" title="New ${esc(t.l.toLowerCase())}" aria-label="New ${esc(t.l.toLowerCase())}">+</button>`}</h3>${list.slice(0,6).map(e=>`<div class="lmte" data-nav="${e.id}" tabindex="0" role="link">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="none">Nothing here yet</p>'}${n>6?`<button type="button" class="tj" data-lopen="${k}">See all ${n} ${esc(t.p.toLowerCase())} →</button>`:''}</div>`}).join('');
+  return `<div class="gl lmtc" style="--c:${t.c}"><h3><span class="lmti">${icon(tIcon(k))}</span>${esc(t.p)}<b>${n}</b>${S.player?'':`<button type="button" class="add" data-lnew="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button>`}</h3>${list.slice(0,6).map(e=>`<div class="lmte" data-nav="${e.id}" tabindex="0" role="link">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="none">Nothing here yet</p>'}${n>6?`<button type="button" class="tj" data-lopen="${k}">See all ${n} ${esc(t.p.toLowerCase())} →</button>`:''}</div>`}).join('');
  art+=sec('lm-codex','The Codex',`<div class="lmtg">${cards}</div>`);
  if(L.imgs.length||ed)art+=sec('lm-gal','Gallery',ed
   ?`<div class="thumbs">${L.imgs.map((id,i)=>`<div class="th"><img data-img="${esc(id)}" alt=""><button type="button" data-lrmimg="${i}" aria-label="Remove image">×</button></div>`).join('')}<button type="button" class="addimg" data-laddimg>＋<small>Add images</small></button></div><input type="file" id="lmfile" accept="image/*" multiple hidden>`

@@ -14,7 +14,7 @@ working files from earlier chats.
   simply, no jargon.
 - Claude should upload changes to GitHub itself (push to `main`).
 - Version rule (from the owner): the next minor update is 0.8.x and the next
-  major update is 0.9.x. Current: **0.9.2** (entry type creator + browse pages). Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
+  major update is 0.9.x. Current: **0.9.3** (type descriptions, `world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
   (it was once mislabelled "8.2.0" on GitHub; that title should read 0.8.2).
   Always write versions as 0.x.y, tag `v0.x.y`. Next: 0.9.2 (fixes) or 0.10.0.
 - Release notes for work not yet released are queued in

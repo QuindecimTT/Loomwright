@@ -684,7 +684,7 @@ html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!im
 .tp .tph{position:relative;overflow:hidden;border-radius:28px;padding:clamp(24px,4vw,52px);margin:8px 0 18px;display:flex;align-items:center;gap:clamp(18px,3vw,38px);border:1px solid color-mix(in srgb,var(--c) 42%,var(--line));background:radial-gradient(120% 150% at 0% 0%,color-mix(in srgb,var(--c) 40%,transparent),transparent 62%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--c) 22%,transparent),transparent 65%),var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .tp .tpwm{position:absolute;right:-30px;top:-46px;width:min(340px,48%);aspect-ratio:1;color:var(--c);opacity:.09;transform:rotate(-14deg);pointer-events:none}.tp .tpwm .ic{width:100%;height:100%}
 .tp .tpo{position:relative;flex:none;width:clamp(84px,11vw,124px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 24%,color-mix(in srgb,var(--c) 62%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000));box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 16%,transparent),0 0 70px color-mix(in srgb,var(--c) 55%,transparent);animation:tpfloat 6s ease-in-out infinite}
-.tp .tpo .ic{width:46%;height:46%;filter:drop-shadow(0 3px 10px rgba(0,0,0,.3))}
+.tp .tpo>span{display:grid;place-items:center;width:46%;height:46%}.tp .tpo .ic{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 10px rgba(0,0,0,.3))}
 .tp .tpo::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);animation:tpspin 40s linear infinite}
 .tp .tpo::after{content:"";position:absolute;inset:-32px;border-radius:50%;border:1px dotted color-mix(in srgb,var(--c) 38%,transparent);animation:tpspin 70s linear infinite reverse}
 .tp .tpx{position:relative;min-width:0}
@@ -738,6 +738,24 @@ html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!im
 @keyframes tpspin{to{transform:rotate(360deg)}}
 @media (max-width:700px){.tp .tph{flex-direction:column;align-items:flex-start}.tpg[data-l=list] .tpt{flex-direction:column;gap:2px}}
 /* ---------- /Entry type styles ---------- */
+
+/* type description */
+.tp .tpx .tpd{margin:12px 0 0;max-width:62ch;color:var(--tx);opacity:.92;font:italic 500 clamp(16px,1.6vw,19px)/1.5 "Cormorant Garamond",Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.tp .tpx .tpd[data-tdesc]{cursor:text;border-radius:8px;transition:background .15s}.tp .tpx .tpd[data-tdesc]:hover,.tp .tpx .tpd[data-tdesc]:focus-visible{background:color-mix(in srgb,var(--c) 14%,transparent);outline:none}
+.tp .tpda{margin-top:12px;background:transparent;border:1.5px dashed color-mix(in srgb,var(--c) 55%,var(--line));color:var(--mut);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer;transition:all .15s}.tp .tpda:hover{color:var(--tx);border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.tp .tpx .tdesc{margin-top:12px;width:min(560px,100%)}.tp .tpdb{display:flex;gap:8px;margin-top:8px}
+.tdesc{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2,rgba(255,255,255,.04));color:var(--tx);font:inherit;line-height:1.45}.tdesc:focus{outline:none;border-color:var(--acc,#5ee0c4)}
+.mbox .tdl{display:block;margin:2px 0 6px;font-weight:600}.mbox .tdl small{font-weight:400;color:var(--mut);margin-left:6px}.mbox .tdesc{margin-bottom:12px}
+.lmtc .lmtd{margin:2px 0 8px;font-size:12.5px;line-height:1.4;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* type description */
+.tp .tpx .tpd{margin:12px 0 0;max-width:62ch;color:var(--tx);opacity:.92;font:italic 500 clamp(16px,1.6vw,19px)/1.5 "Cormorant Garamond",Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.tp .tpx .tpd[data-tdesc]{cursor:text;border-radius:8px;transition:background .15s}.tp .tpx .tpd[data-tdesc]:hover,.tp .tpx .tpd[data-tdesc]:focus-visible{background:color-mix(in srgb,var(--c) 14%,transparent);outline:none}
+.tp .tpda{margin-top:12px;background:transparent;border:1.5px dashed color-mix(in srgb,var(--c) 55%,var(--line));color:var(--mut);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer;transition:all .15s}.tp .tpda:hover{color:var(--tx);border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.tp .tpx .tdesc{margin-top:12px;width:min(560px,100%)}.tp .tpdb{display:flex;gap:8px;margin-top:8px}
+.tdesc{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2,rgba(255,255,255,.04));color:var(--tx);font:inherit;line-height:1.45}.tdesc:focus{outline:none;border-color:var(--acc,#5ee0c4)}
+.mbox .tdl{display:block;margin:2px 0 6px;font-weight:600}.mbox .tdl small{font-weight:400;color:var(--mut);margin-left:6px}.mbox .tdesc{margin-bottom:12px}
+.lmtc .lmtd{margin:2px 0 8px;font-size:12.5px;line-height:1.4;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* ---------- The Loom styles ---------- */
 .ic{width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-.125em}
 .item .dot{margin:0 3.5px}
@@ -2034,6 +2052,7 @@ function mvFrame(ts){
 const THEMES=[['system','System','Follows your device','linear-gradient(90deg,#080d15 50%,#e6ecf2 50%)','#162132','#62e0c6'],['light','Light','Clean daylight','#e6ecf2','#f9fbfd','#1c7c8f'],['dark','Dark','Deep midnight','#080d15','#0f1723','#62e0c6']];
 const PREM=[['leather','Gilded Tome','Red leather, gold filigree, hand stitching','linear-gradient(160deg,#7a1f2e,#35090f)','#4c161c','#e5bb58'],['ember','Ember Court','Black glass and living embers','linear-gradient(180deg,#150b08,#6a2a0e)','#22120d','#ff8a4a'],['glade','Moonlit Glade','Mossy greens, drifting fireflies','linear-gradient(180deg,#07140f,#1b5a36)','#112519','#9be37a'],['inkwell','Inkwell Archive','Sepia vellum, quill-ink accents','linear-gradient(180deg,#d8c196,#efe3c8)','#f6ecd6','#8a3f1c'],['neon','Neon Rift','Electric night, humming glow','linear-gradient(180deg,#0a0716,#6a1388)','#170f33','#ff3da8'],['starforged','Starforged','Deep space, orbiting rings','linear-gradient(180deg,#04060f,#2a479a)','#0f1830','#7aa2ff']];
 const LOG=[
+ ['0.9.3',['Every entry type can now have a short description, so you can say what Powers, Races or Planets mean in your world. Click "Add a description" on the type\'s page, or write it in Edit details. It stays blank until you write something, and it also shows on the type\'s card on The Loom','The round icon at the top of each type\'s page is now centred properly']],
  ['0.9.2',['Making a new entry type is completely redone. First you pick what kind of thing it is: a Being (births, family, abilities), a Place (founding, ruler, wars, geography), a Thing (maker, owner, materials, powers) or Anything (every detail there is). Then you tick the details you want from a big catalogue of about 140, or add your own','Click any heading in the left-hand list, or its card on The Loom, to open a page with every entry of that type. It has a search box, sorting, A to Z jumps, Cards, List and Wall layouts and a Surprise me button','New entry types have one name (no singular and plural) and any heading can now be deleted. Deleted built-in headings can be restored from Settings','Built-in types such as Characters and Locations can pick up extra details from the catalogue too','Timeline and Atlas understand the new details (destroyed, when it happens, founded, created) so custom types appear in them']],
  ['0.9.1',['The Family tree now opens on every character as a grid of tiles. Click a name and the others whisk away while that person glides to the middle as the focus','The Family tree no longer reopens on the last person you looked at. It always starts from everyone (the "Open family tree" link on an entry still goes straight to that person)','An entry\'s icon now sits beside its name. It no longer replaces the portrait picture','Every heading in the left-hand list (Races, Characters, Locations and so on) now has an icon. Races use a person, Powers get a random magic icon, and you can click any heading icon to choose your own']],
  ['0.9.0',['A new home page, The Loom, is the first thing you see. It is the front page of your world, laid out like a beautifully written wiki: your world’s name, a one-line tagline, an optional cover picture and a story that reads like a book','Write your world’s story in the same document editor as Chronicle. Link any entry with [[double brackets]], add pictures and tables, and switch between Read and Edit at the top of the page','Feature your favourite entries, take a tour of every part of the Codex, add new entries from the page, and keep a gallery of world art','Rename your world right on The Loom. The new name appears in the Multiverse, along with your tagline when you hover a planet','Every entry can now have an icon. Choose from 167 icons for people, creatures, places, weapons, treasure, magic and more, with search. Icons show in the Codex list, on the entry portrait, in tabs and on The Loom','The Loom and entry icons are included in backups, the website page, the world bible and Markdown exports']],
@@ -2495,11 +2514,14 @@ const toRow=f=>{const[k,l,ty]=f;if(ty.startsWith('sel:'))return{key:k,l,ty:'sel'
 const toTuple=r=>[r.key,r.l.trim(),r.ty==='sel'?'sel:'+(r.opts||'').split(',').map(x=>x.trim()).filter(Boolean).join(','):r.ty==='ref'?'ref:'+r.ref:r.ty];
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,20)||'f';
 function teFrom(o,tuples){o.pick=new Set();o.defs=new Map();o.rows=[];tuples.forEach(t=>{if(CATKEYS.has(t[0])){o.pick.add(t[0]);o.defs.set(t[0],t)}else o.rows.push(toRow(t))});return o}
+/* a short description for each header (kept in world().tdesc[typeId]) */
+function tDesc(k){return ((world().tdesc||{})[k]||'').trim()}
+function setTDesc(k,v){const w=world();v=(v||'').trim().slice(0,600);if(v){(w.tdesc=w.tdesc||{})[k]=v}else if(w.tdesc)delete w.tdesc[k]}
 function typeEditor(id){
  const w=world();
- if(!id)TE={mode:'new',step:1,id:'t'+uid().slice(1),name:'',c:['#e07a5f','#81b29a','#f2cc8f','#9d8cff','#4cc9f0','#f72585','#b5e48c'][(w.types||[]).length%7],arch:null,pick:new Set(),defs:new Map(),rows:[]};
- else if(BASE[id])TE=teFrom({mode:'base',step:2,id,name:BASE[id].p,c:T[id]?T[id].c:BASE[id].c,arch:typeArch(id)},(w.xf&&w.xf[id])||[]);
- else{const d=(w.types||[]).find(x=>x.id===id);if(!d)return;TE=teFrom({mode:'custom',step:2,id,name:d.p||d.l,c:d.c,arch:d.arch||'misc'},d.f)}
+ if(!id)TE={mode:'new',step:1,id:'t'+uid().slice(1),name:'',desc:'',c:['#e07a5f','#81b29a','#f2cc8f','#9d8cff','#4cc9f0','#f72585','#b5e48c'][(w.types||[]).length%7],arch:null,pick:new Set(),defs:new Map(),rows:[]};
+ else if(BASE[id])TE=teFrom({mode:'base',step:2,id,desc:tDesc(id),name:BASE[id].p,c:T[id]?T[id].c:BASE[id].c,arch:typeArch(id)},(w.xf&&w.xf[id])||[]);
+ else{const d=(w.types||[]).find(x=>x.id===id);if(!d)return;TE=teFrom({mode:'custom',step:2,id,desc:tDesc(id),name:d.p||d.l,c:d.c,arch:d.arch||'misc'},d.f)}
  renderTE()}
 function renderTE(){
  const o=TE,box=$('#mbox'),keep=box?box.scrollTop:0;
@@ -2515,6 +2537,7 @@ function renderTE(){
  mdl(`<h2>${o.mode==='new'?'Create a new '+esc(a.n.toLowerCase())+' type':o.mode==='base'?'Details for '+esc(o.name):'Edit '+esc(o.name||'this type')}</h2>
  ${o.mode==='base'?`<p>The built-in details stay as they are. Tick any extra details you would like entries of this type to have.</p><div class="tlk"><b>Built in</b>${BASE[o.id].f.map(f=>`<span>${esc(f[1])}</span>`).join('')}</div>`
   :`<p>Name the header, pick a colour, then tick the details each entry should have.</p><div class="tnh"><input id="te-l" value="${esc(o.name)}" placeholder="Name, e.g. Planets" maxlength="40" aria-label="Name of the header"><input type="color" id="te-c" value="${esc(o.c)}" aria-label="Colour"><button type="button" class="tka" data-tearch style="--c:${a.c}">${icon(a.ic)}<span><b>${a.n}</b><small>Change kind</small></span></button></div>`}
+ <label class="tdl" for="te-d">Description <small>optional. What does this type mean in your world?</small></label><textarea id="te-d" class="tdesc" rows="3" maxlength="600" placeholder="For example: Magic that anyone can learn, but that always costs something." aria-label="Description">${esc(o.desc||'')}</textarea>
  <div class="tbar2"><input type="search" id="te-q" placeholder="Find a detail…" aria-label="Find a detail" autocomplete="off"><span id="te-n" class="ten"></span></div>
  <div id="te-g">${v.own.map(grp).join('')}${v.more.length?`<details class="tmore" ${morePicked?'open':''}><summary>More details from other kinds <small>${v.more.reduce((n,g)=>n+g.f.length,0)} more</small></summary>${v.more.map(grp).join('')}</details>`:''}<p class="tnone" id="te-none" hidden>No detail matches that.</p></div>
  <h3 class="tcust">Your own details</h3>${o.rows.map(row).join('')}
@@ -2540,7 +2563,7 @@ function teClick(ev){
  else if('tesave' in d)saveTE();
  else if('tedel' in d){const used=S.entries.filter(e=>e.type===TE.id).length;if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent=used?'Click again. This deletes '+used+(used===1?' entry':' entries')+' for good':'Click again to delete'}else delType(TE.id)}}
 function teInput(ev){const t=ev.target;
- if(t.id==='te-l')TE.name=t.value;else if(t.id==='te-c')TE.c=t.value;
+ if(t.id==='te-l')TE.name=t.value;else if(t.id==='te-c')TE.c=t.value;else if(t.id==='te-d')TE.desc=t.value;
  else if(t.id==='te-q')teFilter(t.value);
  else if(t.dataset.tpick){if(t.checked)TE.pick.add(t.dataset.tpick);else TE.pick.delete(t.dataset.tpick);teCount()}
  else if(t.dataset.tf){const i=+t.closest('.tfr').dataset.ti,r=TE.rows[i];if(!r)return;
@@ -2554,7 +2577,7 @@ function delType(id){
  if(w.loom&&w.loom.pins)w.loom.pins=w.loom.pins.filter(i=>!gone.has(i));
  S.tabs=S.tabs.filter(i=>!gone.has(i));if(gone.has(S.sel))S.sel=S.entries[0]?.id||null;if(gone.has(S.split))S.split=null;if(gone.has(S.tr.focus))S.tr.focus=null;if(gone.has(S.tr.org))S.tr.org='';S.at=S.tabs.indexOf(S.sel);
  if(BASE[id]){w.gone=w.gone||[];if(!w.gone.includes(id))w.gone.push(id);if(w.xf)delete w.xf[id]}else w.types=(w.types||[]).filter(x=>x.id!==id);
- if(w.tic)delete w.tic[id];delete ST.colors[id];saveST();applyTypes();save();mclose();pos.clear();
+ if(w.tic)delete w.tic[id];if(w.tdesc)delete w.tdesc[id];delete ST.colors[id];saveST();applyTypes();save();mclose();pos.clear();
  const wasHere=S.view==='type'&&S.tk===id;if(wasHere)S.tk=null;
  renderAll();if(wasHere)setView('loom');else if(S.view==='settings')renderSettings();else refreshView();toast('Header deleted.')}
 function restoreType(id){const w=world();w.gone=(w.gone||[]).filter(x=>x!==id);applyTypes();save();renderAll();if(S.view==='settings')renderSettings()}
@@ -2571,6 +2594,7 @@ function saveTE(){
  const tuples=picked.concat(rows.map(toTuple));
  if(o.mode!=='base'){w.types=w.types||[];const d={id:o.id,l:o.name,p:o.name,c:o.c,f:tuples,arch:o.arch},i=w.types.findIndex(x=>x.id===o.id);if(i>=0)w.types[i]=d;else w.types.push(d);delete ST.colors[o.id];saveST();w.tic=w.tic||{};if(!w.tic[o.id])w.tic[o.id]=ARCH_IC[o.arch]}
  else{w.xf=w.xf||{};if(tuples.length)w.xf[o.id]=tuples;else delete w.xf[o.id]}
+ setTDesc(o.id,($('#te-d')||{}).value);
  applyTypes();save();mclose();renderAll();
  if(o.mode==='new'){S.tk=o.id;setView('type')}else if(S.view==='settings')renderSettings();else refreshView()}
 
@@ -2607,16 +2631,23 @@ function renderType(fresh){
  const keep=fresh?0:el.scrollTop;
  el.innerHTML=`<div class="wk tp" style="--c:${t.c}">
  <div class="wa2"><button class="btn" data-tvhome>← The Loom</button><span class="sp"></span>${S.player?'':`<button class="btn" data-tvedit>Edit details</button><button class="btn pri" data-lnew="${k}">＋ New ${esc(tOne(t))}</button>`}</div>
- <header class="tph"><span class="tpwm" aria-hidden="true">${icon(tIcon(k))}</span><div class="tpo" aria-hidden="true"><span>${icon(tIcon(k))}</span></div><div class="tpx"><span class="lmk">${esc(archName(typeArch(k)))}${BASE[k]?'':' · your own type'}</span><h1>${esc(t.p)}</h1><p id="tpst">${tpStats(k)}</p></div></header>
+ <header class="tph"><span class="tpwm" aria-hidden="true">${icon(tIcon(k))}</span><div class="tpo" aria-hidden="true"><span>${icon(tIcon(k))}</span></div><div class="tpx"><span class="lmk">${esc(archName(typeArch(k)))}${BASE[k]?'':' · your own type'}</span><h1>${esc(t.p)}</h1><p id="tpst">${tpStats(k)}</p><div id="tpdw">${tpDesc(k)}</div></div></header>
  ${live().some(e=>e.type===k)?`<div class="tpbar"><input type="search" id="tpq" data-tvq value="${esc(S.tpq)}" placeholder="Search ${esc(t.p.toLowerCase())}…" aria-label="Search" autocomplete="off"><select data-tvs aria-label="Sort">${TSORT.map(([v,n])=>`<option value="${v}" ${v===S.tso?'selected':''}>${n}</option>`).join('')}</select><div class="seg" role="group" aria-label="Layout">${[['cards','Cards'],['list','List'],['wall','Wall']].map(([v,n])=>`<button type="button" data-tvl="${v}" class="${v===S.tvw?'on':''}">${n}</button>`).join('')}</div><button type="button" class="btn" data-tvsurp title="Open a random one">✦ Surprise me</button></div>`:''}
  <div id="tpgw">${tpGrid(k,true)}</div></div>`;
  hydrate(el);el.scrollTop=keep;sceneSync(el)}
+function tpDesc(k,edit){const d=tDesc(k);
+ if(edit)return `<textarea id="tpdt" class="tdesc" rows="3" maxlength="600" placeholder="What does ${esc(T[k].p.toLowerCase())} mean in your world?" aria-label="Description">${esc(d)}</textarea><div class="tpdb"><button class="btn pri" data-tdsave>Save</button><button class="btn" data-tdcancel>Cancel</button></div>`;
+ if(d)return S.player?`<p class="tpd">${esc(d)}</p>`:`<p class="tpd" data-tdesc tabindex="0" role="button" title="Click to edit the description">${esc(d)}</p>`;
+ return S.player?'':`<button type="button" class="tpda" data-tdesc>＋ Add a description</button>`}
 function tpRegrid(anim){const k=S.tk,w=$('#tpgw');if(!w)return;w.innerHTML=tpGrid(k,anim);hydrate(w);const s=$('#tpst');if(s)s.innerHTML=tpStats(k)}
 (function(){
  const sh=$('#loomsheet');
- sh.addEventListener('click',ev=>{if(S.view!=='type')return;const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ sh.addEventListener('click',ev=>{if(S.view!=='type')return;const b=ev.target.closest('button,[data-tdesc]');if(!b)return;const d=b.dataset;
   if('tvhome' in d)setView('loom');
   else if('tvedit' in d)typeEditor(S.tk);
+  else if('tdesc' in d){const w=$('#tpdw');if(w){w.innerHTML=tpDesc(S.tk,true);const t=$('#tpdt');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
+  else if('tdsave' in d){setTDesc(S.tk,($('#tpdt')||{}).value);save();const w=$('#tpdw');if(w)w.innerHTML=tpDesc(S.tk);if(S.view==='loom')renderLoom()}
+  else if('tdcancel' in d){const w=$('#tpdw');if(w)w.innerHTML=tpDesc(S.tk)}
   else if(d.tvl){S.tvw=d.tvl;sh.querySelectorAll('[data-tvl]').forEach(x=>x.classList.toggle('on',x===b));tpRegrid(true)}
   else if('tvsurp' in d){const{list}=tpList(S.tk);if(list.length)openEntry(list[Math.floor(Math.random()*list.length)].id,{})}
   else if(d.tvaz){const c=sh.querySelector('.tpc[data-ltr="'+d.tvaz+'"]');if(c)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
@@ -2624,7 +2655,8 @@ function tpRegrid(anim){const k=S.tk,w=$('#tpgw');if(!w)return;w.innerHTML=tpGri
  sh.addEventListener('change',ev=>{if(S.view==='type'&&ev.target.dataset.tvs!==undefined){S.tso=ev.target.value;tpRegrid(true)}});
  sh.addEventListener('pointermove',ev=>{if(S.view!=='type'||RM||ev.pointerType==='touch')return;const c=ev.target.closest('.tpc');if(!c||S.tvw!=='cards')return;const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%')});
  sh.addEventListener('pointerout',ev=>{const c=ev.target.closest&&ev.target.closest('.tpc');if(c&&!c.contains(ev.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
- sh.addEventListener('keydown',ev=>{if(S.view==='type'&&(ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('tpc')){ev.preventDefault();openEntry(ev.target.dataset.nav,ev)}});
+ sh.addEventListener('keydown',ev=>{if(S.view==='type'&&ev.key==='Enter'&&ev.target.dataset&&ev.target.dataset.tdesc!==undefined){ev.preventDefault();ev.target.click();return}
+  if(S.view==='type'&&(ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('tpc')){ev.preventDefault();openEntry(ev.target.dataset.nav,ev)}});
 })();
 /* ---------- /Entry types ---------- */
 function typesSec(){
@@ -2848,7 +2880,7 @@ async function exportMd(){
   if(embeds.length)body+='## Gallery\n\n'+embeds.join('\n')+'\n';
   files.push({n:path.get(e.id),d:enc.encode(fm.join('\n')+body)});
  }
- files.push({n:'_loomwright/world.json',d:enc.encode(JSON.stringify({name:w.name,types:w.types||[],xf:w.xf||{},cal:w.cal||null,gone:w.gone||[],tic:w.tic||{}}))});
+ files.push({n:'_loomwright/world.json',d:enc.encode(JSON.stringify({name:w.name,types:w.types||[],xf:w.xf||{},cal:w.cal||null,gone:w.gone||[],tic:w.tic||{},tdesc:w.tdesc||{}}))});
  {const L=w.loom||{};let st=L.story?(gm?L.story:MD.stripGm(L.story)):'',home=`# ${w.name}\n\n`;if(L.tag)home+=`*${L.tag}*\n\n`;
   for(const id of new Set(MD.imgIds(st))){const b=await imgBlob(id);if(b){const ext=((b.type||'image/webp').split('/')[1]||'webp').replace('jpeg','jpg').replace('svg+xml','svg'),nm=`${id}.${ext}`;if(!files.some(f=>f.n===`_attachments/${nm}`))files.push({n:`_attachments/${nm}`,d:new Uint8Array(await b.arrayBuffer())});st=st.split('lwimg:'+id).join('_attachments/'+nm)}}
   if(st)home+=st+'\n\n---\n\n';
@@ -2870,7 +2902,7 @@ async function importFiles(list){
  const dec=new TextDecoder(),md=list.filter(f=>/\.md$/i.test(f.n)&&!/(^|\/)README\.md$/i.test(f.n)),att=new Map(list.filter(f=>!/\.(md|json)$/i.test(f.n)).map(f=>[f.n.split('/').pop().toLowerCase(),f]));
  if(!md.length)throw new Error('No Markdown notes were found in that file.');
  const nw={id:uid(),name:'Imported notes',entries:[]},meta=list.find(f=>/(^|\/)_loomwright\/world\.json$/.test(f.n));
- if(meta){try{const o=JSON.parse(dec.decode(meta.d));nw.name=(o.name||nw.name)+' (imported)';if(o.types&&o.types.length)nw.types=o.types;if(o.xf&&Object.keys(o.xf).length)nw.xf=o.xf;if(o.cal)nw.cal=o.cal;if(Array.isArray(o.gone)&&o.gone.length)nw.gone=o.gone;if(o.tic&&Object.keys(o.tic).length)nw.tic=o.tic}catch(e){}}
+ if(meta){try{const o=JSON.parse(dec.decode(meta.d));nw.name=(o.name||nw.name)+' (imported)';if(o.types&&o.types.length)nw.types=o.types;if(o.xf&&Object.keys(o.xf).length)nw.xf=o.xf;if(o.cal)nw.cal=o.cal;if(Array.isArray(o.gone)&&o.gone.length)nw.gone=o.gone;if(o.tic&&Object.keys(o.tic).length)nw.tic=o.tic;if(o.tdesc&&Object.keys(o.tdesc).length)nw.tdesc=o.tdesc}catch(e){}}
  const TT={};for(const k in BASE)if(!(nw.gone||[]).includes(k))TT[k]={...BASE[k],f:BASE[k].f.concat((nw.xf&&nw.xf[k])||[])};(nw.types||[]).forEach(d=>{TT[d.id]={l:d.l,p:d.p,c:d.c,f:d.f}});
  const findType=s=>{s=String(s||'').trim().toLowerCase();return s&&Object.keys(TT).find(k=>k.toLowerCase()===s||TT[k].l.toLowerCase()===s||TT[k].p.toLowerCase()===s)};
  const ensureNote=()=>{if(!TT.tnote){nw.types=nw.types||[];nw.types.push({id:'tnote',l:'Note',p:'Notes',c:'#9aa7b5',f:[['desc','Notes','long']]});TT.tnote={l:'Note',p:'Notes',c:'#9aa7b5',f:[['desc','Notes','long']]}}return'tnote'};
@@ -3032,7 +3064,7 @@ function renderLoom(fresh){
  }
  const cards=stats.map(([k,t,n])=>{
   const list=es.filter(e=>e.type===k).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  return `<div class="gl lmtc" style="--c:${t.c}"><h3><span class="lmti">${icon(tIcon(k))}</span><button type="button" class="lmtn" data-lopen="${k}" title="See every ${esc(t.p.toLowerCase())}">${esc(t.p)}</button><b>${n}</b>${S.player?'':`<button type="button" class="add" data-lnew="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button>`}</h3>${list.slice(0,6).map(e=>`<div class="lmte" data-nav="${e.id}" tabindex="0" role="link">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="none">Nothing here yet</p>'}${n>6?`<button type="button" class="tj" data-lopen="${k}">See all ${n} ${esc(t.p.toLowerCase())} →</button>`:''}</div>`}).join('');
+  return `<div class="gl lmtc" style="--c:${t.c}"><h3><span class="lmti">${icon(tIcon(k))}</span><button type="button" class="lmtn" data-lopen="${k}" title="See every ${esc(t.p.toLowerCase())}">${esc(t.p)}</button><b>${n}</b>${S.player?'':`<button type="button" class="add" data-lnew="${k}" title="New ${esc(tOne(t))}" aria-label="New ${esc(tOne(t))}">+</button>`}</h3>${tDesc(k)?`<p class="lmtd">${esc(tDesc(k))}</p>`:''}${list.slice(0,6).map(e=>`<div class="lmte" data-nav="${e.id}" tabindex="0" role="link">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="none">Nothing here yet</p>'}${n>6?`<button type="button" class="tj" data-lopen="${k}">See all ${n} ${esc(t.p.toLowerCase())} →</button>`:''}</div>`}).join('');
  art+=sec('lm-codex','The Codex',`<div class="lmtg">${cards}</div>`);
  if(L.imgs.length||ed)art+=sec('lm-gal','Gallery',ed
   ?`<div class="thumbs">${L.imgs.map((id,i)=>`<div class="th"><img data-img="${esc(id)}" alt=""><button type="button" data-lrmimg="${i}" aria-label="Remove image">×</button></div>`).join('')}<button type="button" class="addimg" data-laddimg>＋<small>Add images</small></button></div><input type="file" id="lmfile" accept="image/*" multiple hidden>`

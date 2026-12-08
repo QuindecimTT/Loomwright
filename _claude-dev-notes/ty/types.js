@@ -63,11 +63,14 @@ const toRow=f=>{const[k,l,ty]=f;if(ty.startsWith('sel:'))return{key:k,l,ty:'sel'
 const toTuple=r=>[r.key,r.l.trim(),r.ty==='sel'?'sel:'+(r.opts||'').split(',').map(x=>x.trim()).filter(Boolean).join(','):r.ty==='ref'?'ref:'+r.ref:r.ty];
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,20)||'f';
 function teFrom(o,tuples){o.pick=new Set();o.defs=new Map();o.rows=[];tuples.forEach(t=>{if(CATKEYS.has(t[0])){o.pick.add(t[0]);o.defs.set(t[0],t)}else o.rows.push(toRow(t))});return o}
+/* a short description for each header (kept in world().tdesc[typeId]) */
+function tDesc(k){return ((world().tdesc||{})[k]||'').trim()}
+function setTDesc(k,v){const w=world();v=(v||'').trim().slice(0,600);if(v){(w.tdesc=w.tdesc||{})[k]=v}else if(w.tdesc)delete w.tdesc[k]}
 function typeEditor(id){
  const w=world();
- if(!id)TE={mode:'new',step:1,id:'t'+uid().slice(1),name:'',c:['#e07a5f','#81b29a','#f2cc8f','#9d8cff','#4cc9f0','#f72585','#b5e48c'][(w.types||[]).length%7],arch:null,pick:new Set(),defs:new Map(),rows:[]};
- else if(BASE[id])TE=teFrom({mode:'base',step:2,id,name:BASE[id].p,c:T[id]?T[id].c:BASE[id].c,arch:typeArch(id)},(w.xf&&w.xf[id])||[]);
- else{const d=(w.types||[]).find(x=>x.id===id);if(!d)return;TE=teFrom({mode:'custom',step:2,id,name:d.p||d.l,c:d.c,arch:d.arch||'misc'},d.f)}
+ if(!id)TE={mode:'new',step:1,id:'t'+uid().slice(1),name:'',desc:'',c:['#e07a5f','#81b29a','#f2cc8f','#9d8cff','#4cc9f0','#f72585','#b5e48c'][(w.types||[]).length%7],arch:null,pick:new Set(),defs:new Map(),rows:[]};
+ else if(BASE[id])TE=teFrom({mode:'base',step:2,id,desc:tDesc(id),name:BASE[id].p,c:T[id]?T[id].c:BASE[id].c,arch:typeArch(id)},(w.xf&&w.xf[id])||[]);
+ else{const d=(w.types||[]).find(x=>x.id===id);if(!d)return;TE=teFrom({mode:'custom',step:2,id,desc:tDesc(id),name:d.p||d.l,c:d.c,arch:d.arch||'misc'},d.f)}
  renderTE()}
 function renderTE(){
  const o=TE,box=$('#mbox'),keep=box?box.scrollTop:0;
@@ -83,6 +86,7 @@ function renderTE(){
  mdl(`<h2>${o.mode==='new'?'Create a new '+esc(a.n.toLowerCase())+' type':o.mode==='base'?'Details for '+esc(o.name):'Edit '+esc(o.name||'this type')}</h2>
  ${o.mode==='base'?`<p>The built-in details stay as they are. Tick any extra details you would like entries of this type to have.</p><div class="tlk"><b>Built in</b>${BASE[o.id].f.map(f=>`<span>${esc(f[1])}</span>`).join('')}</div>`
   :`<p>Name the header, pick a colour, then tick the details each entry should have.</p><div class="tnh"><input id="te-l" value="${esc(o.name)}" placeholder="Name, e.g. Planets" maxlength="40" aria-label="Name of the header"><input type="color" id="te-c" value="${esc(o.c)}" aria-label="Colour"><button type="button" class="tka" data-tearch style="--c:${a.c}">${icon(a.ic)}<span><b>${a.n}</b><small>Change kind</small></span></button></div>`}
+ <label class="tdl" for="te-d">Description <small>optional. What does this type mean in your world?</small></label><textarea id="te-d" class="tdesc" rows="3" maxlength="600" placeholder="For example: Magic that anyone can learn, but that always costs something." aria-label="Description">${esc(o.desc||'')}</textarea>
  <div class="tbar2"><input type="search" id="te-q" placeholder="Find a detail…" aria-label="Find a detail" autocomplete="off"><span id="te-n" class="ten"></span></div>
  <div id="te-g">${v.own.map(grp).join('')}${v.more.length?`<details class="tmore" ${morePicked?'open':''}><summary>More details from other kinds <small>${v.more.reduce((n,g)=>n+g.f.length,0)} more</small></summary>${v.more.map(grp).join('')}</details>`:''}<p class="tnone" id="te-none" hidden>No detail matches that.</p></div>
  <h3 class="tcust">Your own details</h3>${o.rows.map(row).join('')}
@@ -108,7 +112,7 @@ function teClick(ev){
  else if('tesave' in d)saveTE();
  else if('tedel' in d){const used=S.entries.filter(e=>e.type===TE.id).length;if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent=used?'Click again. This deletes '+used+(used===1?' entry':' entries')+' for good':'Click again to delete'}else delType(TE.id)}}
 function teInput(ev){const t=ev.target;
- if(t.id==='te-l')TE.name=t.value;else if(t.id==='te-c')TE.c=t.value;
+ if(t.id==='te-l')TE.name=t.value;else if(t.id==='te-c')TE.c=t.value;else if(t.id==='te-d')TE.desc=t.value;
  else if(t.id==='te-q')teFilter(t.value);
  else if(t.dataset.tpick){if(t.checked)TE.pick.add(t.dataset.tpick);else TE.pick.delete(t.dataset.tpick);teCount()}
  else if(t.dataset.tf){const i=+t.closest('.tfr').dataset.ti,r=TE.rows[i];if(!r)return;
@@ -122,7 +126,7 @@ function delType(id){
  if(w.loom&&w.loom.pins)w.loom.pins=w.loom.pins.filter(i=>!gone.has(i));
  S.tabs=S.tabs.filter(i=>!gone.has(i));if(gone.has(S.sel))S.sel=S.entries[0]?.id||null;if(gone.has(S.split))S.split=null;if(gone.has(S.tr.focus))S.tr.focus=null;if(gone.has(S.tr.org))S.tr.org='';S.at=S.tabs.indexOf(S.sel);
  if(BASE[id]){w.gone=w.gone||[];if(!w.gone.includes(id))w.gone.push(id);if(w.xf)delete w.xf[id]}else w.types=(w.types||[]).filter(x=>x.id!==id);
- if(w.tic)delete w.tic[id];delete ST.colors[id];saveST();applyTypes();save();mclose();pos.clear();
+ if(w.tic)delete w.tic[id];if(w.tdesc)delete w.tdesc[id];delete ST.colors[id];saveST();applyTypes();save();mclose();pos.clear();
  const wasHere=S.view==='type'&&S.tk===id;if(wasHere)S.tk=null;
  renderAll();if(wasHere)setView('loom');else if(S.view==='settings')renderSettings();else refreshView();toast('Header deleted.')}
 function restoreType(id){const w=world();w.gone=(w.gone||[]).filter(x=>x!==id);applyTypes();save();renderAll();if(S.view==='settings')renderSettings()}
@@ -139,6 +143,7 @@ function saveTE(){
  const tuples=picked.concat(rows.map(toTuple));
  if(o.mode!=='base'){w.types=w.types||[];const d={id:o.id,l:o.name,p:o.name,c:o.c,f:tuples,arch:o.arch},i=w.types.findIndex(x=>x.id===o.id);if(i>=0)w.types[i]=d;else w.types.push(d);delete ST.colors[o.id];saveST();w.tic=w.tic||{};if(!w.tic[o.id])w.tic[o.id]=ARCH_IC[o.arch]}
  else{w.xf=w.xf||{};if(tuples.length)w.xf[o.id]=tuples;else delete w.xf[o.id]}
+ setTDesc(o.id,($('#te-d')||{}).value);
  applyTypes();save();mclose();renderAll();
  if(o.mode==='new'){S.tk=o.id;setView('type')}else if(S.view==='settings')renderSettings();else refreshView()}
 
@@ -175,16 +180,23 @@ function renderType(fresh){
  const keep=fresh?0:el.scrollTop;
  el.innerHTML=`<div class="wk tp" style="--c:${t.c}">
  <div class="wa2"><button class="btn" data-tvhome>← The Loom</button><span class="sp"></span>${S.player?'':`<button class="btn" data-tvedit>Edit details</button><button class="btn pri" data-lnew="${k}">＋ New ${esc(tOne(t))}</button>`}</div>
- <header class="tph"><span class="tpwm" aria-hidden="true">${icon(tIcon(k))}</span><div class="tpo" aria-hidden="true"><span>${icon(tIcon(k))}</span></div><div class="tpx"><span class="lmk">${esc(archName(typeArch(k)))}${BASE[k]?'':' · your own type'}</span><h1>${esc(t.p)}</h1><p id="tpst">${tpStats(k)}</p></div></header>
+ <header class="tph"><span class="tpwm" aria-hidden="true">${icon(tIcon(k))}</span><div class="tpo" aria-hidden="true"><span>${icon(tIcon(k))}</span></div><div class="tpx"><span class="lmk">${esc(archName(typeArch(k)))}${BASE[k]?'':' · your own type'}</span><h1>${esc(t.p)}</h1><p id="tpst">${tpStats(k)}</p><div id="tpdw">${tpDesc(k)}</div></div></header>
  ${live().some(e=>e.type===k)?`<div class="tpbar"><input type="search" id="tpq" data-tvq value="${esc(S.tpq)}" placeholder="Search ${esc(t.p.toLowerCase())}…" aria-label="Search" autocomplete="off"><select data-tvs aria-label="Sort">${TSORT.map(([v,n])=>`<option value="${v}" ${v===S.tso?'selected':''}>${n}</option>`).join('')}</select><div class="seg" role="group" aria-label="Layout">${[['cards','Cards'],['list','List'],['wall','Wall']].map(([v,n])=>`<button type="button" data-tvl="${v}" class="${v===S.tvw?'on':''}">${n}</button>`).join('')}</div><button type="button" class="btn" data-tvsurp title="Open a random one">✦ Surprise me</button></div>`:''}
  <div id="tpgw">${tpGrid(k,true)}</div></div>`;
  hydrate(el);el.scrollTop=keep;sceneSync(el)}
+function tpDesc(k,edit){const d=tDesc(k);
+ if(edit)return `<textarea id="tpdt" class="tdesc" rows="3" maxlength="600" placeholder="What does ${esc(T[k].p.toLowerCase())} mean in your world?" aria-label="Description">${esc(d)}</textarea><div class="tpdb"><button class="btn pri" data-tdsave>Save</button><button class="btn" data-tdcancel>Cancel</button></div>`;
+ if(d)return S.player?`<p class="tpd">${esc(d)}</p>`:`<p class="tpd" data-tdesc tabindex="0" role="button" title="Click to edit the description">${esc(d)}</p>`;
+ return S.player?'':`<button type="button" class="tpda" data-tdesc>＋ Add a description</button>`}
 function tpRegrid(anim){const k=S.tk,w=$('#tpgw');if(!w)return;w.innerHTML=tpGrid(k,anim);hydrate(w);const s=$('#tpst');if(s)s.innerHTML=tpStats(k)}
 (function(){
  const sh=$('#loomsheet');
- sh.addEventListener('click',ev=>{if(S.view!=='type')return;const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ sh.addEventListener('click',ev=>{if(S.view!=='type')return;const b=ev.target.closest('button,[data-tdesc]');if(!b)return;const d=b.dataset;
   if('tvhome' in d)setView('loom');
   else if('tvedit' in d)typeEditor(S.tk);
+  else if('tdesc' in d){const w=$('#tpdw');if(w){w.innerHTML=tpDesc(S.tk,true);const t=$('#tpdt');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
+  else if('tdsave' in d){setTDesc(S.tk,($('#tpdt')||{}).value);save();const w=$('#tpdw');if(w)w.innerHTML=tpDesc(S.tk);if(S.view==='loom')renderLoom()}
+  else if('tdcancel' in d){const w=$('#tpdw');if(w)w.innerHTML=tpDesc(S.tk)}
   else if(d.tvl){S.tvw=d.tvl;sh.querySelectorAll('[data-tvl]').forEach(x=>x.classList.toggle('on',x===b));tpRegrid(true)}
   else if('tvsurp' in d){const{list}=tpList(S.tk);if(list.length)openEntry(list[Math.floor(Math.random()*list.length)].id,{})}
   else if(d.tvaz){const c=sh.querySelector('.tpc[data-ltr="'+d.tvaz+'"]');if(c)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
@@ -192,6 +204,7 @@ function tpRegrid(anim){const k=S.tk,w=$('#tpgw');if(!w)return;w.innerHTML=tpGri
  sh.addEventListener('change',ev=>{if(S.view==='type'&&ev.target.dataset.tvs!==undefined){S.tso=ev.target.value;tpRegrid(true)}});
  sh.addEventListener('pointermove',ev=>{if(S.view!=='type'||RM||ev.pointerType==='touch')return;const c=ev.target.closest('.tpc');if(!c||S.tvw!=='cards')return;const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%')});
  sh.addEventListener('pointerout',ev=>{const c=ev.target.closest&&ev.target.closest('.tpc');if(c&&!c.contains(ev.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
- sh.addEventListener('keydown',ev=>{if(S.view==='type'&&(ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('tpc')){ev.preventDefault();openEntry(ev.target.dataset.nav,ev)}});
+ sh.addEventListener('keydown',ev=>{if(S.view==='type'&&ev.key==='Enter'&&ev.target.dataset&&ev.target.dataset.tdesc!==undefined){ev.preventDefault();ev.target.click();return}
+  if(S.view==='type'&&(ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('tpc')){ev.preventDefault();openEntry(ev.target.dataset.nav,ev)}});
 })();
 /* ---------- /Entry types ---------- */

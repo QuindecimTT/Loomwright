@@ -5,5 +5,6 @@ contextBridge.exposeInMainWorld('loomwright', {
   version: () => ipcRenderer.invoke('lw:version'),
   check: () => ipcRenderer.invoke('lw:check'),
   restart: () => ipcRenderer.invoke('lw:restart'),
+  clearCache: () => ipcRenderer.invoke('lw:clearCache'),
   onStatus: cb => ipcRenderer.on('lw:status', (_e, s) => cb(s))
 });

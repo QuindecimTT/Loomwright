@@ -513,6 +513,9 @@ body.chfocus{overflow:hidden}
 
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.calm *,html.calm *::before,html.calm *::after{transition:none!important;animation:none!important}
+html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.opt small{display:block;color:var(--mut);font-weight:400;line-height:1.45;margin-top:2px;max-width:46em}.opt b{font-weight:600}.sbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stmsg{color:var(--mut);font-size:var(--f-meta);margin:6px 2px 0}
 </style>
 </head>
 <body>
@@ -593,7 +596,7 @@ let W=null;try{W=JSON.parse(localStorage.getItem(WK))}catch(e){}
 if(!W||!Array.isArray(W.worlds)||!W.worlds.length){let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}W={active:'w1',worlds:[{id:'w1',name:'My World',entries:Array.isArray(old)&&old.length?old:seed()}]}}
 const world=()=>W.worlds.find(w=>w.id===W.active)||W.worlds[0];
 let S={get entries(){return world().entries},set entries(v){world().entries=v},sel:world().entries[0]?.id||null,view:'codex',q:'',edit:false,tabs:[],at:-1,newTab:false,split:null,player:false},dirty=true,prevView='codex';
-const ST={colors:{},autoRotate:true,labels:true,float:true,ts:1};
+const ST={colors:{},autoRotate:true,labels:true,float:true,ts:1,calm:false,blur:true,lowgfx:false,hist:25};
 try{Object.assign(ST,JSON.parse(localStorage.getItem(SK)))}catch(e){}
 const applyTS=()=>document.documentElement.style.setProperty('--k',String(Math.min(1.5,Math.max(.8,+ST.ts||1))));applyTS();
 const saveST=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}};
@@ -1355,7 +1358,7 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='d
 function initMap(){
  if(typeof THREE==='undefined'){$('#map').insertAdjacentHTML('beforeend','<div class="blank"><h2>Atlas could not load</h2><p>The 3D engine did not download. Check your connection and reload.</p></div>');return false}
  tgt=new THREE.Vector3();zero=new THREE.Vector3();V=new THREE.Vector3();
- R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ R=new THREE.WebGLRenderer({antialias:!ST.lowgfx,alpha:true,powerPreference:ST.lowgfx?'low-power':'default'});R.setPixelRatio(ST.lowgfx?1:Math.min(devicePixelRatio,2));
  const cv=R.domElement;cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';$('#map').prepend(cv);
  sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(55,1,.1,600);G=new THREE.Group();sc.add(G);
  sc.add(new THREE.AmbientLight(0xffffff,.65));const pl=new THREE.PointLight(0xffffff,1.1);pl.position.set(25,35,25);sc.add(pl);
@@ -1476,13 +1479,13 @@ function frame(t){
  requestAnimationFrame(frame);
  if(S.view!=='map'||!R)return;
  if(dirty)rebuild();
- idle++;if(idle>240&&!S.sel&&ST.autoRotate)th+=.0015;
+ idle++;if(idle>240&&!S.sel&&ST.autoRotate&&!ST.calm)th+=.0015;
  stars.rotation.y+=.0002;
  const sn=S.sel&&nodes.get(S.sel);tgt.lerp(sn?sn.m.position:zero,.05);
  cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt);cam.updateMatrixWorld();
  const w=$('#map').clientWidth,h=$('#map').clientHeight;let i=0;
  nodes.forEach((n,id)=>{
-  const p=pos.get(id);n.m.position.set(p.x,p.y+(ST.float?Math.sin(t/900+i)*.22:0),p.z);i++;
+  const p=pos.get(id);n.m.position.set(p.x,p.y+(ST.float&&!ST.calm?Math.sin(t/900+i)*.22:0),p.z);i++;
   n.m.scale.setScalar(n.r*(id===hov?1.25:id===S.sel?1.3:1));
   V.copy(n.m.position).project(cam);
   const dist=cam.position.distanceTo(n.m.position),op=Math.max(.25,Math.min(1,1.6-dist/(rad*1.3)))*(n.dim?.3:1);
@@ -1514,7 +1517,11 @@ function renderWorlds(){$('#wname').textContent=world().name;wbtn.title='Open th
 function switchWorld(id,stay){W.active=id;applyTypes();S.sel=world().entries[0]?.id||null;S.tabs=[];S.at=-1;S.split=null;S.tr.focus=null;S.tr.org='';S.tl.hid=new Set();AF.hideRel=new Set();AF.group='none';AF.q='';AF.depth=0;S.q='';$('#q').value='';pos.clear();save();renderWorlds();renderAll();if(!stay&&S.view!=='codex')setView(S.view==='multi'?'codex':S.view)}
 wbtn.onclick=()=>setView(S.view==='multi'?(prevView||'codex'):'multi');
 /* ---------- Multiverse ---------- */
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RM0=matchMedia('(prefers-reduced-motion:reduce)').matches;let RM=RM0||!!ST.calm;
+function applyPerf(){const d=document.documentElement;d.classList.toggle('calm',!!ST.calm);d.classList.toggle('noblur',ST.blur===false);RM=RM0||!!ST.calm;
+ try{if(R){R.setPixelRatio(ST.lowgfx?1:Math.min(devicePixelRatio,2));resize()}}catch(e){}
+ try{if(MV&&MV.cv){mvSize()}}catch(e){}}
+applyPerf();
 const hash32=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const rng32=seed=>{let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
 const MPAL=[
@@ -1558,7 +1565,7 @@ function mvList(){
  $('#mvptc').textContent=rows.length;$('#mvsub').textContent=`${rows.length} ${rows.length===1?'world':'worlds'} drifting in the dark. Choose one to step into it.`;
  $('#mvlist').classList.toggle('off',!MV.panel);$('#mvpt').setAttribute('aria-expanded',MV.panel);
 }
-function mvSize(){const el=$('#multi');if(!el.clientWidth)return;MV.dpr=Math.min(2,devicePixelRatio||1);MV.w=el.clientWidth;MV.h=el.clientHeight;MV.cv.width=Math.round(MV.w*MV.dpr);MV.cv.height=Math.round(MV.h*MV.dpr)}
+function mvSize(){const el=$('#multi');if(!el.clientWidth)return;MV.dpr=ST.lowgfx?1:Math.min(2,devicePixelRatio||1);MV.w=el.clientWidth;MV.h=el.clientHeight;MV.cv.width=Math.round(MV.w*MV.dpr);MV.cv.height=Math.round(MV.h*MV.dpr)}
 function mvOpen(from){
  if(!MV.cv){MV.cv=$('#mvc');MV.ctx=MV.cv.getContext('2d');new ResizeObserver(mvSize).observe($('#multi'));mvBind()}
  mvSize();mvSync();mvList();
@@ -1716,6 +1723,7 @@ function mvFrame(ts){
 const THEMES=[['system','System','Follows your device','linear-gradient(90deg,#080d15 50%,#e6ecf2 50%)','#162132','#62e0c6'],['light','Light','Clean daylight','#e6ecf2','#f9fbfd','#1c7c8f'],['dark','Dark','Deep midnight','#080d15','#0f1723','#62e0c6']];
 const PREM=[['Ember Court','Black glass and living embers','#150b08','#2a1610','#ff7a3d'],['Moonlit Glade','Mossy greens, drifting fireflies','#07140f','#10261c','#9be37a'],['Inkwell Archive','Sepia vellum, quill-ink accents','#e9dcc3','#f6ecd6','#7a3b1e'],['Neon Rift','Electric night, humming glow','#0a0716','#17102e','#ff3da8'],['Starforged','Deep space, orbiting icons','#04060f','#0c1226','#7aa2ff']];
 const LOG=[
+ ['0.8.1',['New Speed and storage section in Settings: Calm mode, a switch for the frosted glass blur, lighter Atlas graphics, and a choice of how many older versions each entry keeps','Clear cache button, plus a tool that finds and removes pictures nothing uses any more','Opening Loomwright a second time now brings up the existing window instead of starting a second copy']],
  ['0.8.0',['Every entry can now hold a Chronicle: a story, history or set of notes written in a full document editor','Format like Word or Google Docs: headings, bold, italics, colours, highlights, lists, checklists, tables, pictures, quotes and callout boxes. Markdown also works as you type','Link to other entries with [[double brackets]] or the link button, and to web pages. GM secret blocks stay hidden from players and from exports','The Multiverse button has more room beside the logo, and headings and text in the Codex are smaller and easier to scan']],
  ['0.7.0',['The World button is now the Multiverse: a glowing button that opens a full-screen universe where every world is a planet','Click a planet to fly into that world. Drag planets to arrange them, hover to see what is inside, and right-click to rename, duplicate or delete','Moons around each planet show the kinds of entries it holds. Forge a new world or open a portal to import one, right from the Multiverse','Press Esc or the Multiverse button to return. Ctrl+K also has an Open the Multiverse command']],
  ['0.6.0',['Link anything with [[double brackets]]. Typing [[ opens a quick list of your entries, and every entry shows what mentions it','Ctrl+K opens a quick switcher and command palette that searches names and your writing','Tabs and a side-by-side split view. Ctrl+click opens a tab, Shift+click opens a split','Make your own entry types and add fields to the built-in ones, such as Deities, Spells or Ships','Export as Markdown (works with Obsidian), back up a world, import both, publish a website page, or print a world bible','Automatic version history for every entry, with restore','Master Timeline of every dated moment in your world, with your own calendar, eras and months, and automatic ages','Trees: family trees and organization charts you can build by dragging','GM-only fields, events and entries, with a Player view that hides them and safe exports','Atlas filters, grouping into clusters, and names on the links between entries']],
@@ -1739,6 +1747,7 @@ function renderSettings(){
  const w=world(),web=!LW,cur=LOG.find(l=>l[0]===APPV)||LOG[0],rest=LOG.filter(l=>l!==cur),ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
  let t0='system';try{t0=localStorage.getItem('lw.theme')||'system'}catch(e){}
  const tcard=(k,n,d,a,b,c,pre)=>`<button class="tc ${pre?'lock':(t0===k?'on':'')}" ${pre?'data-premium="1"':`data-theme-set="${k}"`}><span class="pv" style="--a:${a};--b:${b};--c:${c}"></span><b>${n}</b><small>${d}</small>${pre?'<em class="lk">Gilded Thread</em>':''}</button>`;
+ const op=(k,l,d)=>`<label class="row2 opt"><span><b>${l}</b><small>${d}</small></span><input class="sw" type="checkbox" data-pref="${k}" ${ST[k]?'checked':''}></label>`;
  const tg=(k,l)=>`<label class="row2"><span>${l}</span><input class="sw" type="checkbox" data-pref="${k}" ${ST[k]?'checked':''}></label>`;
  $('#setpage').innerHTML=`<h1>Settings</h1>
  <section class="sec"><h2>Updates</h2><div class="row2"><span><b>${web?'Web version':'Loomwright '+(APPV||'')}</b><br><small id="updmsg"></small></span><button class="btn pri" id="updbtn" ${web?'disabled':''}>Check for updates</button></div></section>
@@ -1749,13 +1758,25 @@ function renderSettings(){
  ${worldSec()}
  <section class="sec"><h2>Theme</h2><p>Choose how Loomwright looks.</p><div class="tcs">${THEMES.map(x=>tcard(...x)).join('')}</div><h3 class="gt"><span class="gm">✦</span>Gilded Thread<span class="soon">Coming soon</span></h3><p>Premium themes that transform the whole program, with bold new palettes and animated icons.</p><div class="tcs">${PREM.map(x=>tcard(x[0],x[0],x[1],x[2],x[3],x[4],true)).join('')}</div><p id="gtmsg" class="gtm"></p></section>
  <section class="sec"><h2>Text size</h2><p>Changes the size of all writing on Codex pages. Headings and body text scale together, so they stay in proportion.</p><div class="row2"><span>Codex text<br><small>Pick what is easiest to read</small></span><div class="seg">${[['Small',.9],['Default',1],['Large',1.15],['Extra large',1.3]].map(([n,v])=>`<button data-ts="${v}" class="${(+ST.ts||1)===v?'on':''}">${n}</button>`).join('')}</div></div></section>
- <section class="sec"><h2>Preferences</h2>${tg('autoRotate','Slowly rotate the Atlas when idle')}${tg('labels','Show names beside Atlas nodes')}${tg('float','Gentle floating motion')}</section>`;
+ <section class="sec"><h2>Preferences</h2>${tg('autoRotate','Slowly rotate the Atlas when idle')}${tg('labels','Show names beside Atlas nodes')}${tg('float','Gentle floating motion')}</section>
+ <section class="sec"><h2>Speed and storage</h2><p>Options for keeping Loomwright quick and tidy, especially on an older computer or with a very large world. None of these delete your entries, stories or worlds.</p>
+ ${op('calm','Calm mode','Turns off most animation: the glowing Multiverse button, twinkling stars, page transitions and the Atlas drifting and floating. Uses less power and is gentler on the eyes.')}
+ ${op('blur','Frosted glass effect','The soft blur behind menus and panels. It looks nice but is one of the heaviest effects, so switching it off can help on slower graphics.')}
+ ${op('lowgfx','Lighter Atlas graphics','Draws the Atlas and the Multiverse at standard sharpness without edge smoothing. Noticeably faster on high-resolution screens. The Atlas picks up the smoothing change the next time you open it.')}
+ <div class="row2 opt"><span><b>Version history depth</b><small>How many older versions of each entry are kept for the History button. Lower numbers use less storage.</small></span><div class="seg">${[5,10,25].map(n=>`<button data-hist="${n}" class="${(+ST.hist||25)===n?'on':''}">${n}</button>`).join('')}</div></div>
+ <div class="row2 opt"><span><b>Clear cache</b><small>Empties temporary files the app keeps to start faster, such as picture previews and graphics caches. Safe to use any time, and a good first step if Loomwright ever feels sluggish. Your worlds and pictures are not touched.</small></span><button class="btn" id="clrcache">Clear cache</button></div>
+ <div class="row2 opt"><span><b>Tidy unused pictures</b><small>Finds pictures that are no longer used by any entry, Chronicle or saved version, and removes them to free space. You see what was found and confirm first.</small></span><button class="btn" id="tidyimg">Look for unused pictures</button></div>
+ <p class="stmsg" id="stinfo"></p></section>`;
+ storageInfo();
  if(web)upd.msg='The web version is always up to date.';
  paintUpd();
 }
 $('#setpage').addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;
  if(b.id==='updbtn'&&LW){if(b.dataset.act==='restart')LW.restart();else{upd.msg=UM.checking;paintUpd();LW.check()}}
+ else if(b.id==='clrcache')clearCache(b);
+ else if(b.id==='tidyimg')tidyImages(b);
+ else if(b.dataset.hist){ST.hist=+b.dataset.hist;saveST();const n=ST.hist;W.worlds.forEach(w=>(w.entries||[]).forEach(e=>{if(e.hist&&e.hist.length>n)e.hist.length=n}));(S.entries||[]).forEach(e=>{if(e.hist&&e.hist.length>n)e.hist.length=n});if(typeof save==='function')save();renderSettings()}
  else if(b.id==='rescol'){ST.colors={};paint();saveST();dirty=true;renderSettings()}
  else if(setClick(b)){}
  else if(b.dataset.ts){ST.ts=+b.dataset.ts;saveST();applyTS()
@@ -1764,12 +1785,30 @@ $('#setpage').addEventListener('click',ev=>{
  else if(b.dataset.themeSet)setTheme(b.dataset.themeSet);
 });
 $('#setpage').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.cal!==undefined){calInput(t);return}if(t.dataset.col){ST.colors[t.dataset.col]=t.value;paint();saveST();dirty=true;t.closest('.row2').style.setProperty('--c',t.value)}});
-$('#setpage').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.pref){ST[t.dataset.pref]=t.checked;saveST()}});
+$('#setpage').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.pref){ST[t.dataset.pref]=t.checked;saveST();applyPerf()}});
+const fmtB=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function storageInfo(){const m=$('#stinfo');if(!m)return;try{const e=await navigator.storage.estimate();if(e&&e.usage)m.textContent='Loomwright is using about '+fmtB(e.usage)+' of storage on this computer.'}catch(x){}}
+async function clearCache(b){
+ b.disabled=true;let ok=true;
+ try{IMG.forEach(u=>URL.revokeObjectURL(u));IMG.clear();if(self.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(e){ok=false}
+ try{if(LW&&LW.clearCache)await LW.clearCache()}catch(e){ok=false}
+ try{hydrate(document.body)}catch(e){}
+ b.disabled=false;toast(ok?'Cache cleared.':'Cache partly cleared.');storageInfo()}
+async function tidyImages(b){
+ b.disabled=true;const old=b.textContent;b.textContent='Looking…';
+ try{const used=new Set(),addS=t=>{if(t)MD.imgIds(t).forEach(i=>used.add(i))},addE=e=>{(e.imgs||[]).forEach(i=>used.add(i));addS(e.story);(e.hist||[]).forEach(h=>addS(h.s))};
+  W.worlds.forEach(w=>(w.entries||[]).forEach(addE));(S.entries||[]).forEach(addE);
+  const keys=(await IDB.keys()).filter(k=>!used.has(k)),sizes=[];let tot=0;
+  for(const k of keys){const v=await IDB.get(k);const n=v&&v.size||0;tot+=n;sizes.push(n)}
+  if(!keys.length){toast('No unused pictures found. Everything is tidy.')}
+  else mdl(`<h2>Remove unused pictures?</h2><p>Found <b>${keys.length}</b> unused ${keys.length===1?'picture':'pictures'} using about <b>${fmtB(tot)}</b>. Nothing that appears in an entry, a Chronicle or a saved version is included. This cannot be undone.</p><div class="row" style="margin-top:14px"><button class="btn danger" data-tidyok>Remove them</button><button class="btn" data-mclose>Keep them</button></div>`,async ev=>{if(!ev.target.closest('[data-tidyok]'))return;mclose();for(const k of keys){try{await IDB.del(k);const u=IMG.get(k);if(u){URL.revokeObjectURL(u);IMG.delete(k)}}catch(e){}}toast(`Removed ${keys.length} unused ${keys.length===1?'picture':'pictures'}, freed ${fmtB(tot)}.`);storageInfo()})}
+ catch(e){toast('Could not check pictures just now.')}
+ b.disabled=false;b.textContent=old}
 
 /* ---------- Images (stored in IndexedDB, resized to keep them small) ---------- */
 const IDB=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('loomwright-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('i');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
  const run=(m,f)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('i',m),q=f(t.objectStore('i'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)}));
- return{put:(k,v)=>run('readwrite',s=>s.put(v,k)),get:k=>run('readonly',s=>s.get(k)),del:k=>run('readwrite',s=>s.delete(k))}})();
+ return{put:(k,v)=>run('readwrite',s=>s.put(v,k)),get:k=>run('readonly',s=>s.get(k)),del:k=>run('readwrite',s=>s.delete(k)),keys:()=>run('readonly',s=>s.getAllKeys())}})();
 const IMG=new Map();
 async function hydrate(root){for(const im of root.querySelectorAll('img[data-img]')){const id=im.dataset.img;if(id.startsWith('http')){im.src=id;continue}
  if(!IMG.has(id)){try{const v=await IDB.get(id);if(!v)continue;IMG.set(id,URL.createObjectURL(v))}catch(x){continue}}im.src=IMG.get(id)}}
@@ -1924,7 +1963,7 @@ $('#timeline').addEventListener('change',ev=>{if(ev.target.id==='tla'){S.tl.auto
 
 /* version history */
 const clone=o=>JSON.parse(JSON.stringify(o));
-function snap(e){if(S.player)return;const h=e.hist||(e.hist=[]);if(!h.length||Date.now()-h[0].t>240000){h.unshift({t:Date.now(),n:e.name,f:clone(e.f),ev:clone(e.ev||[]),s:e.story});if(h.length>25)h.length=25}}
+function snap(e){if(S.player)return;const h=e.hist||(e.hist=[]);if(!h.length||Date.now()-h[0].t>240000){h.unshift({t:Date.now(),n:e.name,f:clone(e.f),ev:clone(e.ev||[]),s:e.story});if(h.length>(+ST.hist||25))h.length=+ST.hist||25}}
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'Just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hours ago':Math.round(m/1440)+' days ago'};
 let MH=null,MI=null;
 function mdl(html,onClick,onInput){$('#mbox').innerHTML=html;MH=onClick||null;MI=onInput||null;$('#mdl').classList.add('on')}
@@ -1941,7 +1980,7 @@ function openHist(){
  mdl(`<h2>History of ${esc(e.name||'Untitled')}</h2><p>Loomwright keeps earlier versions of an entry automatically while you write. Restoring one keeps your current text as a new history point, so nothing is lost.</p>${h.length?`<div class="hsx"><div class="hsl">${h.map((x,i)=>`<button data-hs="${i}">${esc(ago(x.t))}<small>${esc(new Date(x.t).toLocaleString())}</small></button>`).join('')}</div><div class="hsp" id="hsp"><p>Choose a version to preview it.</p></div></div>`:'<p>No earlier versions yet. They appear after you edit this entry.</p>'}<div class="row"><button class="btn" data-mclose>Close</button></div>`,
   ev=>{const b=ev.target.closest('[data-hs]'),r=ev.target.closest('[data-hsr]');
    if(b)show(+b.dataset.hs);
-   else if(r){const x=h[+r.dataset.hsr];if(!x)return;h.unshift({t:Date.now(),n:e.name,f:clone(e.f),ev:clone(e.ev||[]),s:e.story});if(h.length>25)h.length=25;e.name=x.n;e.f=clone(x.f);e.ev=clone(x.ev||[]);if(x.s)e.story=x.s;else delete e.story;save();mclose();renderAll()}});
+   else if(r){const x=h[+r.dataset.hsr];if(!x)return;h.unshift({t:Date.now(),n:e.name,f:clone(e.f),ev:clone(e.ev||[]),s:e.story});if(h.length>(+ST.hist||25))h.length=+ST.hist||25;e.name=x.n;e.f=clone(x.f);e.ev=clone(x.ev||[]);if(x.s)e.story=x.s;else delete e.story;save();mclose();renderAll()}});
 }
 
 /* ---------- Command palette, quick switcher, wikilink autocomplete, tabs ---------- */

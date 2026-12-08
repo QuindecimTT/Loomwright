@@ -3,6 +3,13 @@ const path = require('path');
 const { autoUpdater } = require('electron-updater');
 
 let win;
+
+// Only one Loomwright at a time: opening it again brings the existing window forward.
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) { app.quit(); }
+app.on('second-instance', () => {
+  if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.focus(); }
+});
 const send = (state, extra) => {
   if (win && !win.isDestroyed()) win.webContents.send('lw:status', Object.assign({ state }, extra));
 };
@@ -35,6 +42,14 @@ function setupUpdates() {
     autoUpdater.checkForUpdates().catch(() => send('error'));
   });
   ipcMain.handle('lw:restart', () => autoUpdater.quitAndInstall());
+  // Empties temporary files only (never worlds or pictures, which live in local storage and IndexedDB).
+  ipcMain.handle('lw:clearCache', async () => {
+    const ses = win.webContents.session;
+    await ses.clearCache();
+    try { await ses.clearCodeCaches({}); } catch (e) {}
+    try { await ses.clearStorageData({ storages: ['shadercache', 'cachestorage', 'serviceworkers'] }); } catch (e) {}
+    return true;
+  });
 
   autoUpdater.on('checking-for-update', () => send('checking'));
   autoUpdater.on('update-available', i => send('found', { version: i.version }));
@@ -55,6 +70,7 @@ function setupUpdates() {
 }
 
 app.whenReady().then(() => {
+  if (!gotLock) return;
   createWindow();
   setupUpdates();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

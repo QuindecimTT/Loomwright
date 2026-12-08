@@ -14,7 +14,7 @@ working files from earlier chats.
   simply, no jargon.
 - Claude should upload changes to GitHub itself (push to `main`).
 - Version rule (from the owner): the next minor update is 0.8.x and the next
-  major update is 0.9.x. Current: **0.9.5 in progress** (portraits `pf/portraits.js`, spliced by `scripts/resplice_pf.py`; typed `> [!gm]` callouts; hidden sidebar scrollbar. Not released yet, see `NEXT-RELEASE-NOTES.md`). 0.9.4 was the Atlas rebuild (Atlas rebuilt in Canvas2D, timeline connectors, tree drag + grid, bigger Multiverse worlds). 0.9.3 was type descriptions (`world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
+  major update is 0.9.x. Current: **0.9.5 in progress** (portraits `pf/portraits.js`, spliced by `scripts/resplice_pf.py`; typed `> [!gm]` callouts; hidden sidebar scrollbar; Codex document mode `cx/doc.js` + `cx/doc.css` spliced by `scripts/resplice_cx.py`; ring dots in `medal()`; Atlas Flat 2D style (`AT.mode`, `frame2`, `atLayout2`, `pos2`, `#atmode` toggle, saved as `ST.atMode`) in `at/atlas.js`. Item 6 (Lighter Atlas Graphics) still to do. Not released yet, see `NEXT-RELEASE-NOTES.md`). 0.9.4 was the Atlas rebuild (Atlas rebuilt in Canvas2D, timeline connectors, tree drag + grid, bigger Multiverse worlds). 0.9.3 was type descriptions (`world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
   (it was once mislabelled "8.2.0" on GitHub; that title should read 0.8.2).
   Always write versions as 0.x.y, tag `v0.x.y`. Next: 0.9.2 (fixes) or 0.10.0.
 - Release notes for work not yet released are queued in
@@ -107,7 +107,7 @@ auto-updates from GitHub Releases.
 3. `python3 tests/c8.py` etc. Each `tests/cN.py` is a Playwright script:
    c2 typing shortcuts, c7 toolbar, c8 Markdown round-trip, c9 player view,
    c10 export/import, c12 settings, c13 source toggle and switches,
-   c14 theme screenshots, c15 Gilded Tome screenshots, c17 The Loom + icons, c18 Trees roster/whisk + heading icons, c19 header (type) editor and deletion, c23 Atlas (needs the private Test World file), c24 Multiverse/Timeline/Trees screenshots + tree dragging, c25 portrait picker + hidden sidebar scrollbar (needs the private Test World file). Note: the type editor's "Built in" list class is `.tbi` (it used to be `.tlk`, which clashed with the Timeline and hid its main line)
+   c14 theme screenshots, c15 Gilded Tome screenshots, c17 The Loom + icons, c18 Trees roster/whisk + heading icons, c19 header (type) editor and deletion, c23 Atlas (needs the private Test World file), c24 Multiverse/Timeline/Trees screenshots + tree dragging, c25 portrait picker + hidden sidebar scrollbar (needs the private Test World file), c26 Codex document mode + ring dots, c27 Atlas 2D/3D toggle (both need the private Test World file). Note: the type editor's "Built in" list class is `.tbi` (it used to be `.tlk`, which clashed with the Timeline and hid its main line)
    (the app now starts on The Loom, so tests that need the Codex click the
    Codex tab first).
 Electron-only features (cache clear, single-instance lock) can only be tested

@@ -2,8 +2,15 @@
 /* The Loom is the home page of a world: its name, tagline, cover, the story, featured entries,
    a tour of the Codex and a gallery. It lives in world().loom = {tag,cover,story,pins:[ids],imgs:[ids]}.
    Entry icons (entry.icon = a key of ICONS) and the icon picker are here too. */
-const TIC={race:'people-group',character:'user',location:'landmark',item:'gem',power:'wand-magic-sparkles',faction:'flag'};
-const tIcon=k=>TIC[k]||'cube';
+const TIC={race:'user',character:'user-shield',location:'landmark',item:'gem',power:'wand-magic-sparkles',faction:'flag'};
+const POWER_IC=['wand-magic-sparkles','hand-sparkles','bolt','fire','snowflake','wind','tornado','cloud-bolt','meteor','moon','sun','star','yin-yang','explosion','droplet','eye','atom','spiral'];
+/* Icon of an entry type (the headings in the sidebar). The owner's pick wins; Races
+   are a plain person for now; Powers get a random magic icon the first time, then keep it. */
+function tIcon(k){const w=world(),m=w.tic||{};if(m[k]&&ICONS[m[k]])return m[k];
+ if(k==='power'){const ok=POWER_IC.filter(x=>ICONS[x]),pick=ok[Math.floor(Math.random()*ok.length)];if(pick){(w.tic=w.tic||{}).power=pick;save();return pick}}
+ return ICONS[TIC[k]]?TIC[k]:'cube'}
+function pickTypeIcon(k){const t=T[k];if(!t)return;const w=world(),own=(w.tic||{})[k]||'';
+ pickIcon(own||tIcon(k),t.c,x=>{if(x&&ICONS[x])(w.tic=w.tic||{})[k]=x;else if(w.tic)delete w.tic[k];save();renderSide();if(S.view==='loom')renderLoom()},{blurb:'Pick a picture for '+t.p.toLowerCase()+'. It shows in the sidebar and on The Loom.',none:own?'Use the automatic icon':''})}
 const eIcon=e=>e&&e.icon&&ICONS[e.icon]?e.icon:'';
 const eMark=(e,cls)=>eIcon(e)?icon(eIcon(e),cls||'ei'):'<i class="dot"></i>';
 function loomOf(){const w=world(),L=w.loom||(w.loom={});L.id='__loom';L.type='loom';L.name=w.name;L.f=L.f||{};L.ev=L.ev||[];L.pins=L.pins||[];L.imgs=L.imgs||[];return L}
@@ -53,9 +60,9 @@ function renderLoom(fresh){
 function sceneSync(sh){const s=$('#scene');if(s)s.style.transform='translateY('+(-(sh?sh.scrollTop:0))+'px)'}
 
 /* ----- icon picker ----- */
-function pickIcon(cur,col,cb){
+function pickIcon(cur,col,cb,o){o=o||{};
  const grid=q=>{q=q.trim().toLowerCase();const out=ICON_CATS.map(([c,r])=>{const m=r.filter(([k,l,x])=>!q||(k+' '+l+' '+x+' '+c).toLowerCase().includes(q));return m.length?`<h4>${esc(c)}</h4><div class="icgr">${m.map(([k,l])=>`<button type="button" class="icb${k===cur?' on':''}" data-ic="${k}" title="${esc(l)}" aria-label="${esc(l)}">${icon(k)}</button>`).join('')}</div>`:''}).join('');return out||'<p class="icn">No icon matches that. Try another word, like key, dragon or castle.</p>'};
- mdl(`<h2>Choose an icon</h2><p>Pick a picture to mark this entry in your lists and on its page.</p><input class="icq" id="icq" placeholder="Search icons… (try dragon, key, castle, storm)" autocomplete="off" aria-label="Search icons"><div class="icg" id="icg" style="--ic:${col}">${grid('')}</div><div class="row"><span class="icc">Most icons: Font Awesome Free (CC BY 4.0)</span>${cur?'<button class="btn" data-icnone>Remove icon</button>':''}<button class="btn" data-mclose>Close</button></div>`,
+ mdl(`<h2>Choose an icon</h2><p>${esc(o.blurb||'Pick a picture to mark this entry in your lists and on its page.')}</p><input class="icq" id="icq" placeholder="Search icons… (try dragon, key, castle, storm)" autocomplete="off" aria-label="Search icons"><div class="icg" id="icg" style="--ic:${col}">${grid('')}</div><div class="row"><span class="icc">Most icons: Font Awesome Free (CC BY 4.0)</span>${('none' in o?o.none:cur)?`<button class="btn" data-icnone>${esc(o.none||'Remove icon')}</button>`:''}<button class="btn" data-mclose>Close</button></div>`,
   ev=>{const b=ev.target.closest('[data-ic]');if(b){mclose();cb(b.dataset.ic)}else if(ev.target.closest('[data-icnone]')){mclose();cb('')}},
   ev=>{if(ev.type==='input'&&ev.target.id==='icq')$('#icg').innerHTML=grid(ev.target.value)});
  setTimeout(()=>{const q=$('#icq');q&&q.focus()},40)}

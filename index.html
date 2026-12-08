@@ -349,6 +349,32 @@ article section.quote p{font:italic 500 var(--f-lead)/1.5 "Cormorant Garamond",G
 .tray h4{margin:0 0 4px;font-size:var(--f-meta);color:var(--mut)}
 .tray .chip{cursor:grab}
 .tray input{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.tre{position:relative}.tre.solo{grid-template-columns:minmax(0,1fr)}
+.trnote{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(520px,80%);text-align:center;color:var(--mut);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px;pointer-events:none}
+.trw.ros{display:flex;flex-direction:column;padding:10px 18px}
+.trrw{margin:auto;width:100%;max-width:1120px;padding:12px 0 28px;text-align:center}
+.trrh h2{font:600 var(--f-h2,34px) "Cormorant Garamond",Georgia,serif;margin:0}
+.trrh p{margin:2px 0 12px;color:var(--mut)}
+.trrh input{width:min(320px,100%);background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:8px 16px;margin-bottom:20px}
+.trr{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.rt{width:244px;min-height:88px;display:flex;align-items:center;gap:13px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 42%,transparent);background:radial-gradient(130% 150% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),var(--glass) 72%);color:var(--tx);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .22s,box-shadow .22s,border-color .22s}
+.rt[hidden]{display:none}
+.rt:hover,.rt:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 10px 28px color-mix(in srgb,var(--c) 30%,transparent)}
+.rtm{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 26%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);color:var(--c)}
+.rtm .ic{width:21px;height:21px}.rtm b{font:700 19px "Cormorant Garamond",Georgia,serif}
+.rtt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.rtt b{font:700 20px/1.12 "Cormorant Garamond",Georgia,serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rtt small{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtt em{font-style:normal;color:var(--c);font-size:12px;opacity:.9}
+.trnone{color:var(--mut);margin-top:24px}
+@keyframes rtin{from{opacity:0;transform:translateY(22px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes tnin{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes tnfoc{from{transform:scale(1.16)}to{transform:none}}
+@keyframes trfade{from{opacity:0}to{opacity:1}}
+.trr.in .rt{animation:rtin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*24ms)}
+.trc.in .tn{animation:tnin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*120ms + 140ms)}
+.trc.in .tn.foc{animation:tnfoc .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:0s}
+.trc.in svg{animation:trfade .8s .3s both}
 .trh{padding:40px;text-align:center;color:var(--mut);max-width:520px;margin:6vh auto}
 .trh h2{font:600 var(--f-h3) "Cormorant Garamond",Georgia,serif;color:var(--tx);margin:0 0 6px}
 .dpop{position:fixed;z-index:70;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:230px}
@@ -619,9 +645,6 @@ html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!im
 .item .dot{margin:0 3.5px}
 .item .ei{width:16px;height:16px;color:var(--c)}
 .tab .ei{width:13px;height:13px;color:var(--c)}
-.med .mi .mic{position:static;inset:auto;width:46%;height:46%;color:#fff;filter:drop-shadow(0 2px 14px rgba(0,0,0,.35))}
-.med .mib{position:absolute;right:4px;bottom:4px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--c);color:var(--c);box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.med .mib .ic{position:static;inset:auto;width:22px;height:22px}
 .tline{display:flex;align-items:center;gap:14px}.tline .title{flex:1;min-width:0}
 .icbtn{flex:none;width:64px;height:64px;margin-top:6px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--tc,var(--acc)) 55%,var(--line));background:color-mix(in srgb,var(--tc,var(--acc)) 9%,transparent);color:var(--tc,var(--acc));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .icbtn.has{border-style:solid;background:color-mix(in srgb,var(--tc,var(--acc)) 16%,transparent)}
@@ -677,6 +700,14 @@ html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!im
 .lm .md h1,.lm .md h2,.lm .md h3{scroll-margin-top:20px}
 .lm article section.chron.empty{margin:0 0 46px;opacity:1;font-size:inherit;color:inherit}
 .lm #lm-story>.md>p:first-of-type::first-letter{float:left;font:700 calc(58px*var(--k))/.8 "Cormorant Garamond",Georgia,serif;padding:6px 12px 0 0;color:color-mix(in srgb,var(--acc) 80%,var(--tx))}
+/* icon beside the entry name */
+.hero2 h1 .hic{display:inline-flex;vertical-align:middle;width:.62em;height:.62em;margin:-.08em .3em 0 0;color:var(--c,var(--acc));filter:drop-shadow(0 0 12px color-mix(in srgb,var(--c,var(--acc)) 45%,transparent))}
+.hero2 h1 .hic .ic{width:100%;height:100%}
+/* icons on the sidebar headings (click to change) */
+.grp h3 span::before{display:none}
+.grp h3 .gic{flex:none;width:28px;height:28px;padding:0;border-radius:9px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);display:inline-grid;place-items:center;cursor:pointer;transition:transform .18s,background .18s}
+.grp h3 .gic .ic{width:15px;height:15px}
+.grp h3 button.gic:hover{background:color-mix(in srgb,var(--c) 30%,transparent);transform:scale(1.08)}
 /* ---------- /The Loom styles ---------- */
 </style>
 </head>
@@ -1317,7 +1348,7 @@ function renderSide(){
  const q=S.q.toLowerCase();
  $('#list').innerHTML=Object.entries(T).map(([k,t])=>{
   const es=live().filter(e=>e.type===k&&matchQ(e,q)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  return `<div class="grp" style="--c:${t.c}"><h3><span>${esc(t.p)}<b>${es.length}</b></span>${S.player?'':`<button class="add" data-add="${k}" title="New ${esc(t.l.toLowerCase())}" aria-label="New ${esc(t.l.toLowerCase())}">+</button>`}</h3>${es.map(e=>`<div class="item ${e.id===S.sel&&S.view!=='loom'?'on':''}" data-id="${e.id}">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="empty">Nothing here yet</p>'}</div>`}).join('')+(S.player?'':'<button class="newt" data-newtype>＋ New entry type…</button>');
+  return `<div class="grp" style="--c:${t.c}"><h3><span>${S.player?`<i class="gic">${icon(tIcon(k))}</i>`:`<button type="button" class="gic" data-ticon="${k}" title="Change the icon for ${esc(t.p.toLowerCase())}" aria-label="Change the icon for ${esc(t.p.toLowerCase())}">${icon(tIcon(k))}</button>`}${esc(t.p)}<b>${es.length}</b></span>${S.player?'':`<button class="add" data-add="${k}" title="New ${esc(t.l.toLowerCase())}" aria-label="New ${esc(t.l.toLowerCase())}">+</button>`}</h3>${es.map(e=>`<div class="item ${e.id===S.sel&&S.view!=='loom'?'on':''}" data-id="${e.id}">${eMark(e)}<span>${esc(e.name||'Untitled')}</span></div>`).join('')||'<p class="empty">Nothing here yet</p>'}</div>`}).join('')+(S.player?'':'<button class="newt" data-newtype>＋ New entry type…</button>');
 }
 const gmb=(e,k)=>`<button type="button" class="gmb ${e.sec&&e.sec[k]?'on':''}" data-gm="${k}" title="GM-only content is hidden in Player view and in exports">GM only</button>`;
 function renderSheet(){
@@ -1387,7 +1418,7 @@ const medal=(e,t)=>{
  const img=(e.imgs||[])[0],seen=[];
  conns(e).forEach(x=>{if(x.type!==e.type&&!seen.includes(x.type))seen.push(x.type)});
  const P=[[152,34],[34,152],[157,136]],dots=seen.slice(0,3).map((k,i)=>`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="7" fill="${T[k].c}" style="stroke:var(--bg)" stroke-width="3"/>`).join('');
- return `<div class="med"><div class="mi">${img?`<img data-img="${esc(img)}" alt="Portrait of ${esc(e.name)}">`:eIcon(e)?icon(eIcon(e),'mic'):`<b>${esc(ini(e.name))}</b>`}</div>${img&&eIcon(e)?`<span class="mib">${icon(eIcon(e))}</span>`:''}<svg viewBox="0 0 176 176" aria-hidden="true"><defs><linearGradient id="lwR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.c}"/><stop offset="1" stop-color="#62e0c6"/></linearGradient></defs><circle cx="88" cy="88" r="84" fill="none" stroke="url(#lwR)" stroke-width="2.5"/>${img?'':'<circle cx="88" cy="88" r="75" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>'}${dots}</svg></div>`;
+ return `<div class="med"><div class="mi">${img?`<img data-img="${esc(img)}" alt="Portrait of ${esc(e.name)}">`:`<b>${esc(ini(e.name))}</b>`}</div><svg viewBox="0 0 176 176" aria-hidden="true"><defs><linearGradient id="lwR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.c}"/><stop offset="1" stop-color="#62e0c6"/></linearGradient></defs><circle cx="88" cy="88" r="84" fill="none" stroke="url(#lwR)" stroke-width="2.5"/>${img?'':'<circle cx="88" cy="88" r="75" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>'}${dots}</svg></div>`;
 };
 function constel(e,cs){
  const t=T[e.type],cx=380,cy=180,n=Math.min(cs.length,14),L=cs.slice(0,n),many=n>8,pt=[];
@@ -1446,7 +1477,7 @@ function renderWiki(e,el,side){
  const bar=side?`<div class="wa2"><button class="btn" data-opmain="${e.id}">Open in main tab</button><button class="btn" data-act="split">Close</button></div>`
   :`<div class="wa2">${S.player?'':segHtml(false)+'<button class="btn" id="hist">History</button>'}<button class="btn" id="mapgo">Show in Atlas</button>${S.player?'':'<button class="btn danger" id="del">Delete</button>'}</div>`;
  el.innerHTML=`<div class="wk" style="--c:${t.c}">${bar}
- <header class="hero2">${medal(e,t)}<div class="ht"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${esc(t.l)}</span>${e.sec&&e.sec._&&!S.player?'<span class="gmp" style="align-self:flex-start;margin:0">GM-only entry</span>':''}<h1>${esc(e.name||'Untitled')}</h1>${tag(e)?`<p class="tg">${esc(tag(e))}</p>`:''}</div></header>
+ <header class="hero2">${medal(e,t)}<div class="ht"><span class="badge" style="--c:${t.c}"><i class="dot"></i>${esc(t.l)}</span>${e.sec&&e.sec._&&!S.player?'<span class="gmp" style="align-self:flex-start;margin:0">GM-only entry</span>':''}<h1>${eIcon(e)?`<span class="hic" style="--c:${t.c}">${icon(eIcon(e))}</span>`:''}${esc(e.name||'Untitled')}</h1>${tag(e)?`<p class="tg">${esc(tag(e))}</p>`:''}</div></header>
  <div class="cols"><article>${empty}${art}</article><aside>${aside}</aside></div></div>`;hydrate(el);chFill(el,e);
 }
 function syncTabs(){
@@ -1477,8 +1508,9 @@ $('#ov').onclick=e=>{if(e.target.id==='ov')closeDlg(false)};
 
 $('#q').oninput=e=>{S.q=e.target.value;renderSide()};
 $('#list').onclick=ev=>{
- const a=ev.target.closest('[data-add]'),i=ev.target.closest('.item');
+ const a=ev.target.closest('[data-add]'),i=ev.target.closest('.item'),ti=ev.target.closest('[data-ticon]');
  if(ev.target.closest('[data-newtype]'))typeEditor();
+ else if(ti)pickTypeIcon(ti.dataset.ticon);
  else if(a)askName(a.dataset.add,id=>{S.sel=id;S.edit=true;S.view==='loom'?setView('codex'):renderAll()});
  else if(i){if(S.view==='loom')openEntry(i.dataset.id,ev);else go(i.dataset.id,ev)}
 };
@@ -1671,7 +1703,7 @@ function showMap(){if(!R&&!initMap())return false;resize();return true}
 function setView(v){
  chFlush();const from=S.view;if(v!=='settings'&&v!=='multi')prevView=v;S.view=v;$('#wbtn').classList.toggle('on',v==='multi');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  ['codex','map','timeline','trees','settings','multi'].forEach(id=>$('#'+id).classList.toggle('on',v===id||(id==='codex'&&v==='loom')));$('#codex').classList.toggle('lmode',v==='loom');$('#setbtn').classList.toggle('on',v==='settings');
- if(v==='multi')mvOpen(from);else if(v==='loom'){renderSide();renderLoom(true)}else if(v==='codex'){renderAll();sceneSync($('#sheet'))}else if(v==='settings')renderSettings();else if(v==='timeline')renderTimeline();else if(v==='trees')renderTrees();else if(showMap()){legend();renderAF();if(!dirty)focus()}
+ if(v==='multi')mvOpen(from);else if(v==='loom'){renderSide();renderLoom(true)}else if(v==='codex'){renderAll();sceneSync($('#sheet'))}else if(v==='settings')renderSettings();else if(v==='timeline')renderTimeline();else if(v==='trees'){if(S.tr.keep)S.tr.keep=false;else if(S.tr.mode==='family')S.tr.focus=null;S.tr.anim=true;renderTrees()}else if(showMap()){legend();renderAF();if(!dirty)focus()}
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function setTheme(t){if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;try{localStorage.setItem('lw.theme',t)}catch(e){}$('#theme').textContent=isDark()?'☀':'☾';themeScene();themeFx();if(S.view==='settings')renderSettings()}
@@ -1900,6 +1932,7 @@ function mvFrame(ts){
 const THEMES=[['system','System','Follows your device','linear-gradient(90deg,#080d15 50%,#e6ecf2 50%)','#162132','#62e0c6'],['light','Light','Clean daylight','#e6ecf2','#f9fbfd','#1c7c8f'],['dark','Dark','Deep midnight','#080d15','#0f1723','#62e0c6']];
 const PREM=[['leather','Gilded Tome','Red leather, gold filigree, hand stitching','linear-gradient(160deg,#7a1f2e,#35090f)','#4c161c','#e5bb58'],['ember','Ember Court','Black glass and living embers','linear-gradient(180deg,#150b08,#6a2a0e)','#22120d','#ff8a4a'],['glade','Moonlit Glade','Mossy greens, drifting fireflies','linear-gradient(180deg,#07140f,#1b5a36)','#112519','#9be37a'],['inkwell','Inkwell Archive','Sepia vellum, quill-ink accents','linear-gradient(180deg,#d8c196,#efe3c8)','#f6ecd6','#8a3f1c'],['neon','Neon Rift','Electric night, humming glow','linear-gradient(180deg,#0a0716,#6a1388)','#170f33','#ff3da8'],['starforged','Starforged','Deep space, orbiting rings','linear-gradient(180deg,#04060f,#2a479a)','#0f1830','#7aa2ff']];
 const LOG=[
+ ['0.9.1',['The Family tree now opens on every character as a grid of tiles. Click a name and the others whisk away while that person glides to the middle as the focus','The Family tree no longer reopens on the last person you looked at. It always starts from everyone (the "Open family tree" link on an entry still goes straight to that person)','An entry\'s icon now sits beside its name. It no longer replaces the portrait picture','Every heading in the left-hand list (Races, Characters, Locations and so on) now has an icon. Races use a person, Powers get a random magic icon, and you can click any heading icon to choose your own']],
  ['0.9.0',['A new home page, The Loom, is the first thing you see. It is the front page of your world, laid out like a beautifully written wiki: your world’s name, a one-line tagline, an optional cover picture and a story that reads like a book','Write your world’s story in the same document editor as Chronicle. Link any entry with [[double brackets]], add pictures and tables, and switch between Read and Edit at the top of the page','Feature your favourite entries, take a tour of every part of the Codex, add new entries from the page, and keep a gallery of world art','Rename your world right on The Loom. The new name appears in the Multiverse, along with your tagline when you hover a planet','Every entry can now have an icon. Choose from 167 icons for people, creatures, places, weapons, treasure, magic and more, with search. Icons show in the Codex list, on the entry portrait, in tabs and on The Loom','The Loom and entry icons are included in backups, the website page, the world bible and Markdown exports']],
  ['0.8.2',['Six new themes in Settings: Gilded Tome (dark oxblood leather, antique-gold filigree and hand stitching), Ember Court, Moonlit Glade, Inkwell Archive, Neon Rift and Starforged. They change colours, fonts, textures and add living details like embers, fireflies and orbiting rings','Frosted glass is now easy to see: the side list and cards let the scene glow through softly','Fixed the Settings switches sitting too low, and a bug where turning the Chronicle Markdown view off duplicated the text']],
  ['0.8.1',['New Speed and storage section in Settings: Calm mode, a switch for the frosted glass blur, lighter Atlas graphics, and a choice of how many older versions each entry keeps','Clear cache button, plus a tool that finds and removes pictures nothing uses any more','Opening Loomwright a second time now brings up the existing window instead of starting a second copy']],
@@ -2246,7 +2279,7 @@ function extClick(b){
  if(b.dataset.evgm!==undefined&&e){const v=(e.ev||[])[+b.dataset.evgm];if(v){v.gm=!v.gm;save();renderSheet()}return true}
  if(b.id==='hist'){openHist();return true}
  if(b.dataset.ghost!==undefined){newFromGhost(b.dataset.ghost);return true}
- if(b.dataset.tree){S.tr.mode='family';S.tr.focus=b.dataset.tree;setView('trees');return true}
+ if(b.dataset.tree){S.tr.mode='family';S.tr.focus=b.dataset.tree;S.tr.keep=true;setView('trees');return true}
  return false;
 }
 /* [[ autocomplete */
@@ -2347,7 +2380,29 @@ function typesSec(){
 S.tr={mode:'family',focus:null,org:'',gen:3,q:''};
 const NW=162,NH=62,STEP=190,VG=108,byN=(a,b)=>(a.name||'').localeCompare(b.name||'');
 const birthKey=e=>{const d=dparse(e.f.born);return d?d.key:1e12};
-function famDefault(){const cs=live().filter(e=>e.type==='character');if(S.tr.focus&&get(S.tr.focus))return get(S.tr.focus);const s=get(S.sel);if(s&&s.type==='character')return s;return cs.find(c=>par(c).length||kids(c).length||mates(c).length)||cs[0]||null}
+function famFocus(){const f=S.tr.focus&&get(S.tr.focus);return f&&f.type==='character'&&live().includes(f)?f:null}
+const kin=c=>par(c).length+kids(c).length+mates(c).length+sibs(c).length;
+/* The whisk: every other name is swept away from the one you chose, which glides to the middle. */
+function trWhisk(keepId,next){
+ const el=$('#trees'),w=el.querySelector('.trw');
+ if(S.tr.busy)return;
+ if(!w||RM||!w.animate){next();return}
+ const all=[...w.querySelectorAll('.tn,.rt')];if(!all.length){next();return}
+ S.tr.busy=true;w.style.overflow='hidden';
+ const keep=keepId?all.find(x=>x.dataset.tn===keepId):null,wr=w.getBoundingClientRect(),cx=wr.left+wr.width/2,cy=wr.top+wr.height/2;
+ const kr=keep?keep.getBoundingClientRect():null,kx=kr?kr.left+kr.width/2:cx,ky=kr?kr.top+kr.height/2:cy;
+ const far=Math.max(innerWidth,innerHeight);
+ all.filter(x=>x!==keep).map(x=>{const r=x.getBoundingClientRect(),dx=r.left+r.width/2-kx,dy=r.top+r.height/2-ky;return{x,dx,dy,d:Math.hypot(dx,dy)||1}}).sort((a,b)=>a.d-b.d).forEach((o,i)=>{
+  const a=Math.atan2(o.dy,o.dx)+(Math.random()-.5)*.7+.25,r=far*.85+o.d*.45,tx=Math.cos(a)*r,ty=Math.sin(a)*r-far*.08,rot=(Math.random()-.5)*150+(o.dx<0?-30:30);
+  o.x.animate([{transform:'none',opacity:1,filter:'blur(0)'},{transform:`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(.35)`,opacity:0,filter:'blur(7px)'}],{duration:640,delay:Math.min(i*10,280),easing:'cubic-bezier(.5,0,.9,.45)',fill:'forwards'})});
+ const sv=w.querySelector('svg');if(sv)sv.animate([{opacity:1},{opacity:0}],{duration:320,fill:'forwards'});
+ if(keep){keep.style.zIndex=5;keep.animate([{transform:'none'},{transform:`translate(${cx-kx}px,${cy-ky}px) scale(1.16)`}],{duration:560,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})}
+ setTimeout(()=>{S.tr.busy=false;next()},820)}
+const trGo=id=>trWhisk(id,()=>{S.tr.focus=id;S.tr.anim=true;renderTrees()});
+const trAll=()=>trWhisk(null,()=>{S.tr.focus=null;S.tr.anim=true;renderTrees()});
+function rosterHtml(chars,anim){
+ if(!chars.length)return`<div class="trh"><h2>No characters yet</h2><p>Create characters in the Codex, then link parents and partners on their pages, or right here.</p></div>`;
+ return`<div class="trrw"><div class="trrh"><h2>Every character</h2><p>Choose a name to see their family.</p><input type="search" id="rq" placeholder="Find a character…" aria-label="Find a character" autocomplete="off"></div><div class="trr${anim?' in':''}" id="trr">${chars.map((c,i)=>{const t=T[c.type],n=kin(c);return`<button type="button" class="rt" data-tn="${c.id}" data-nm="${esc((c.name||'Untitled').toLowerCase())}" style="--c:${t.c};--i:${Math.min(i,36)}"><span class="rtm">${eIcon(c)?icon(eIcon(c)):`<b>${esc(ini(c.name))}</b>`}</span><span class="rtt"><b>${esc(c.name||'Untitled')}</b><small>${esc(tag(c)||t.l)}</small><em>${n?n+(n===1?' relative':' relatives'):'No family linked yet'}</em></span></button>`}).join('')}</div><p class="trnone" hidden>Nobody by that name.</p></div>`}
 function famLayout(f,N){
  const gen=new Map([[f.id,0]]),add=(e,g)=>{if(!gen.has(e.id)){gen.set(e.id,g);return true}return false};
  let fr=[f];for(let g=-1;g>=-N;g--){const nx=[];fr.forEach(x=>par(x).forEach(p=>{if(add(p,g))nx.push(p)}));fr=nx}
@@ -2391,28 +2446,31 @@ function orgLayout(tree){
 function nodeHtml(n,focus){
  const e=get(n.id);if(!e)return'';const t=T[e.type],m=S.tr.mode;
  const acts=m==='family'?`<button data-tadd="parent" title="Add a parent">↑</button><button data-tadd="child" title="Add a child">↓</button><button data-tadd="partner" title="Add a partner">∞</button>`:e.type==='faction'?`<button data-tadd="member" title="Add a member">+</button><button data-tadd="sub" title="Add a sub-organization">⊞</button>`:`<button data-tadd="report" title="Add someone who reports to them">↓</button>`;
- return `<div class="tn ${e.id===focus?'foc':''}" draggable="true" data-tn="${e.id}" style="--c:${t.c};left:${n.x}px;top:${n.y}px"><b>${esc(e.name||'Untitled')}</b><small>${esc(tag(e)||t.l)}</small><div class="ta">${acts}<button data-topen title="Open this entry">↗</button></div></div>`;
+ return `<div class="tn ${e.id===focus?'foc':''}" draggable="true" data-tn="${e.id}" style="--c:${t.c};--d:${n.d||0};left:${n.x}px;top:${n.y}px"><b>${esc(e.name||'Untitled')}</b><small>${esc(tag(e)||t.l)}</small><div class="ta">${acts}<button data-topen title="Open this entry">↗</button></div></div>`;
 }
 function trayList(inTree){
  const m=S.tr.mode,q=S.tr.q.toLowerCase(),pool=live().filter(e=>(e.type==='character'||(m==='org'&&e.type==='faction'))&&!inTree.has(e.id)&&(!q||(e.name||'').toLowerCase().includes(q))).sort(byN).slice(0,60);
  return pool.map(e=>`<span class="chip" draggable="true" data-tn="${e.id}" style="--c:${T[e.type].c}"><i class="dot"></i>${esc(e.name||'Untitled')}</span>`).join('')||'<small style="color:var(--mut)">Nobody else to add.</small>';
 }
 function renderTrees(){
+ const anim=!!S.tr.anim;S.tr.anim=false;
  const el=$('#trees'),m=S.tr.mode,chars=live().filter(e=>e.type==='character').sort(byN),facs=live().filter(e=>e.type==='faction').sort(byN);
  let L=null,focus=null,pick='',note='';
- if(m==='family'){const f=famDefault();if(f){S.tr.focus=f.id;focus=f.id;L=famLayout(f,S.tr.gen);if(L.nodes.length===1)note='No family linked yet. Drag a character from the right onto this card, or hover it and use the arrows to add a parent, child or partner.'}
-  pick=`<select id="trroot" aria-label="Whose family">${chars.map(c=>`<option value="${c.id}" ${c.id===focus?'selected':''}>${esc(c.name||'Untitled')}</option>`).join('')}</select><select id="trgen" aria-label="Generations">${[1,2,3,4].map(n=>`<option value="${n}" ${n===S.tr.gen?'selected':''}>${n} generation${n>1?'s':''} each way</option>`).join('')}</select>`}
+ if(m==='family'){const f=famFocus();if(f){focus=f.id;L=famLayout(f,S.tr.gen);if(L.nodes.length===1)note='No family linked yet. Drag a character from the right onto this card, or hover it and use the arrows to add a parent, child or partner.'}else S.tr.focus=null;
+  pick=`${focus?'<button type="button" class="btn" data-trall>← Everyone</button>':''}<select id="trroot" aria-label="Whose family"><option value="" ${focus?'':'selected'}>Everyone</option>${chars.map(c=>`<option value="${c.id}" ${c.id===focus?'selected':''}>${esc(c.name||'Untitled')}</option>`).join('')}</select>${focus?`<select id="trgen" aria-label="Generations">${[1,2,3,4].map(n=>`<option value="${n}" ${n===S.tr.gen?'selected':''}>${n} generation${n>1?'s':''} each way</option>`).join('')}</select>`:''}`}
  else{const root=S.tr.org&&get(S.tr.org);let tree;focus=root?root.id:null;
   if(root)tree=orgNode(root,new Set());else{const seen=new Set();tree={virtual:true,kids:facs.filter(f=>!vals(f,'parent').some(get)).map(f=>orgNode(f,seen))}}
   if(tree.kids.length||!tree.virtual){L=orgLayout(tree);if(!L.nodes.length)L=null}
   pick=`<select id="trorg" aria-label="Which organization"><option value="">All organizations</option>${facs.map(f=>`<option value="${f.id}" ${f.id===S.tr.org?'selected':''}>${esc(f.name||'Untitled')}</option>`).join('')}</select>`;
   if(L&&facs.length&&!live().some(x=>x.type==='character'&&vals(x,'faction').length))note='Members appear here once characters are given a Faction. Drag a character onto an organization to add them.'}
- const inTree=new Set(L?L.nodes.map(n=>n.id):[]);
- const canvas=L?`<div class="trc" style="width:${L.w}px;height:${L.h}px"><svg width="${L.w}" height="${L.h}" aria-hidden="true">${L.edges.map(d=>`<path d="${d}"/>`).join('')}${L.pts.map(d=>`<path class="pt" style="--c:var(--acc)" d="${d}"/>`).join('')}</svg>${L.nodes.map(n=>nodeHtml(n,focus)).join('')}</div>${note?`<div class="trh" style="margin-top:0;padding:16px"><p>${esc(note)}</p></div>`:''}`
+ const inTree=new Set(L?L.nodes.map(n=>n.id):[]),roster=m==='family'&&!focus;
+ const fy=L?(L.nodes.find(n=>n.id===focus)||L.nodes.reduce((a,b)=>b.y<a.y?b:a)).y:0;
+ const canvas=roster?rosterHtml(chars,anim):L?`<div class="trc${anim?' in':''}" style="width:${L.w}px;height:${L.h}px"><svg width="${L.w}" height="${L.h}" aria-hidden="true">${L.edges.map(d=>`<path d="${d}"/>`).join('')}${L.pts.map(d=>`<path class="pt" style="--c:var(--acc)" d="${d}"/>`).join('')}</svg>${L.nodes.map(n=>nodeHtml({...n,d:Math.round(Math.abs(n.y-fy)/VG)},focus)).join('')}</div>`
   :`<div class="trh"><h2>${m==='family'?'No characters yet':'No organizations yet'}</h2><p>${m==='family'?'Create characters in the Codex, then link parents and partners on their pages, or right here.':'Create factions in the Codex. Give a faction a Parent organization and a Leader, and give characters a Faction and a Reports to, to build the chart.'}</p></div>`;
- el.innerHTML=`<div class="tbar"><div class="seg"><button data-trm="family" class="${m==='family'?'on':''}">Family tree</button><button data-trm="org" class="${m==='org'?'on':''}">Organization chart</button></div>${pick}<small style="color:var(--mut)">Click a card to center it. Drag one card onto another to link them.</small></div><div class="tre"><div class="trw" id="trw">${canvas}</div><div class="tray"><h4>${m==='family'?'Other characters':'People and groups not shown'}</h4><input type="search" id="trq" placeholder="Filter…" value="${esc(S.tr.q)}" aria-label="Filter"><div id="trl" class="chips" style="gap:6px">${trayList(inTree)}</div></div></div>`;
+ el.innerHTML=`<div class="tbar"><div class="seg"><button data-trm="family" class="${m==='family'?'on':''}">Family tree</button><button data-trm="org" class="${m==='org'?'on':''}">Organization chart</button></div>${pick}<small style="color:var(--mut)">${roster?'Choose a name and the rest sweep away.':'Click a card to center it. Drag one card onto another to link them.'}</small></div><div class="tre${roster?' solo':''}"><div class="trw${roster?' ros':''}" id="trw">${canvas}</div>${roster?'':`<div class="tray"><h4>${m==='family'?'Other characters':'People and groups not shown'}</h4><input type="search" id="trq" placeholder="Filter…" value="${esc(S.tr.q)}" aria-label="Filter"><div id="trl" class="chips" style="gap:6px">${trayList(inTree)}</div></div>`}${note?`<div class="trnote">${esc(note)}</div>`:''}</div>`;
  el._in=inTree;
- const f=el.querySelector('.foc');if(f)f.scrollIntoView({block:'center',inline:'center'});
+ const w=$('#trw'),c=w&&w.querySelector('.trc');
+ if(c){w.style.padding=`${Math.round(w.clientHeight/2)}px ${Math.round(w.clientWidth/2)}px`;const f=c.querySelector('.foc');if(f)f.scrollIntoView({block:'center',inline:'center'});else{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=Math.max(0,c.offsetTop-12)}}
 }
 function trAdd(kind,id){
  const n=get(id);if(!n)return;const mkc=cb=>askName('character',nid=>{const x=get(nid);if(x){cb(x);save()}renderTrees()});
@@ -2441,14 +2499,17 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')dpClose()});
 (function(){
  const el=$('#trees');
  el.addEventListener('click',ev=>{
-  const mb=ev.target.closest('[data-trm]'),ad=ev.target.closest('[data-tadd]'),op=ev.target.closest('[data-topen]'),tn=ev.target.closest('.tn');
-  if(mb){S.tr.mode=mb.dataset.trm;renderTrees()}
+  const mb=ev.target.closest('[data-trm]'),ad=ev.target.closest('[data-tadd]'),op=ev.target.closest('[data-topen]'),tn=ev.target.closest('.tn'),rt=ev.target.closest('.rt'),all=ev.target.closest('[data-trall]');
+  if(rt)trGo(rt.dataset.tn);
+  else if(all)trAll();
+  else if(mb){S.tr.mode=mb.dataset.trm;S.tr.anim=true;renderTrees()}
   else if(ad){ev.stopPropagation();trAdd(ad.dataset.tadd,tn.dataset.tn)}
   else if(op){ev.stopPropagation();S.sel=tn.dataset.tn;setView('codex')}
-  else if(tn&&!tn.closest('.tray')){if(S.tr.mode==='family')S.tr.focus=tn.dataset.tn;else if(get(tn.dataset.tn).type==='faction')S.tr.org=tn.dataset.tn;renderTrees()}
+  else if(tn&&!tn.closest('.tray')){if(S.tr.mode==='family'){if(tn.dataset.tn!==S.tr.focus)trGo(tn.dataset.tn)}else if(get(tn.dataset.tn).type==='faction'){S.tr.org=tn.dataset.tn;S.tr.anim=true;renderTrees()}}
  });
- el.addEventListener('change',ev=>{const t=ev.target;if(t.id==='trroot'){S.tr.focus=t.value;renderTrees()}else if(t.id==='trgen'){S.tr.gen=+t.value;renderTrees()}else if(t.id==='trorg'){S.tr.org=t.value;renderTrees()}});
- el.addEventListener('input',ev=>{if(ev.target.id==='trq'){S.tr.q=ev.target.value;$('#trl').innerHTML=trayList(el._in||new Set())}});
+ el.addEventListener('change',ev=>{const t=ev.target;if(t.id==='trroot'){S.tr.focus=t.value||null;S.tr.anim=true;renderTrees()}else if(t.id==='trgen'){S.tr.gen=+t.value;renderTrees()}else if(t.id==='trorg'){S.tr.org=t.value;renderTrees()}});
+ el.addEventListener('input',ev=>{if(ev.target.id==='rq'){const q=ev.target.value.trim().toLowerCase();let n=0;el.querySelectorAll('.rt').forEach(b=>{const h=!!q&&!b.dataset.nm.includes(q);b.hidden=h;if(!h)n++});const z=el.querySelector('.trnone');if(z)z.hidden=n>0}
+  else if(ev.target.id==='trq'){S.tr.q=ev.target.value;$('#trl').innerHTML=trayList(el._in||new Set())}});
  el.addEventListener('dragstart',ev=>{const t=ev.target.closest('[data-tn]');if(!t)return;ev.dataTransfer.setData('text/plain',t.dataset.tn);ev.dataTransfer.effectAllowed='link'});
  el.addEventListener('dragover',ev=>{const t=ev.target.closest('.tn');if(t&&!t.closest('.tray')){ev.preventDefault();document.querySelectorAll('.tn.drop').forEach(x=>x!==t&&x.classList.remove('drop'));t.classList.add('drop')}});
  el.addEventListener('dragleave',ev=>{const t=ev.target.closest('.tn');t&&t.classList.remove('drop')});
@@ -2683,8 +2744,15 @@ function setClick(b){
 /* The Loom is the home page of a world: its name, tagline, cover, the story, featured entries,
    a tour of the Codex and a gallery. It lives in world().loom = {tag,cover,story,pins:[ids],imgs:[ids]}.
    Entry icons (entry.icon = a key of ICONS) and the icon picker are here too. */
-const TIC={race:'people-group',character:'user',location:'landmark',item:'gem',power:'wand-magic-sparkles',faction:'flag'};
-const tIcon=k=>TIC[k]||'cube';
+const TIC={race:'user',character:'user-shield',location:'landmark',item:'gem',power:'wand-magic-sparkles',faction:'flag'};
+const POWER_IC=['wand-magic-sparkles','hand-sparkles','bolt','fire','snowflake','wind','tornado','cloud-bolt','meteor','moon','sun','star','yin-yang','explosion','droplet','eye','atom','spiral'];
+/* Icon of an entry type (the headings in the sidebar). The owner's pick wins; Races
+   are a plain person for now; Powers get a random magic icon the first time, then keep it. */
+function tIcon(k){const w=world(),m=w.tic||{};if(m[k]&&ICONS[m[k]])return m[k];
+ if(k==='power'){const ok=POWER_IC.filter(x=>ICONS[x]),pick=ok[Math.floor(Math.random()*ok.length)];if(pick){(w.tic=w.tic||{}).power=pick;save();return pick}}
+ return ICONS[TIC[k]]?TIC[k]:'cube'}
+function pickTypeIcon(k){const t=T[k];if(!t)return;const w=world(),own=(w.tic||{})[k]||'';
+ pickIcon(own||tIcon(k),t.c,x=>{if(x&&ICONS[x])(w.tic=w.tic||{})[k]=x;else if(w.tic)delete w.tic[k];save();renderSide();if(S.view==='loom')renderLoom()},{blurb:'Pick a picture for '+t.p.toLowerCase()+'. It shows in the sidebar and on The Loom.',none:own?'Use the automatic icon':''})}
 const eIcon=e=>e&&e.icon&&ICONS[e.icon]?e.icon:'';
 const eMark=(e,cls)=>eIcon(e)?icon(eIcon(e),cls||'ei'):'<i class="dot"></i>';
 function loomOf(){const w=world(),L=w.loom||(w.loom={});L.id='__loom';L.type='loom';L.name=w.name;L.f=L.f||{};L.ev=L.ev||[];L.pins=L.pins||[];L.imgs=L.imgs||[];return L}
@@ -2734,9 +2802,9 @@ function renderLoom(fresh){
 function sceneSync(sh){const s=$('#scene');if(s)s.style.transform='translateY('+(-(sh?sh.scrollTop:0))+'px)'}
 
 /* ----- icon picker ----- */
-function pickIcon(cur,col,cb){
+function pickIcon(cur,col,cb,o){o=o||{};
  const grid=q=>{q=q.trim().toLowerCase();const out=ICON_CATS.map(([c,r])=>{const m=r.filter(([k,l,x])=>!q||(k+' '+l+' '+x+' '+c).toLowerCase().includes(q));return m.length?`<h4>${esc(c)}</h4><div class="icgr">${m.map(([k,l])=>`<button type="button" class="icb${k===cur?' on':''}" data-ic="${k}" title="${esc(l)}" aria-label="${esc(l)}">${icon(k)}</button>`).join('')}</div>`:''}).join('');return out||'<p class="icn">No icon matches that. Try another word, like key, dragon or castle.</p>'};
- mdl(`<h2>Choose an icon</h2><p>Pick a picture to mark this entry in your lists and on its page.</p><input class="icq" id="icq" placeholder="Search icons… (try dragon, key, castle, storm)" autocomplete="off" aria-label="Search icons"><div class="icg" id="icg" style="--ic:${col}">${grid('')}</div><div class="row"><span class="icc">Most icons: Font Awesome Free (CC BY 4.0)</span>${cur?'<button class="btn" data-icnone>Remove icon</button>':''}<button class="btn" data-mclose>Close</button></div>`,
+ mdl(`<h2>Choose an icon</h2><p>${esc(o.blurb||'Pick a picture to mark this entry in your lists and on its page.')}</p><input class="icq" id="icq" placeholder="Search icons… (try dragon, key, castle, storm)" autocomplete="off" aria-label="Search icons"><div class="icg" id="icg" style="--ic:${col}">${grid('')}</div><div class="row"><span class="icc">Most icons: Font Awesome Free (CC BY 4.0)</span>${('none' in o?o.none:cur)?`<button class="btn" data-icnone>${esc(o.none||'Remove icon')}</button>`:''}<button class="btn" data-mclose>Close</button></div>`,
   ev=>{const b=ev.target.closest('[data-ic]');if(b){mclose();cb(b.dataset.ic)}else if(ev.target.closest('[data-icnone]')){mclose();cb('')}},
   ev=>{if(ev.type==='input'&&ev.target.id==='icq')$('#icg').innerHTML=grid(ev.target.value)});
  setTimeout(()=>{const q=$('#icq');q&&q.focus()},40)}

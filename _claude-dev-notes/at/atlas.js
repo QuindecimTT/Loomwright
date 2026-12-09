@@ -279,12 +279,12 @@ function atLinkNames(c,placed,fits,w,h){
 function atZoom2(f,cx,cy){const v=AT.v;cx=cx==null?AT.w/2:cx;cy=cy==null?AT.h/2:cy;
  const k=Math.max(.04,Math.min(8,v.k*f));if(k===v.k)return;const wx=(cx-AT.w/2)/v.k+v.x,wy=(cy-AT.h/2)/v.k+v.y;
  v.k=v.tk=k;v.x=v.tx=wx-(cx-AT.w/2)/k;v.y=v.ty=wy-(cy-AT.h/2)/k}
-function atStep2(P,ix,a){
+function atStep2(P,ix,a,sc){
  const n=P.length,pin=AT.drag&&AT.drag.id;
  for(let i=0;i<n;i++){P[i].fx=-P[i].x*.004;P[i].fy=-P[i].y*.004}
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d2=dx*dx+dy*dy+9;if(d2>160000)continue;const s=260/d2;P[i].fx+=dx*s;P[i].fy+=dy*s;P[j].fx-=dx*s;P[j].fy-=dy*s}
  edgeList.forEach(([x,y])=>{const i=ix.get(x),j=ix.get(y);if(i==null||j==null)return;const dx=P[j].x-P[i].x,dy=P[j].y-P[i].y,l=Math.hypot(dx,dy)||1,s=(l-34)*.07/l;P[i].fx+=dx*s;P[i].fy+=dy*s;P[j].fx-=dx*s;P[j].fy-=dy*s});
- for(let i=0;i<n;i++){const p=P[i];if(p.pin||p.id===pin)continue;const l=Math.hypot(p.fx,p.fy),m=l>6?6/l:1,k=(.25+a)*m;p.x+=p.fx*k;p.y+=p.fy*k}
+ for(let i=0;i<n;i++){const p=P[i];if(p.pin||p.id===pin)continue;const l=Math.hypot(p.fx,p.fy),m=l>6?6/l:1,k=(sc==null?.25+a:sc)*m;p.x+=p.fx*k;p.y+=p.fy*k}
 }
 function atLayout2(vis,fresh){
  const P=vis.map(e=>{const p=pos2.get(e.id);p.id=e.id;return p}),n=P.length,ix=new Map(vis.map((e,i)=>[e.id,i]));
@@ -293,7 +293,7 @@ function atLayout2(vis,fresh){
 function frame2(t){
  const c=AT.c,w=AT.w,h=AT.h,v=AT.v,RMo=RM||ST.calm,dk=dark;
  // a live, gentle settle while a node is being pulled
- if(AT.alpha>.02&&nodes.size<=380){const vis=[...nodes.keys()],P=vis.map(id=>{const p=pos2.get(id);p.id=id;return p}),ix=new Map(vis.map((id,i)=>[id,i]));atStep2(P,ix,AT.alpha*.6);AT.alpha*=AT.drag?1:.95}else if(!AT.drag)AT.alpha=0;
+ if(AT.alpha>.004&&nodes.size<=380){const vis=[...nodes.keys()],P=vis.map(id=>{const p=pos2.get(id);p.id=id;return p}),ix=new Map(vis.map((id,i)=>[id,i]));atStep2(P,ix,AT.alpha*.6,AT.alpha*1.3);AT.alpha*=AT.drag?1:.965}else if(!AT.drag)AT.alpha=0; // the step size shrinks with alpha, so nodes ease to a stop instead of freezing
  if(S.sel!==AT.lastSel){AT.lastSel=S.sel;if(S.sel&&nodes.has(S.sel)){focus();const p=pos2.get(S.sel),sx=(p.x-v.x)*v.k+w/2,sy=(p.y-v.y)*v.k+h/2;if(sx<w*.15||sx>w*.85||sy<h*.15||sy>h*.85){v.tx=p.x;v.ty=p.y}}}
  const e1=RMo?1:.2;v.x+=(v.tx-v.x)*e1;v.y+=(v.ty-v.y)*e1;v.k+=(v.tk-v.k)*e1;
  c.setTransform(AT.dpr,0,0,AT.dpr,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle=AT.pal.bg;c.fillRect(0,0,w,h);

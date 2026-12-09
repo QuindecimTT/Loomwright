@@ -1,7 +1,8 @@
-# Release notes in progress: Loomwright 1.0.0
+# Release notes in progress: Loomwright 1.0.0 and 1.0.1
 
 Status: **Map Maker is finished and tested (tests/c28.py); 0.9.5 items 1-5 and 7 are folded in.**
-`package.json` is already 1.0.0 and the `1.0.0` entry in `LOG` (index.html) is written.
+`package.json` is now 1.0.1 and the `1.0.1` and `1.0.0` entries in `LOG` (index.html) are written.
+1.0.1 (Example World, portrait fix, 2D Atlas easing) is below the 1.0.0 notes.
 Still to do from the old 0.9.5 list: item 6 (the Lighter Atlas Graphics toggle should also work with
 the Atlas 2D style; the Map Maker already honours it). When the owner says "make the release", the
 owner creates the GitHub Release/tag `v1.0.0`; then empty this file.
@@ -22,4 +23,18 @@ owner creates the GitHub Release/tag `v1.0.0`; then empty this file.
 
 ### Also in 1.0.0 (from the 0.9.5 work)
 - **109 painted character portraits**, typed callouts (`> [!gm] GM secret`), the Codex reads like a long document (outline, fold arrows, progress bar, Focus page), profile ring dots match real connections, and the Atlas can switch between Vibrant 3D and Flat 2D.
+```
+
+```markdown
+## Loomwright 1.0.1, the Example World update
+
+### New
+- **The Example World.** Loomwright now opens with a fully fleshed sample world so you can see how a finished world looks: 117 entries (33 characters, 21 places, 14 items, 10 powers, 10 factions, 8 events, races, creatures, deities and festivals), a story, a calendar, custom entry types, pictures for everything, and a ready-made map of the kingdom of Aurenmoor with pins linked to its entries. Your own saved worlds are never touched. Add it again any time from Settings, Example World.
+
+### Improved
+- **Flat 2D Atlas:** after you drag a star and let go, it now drifts and slows to a gentle stop instead of freezing after about two seconds. Where you leave it is still saved.
+
+### Fixed
+- Character portraits in the Codex showed as a tiny picture in the corner of their frame; they fill the frame again.
+- The new map styles could shrink other round pictures in the app.
 ```

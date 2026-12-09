@@ -17,8 +17,8 @@
 #mptools{left:12px;top:70px;display:flex;flex-direction:column;gap:4px;padding:6px}
 #mptools button{width:42px;height:42px;border:1px solid transparent;border-radius:11px;background:none;color:var(--mut);display:grid;place-items:center;transition:background .15s,color .15s}
 #mptools button:hover{background:var(--panel2);color:var(--tx)}#mptools button.on{background:var(--acc);color:var(--bg)}
-.mu{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mi{width:1em;height:1em;fill:currentColor;vertical-align:-.12em}
+.mpu{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mpi{width:1em;height:1em;fill:currentColor;vertical-align:-.12em}
 #mpopt{left:66px;top:70px;width:236px;max-height:calc(100% - 150px);overflow:auto;padding:12px 14px;scrollbar-width:none}#mpopt::-webkit-scrollbar,#mpside::-webkit-scrollbar{display:none}
 #mpside{right:12px;top:12px;bottom:12px;width:288px;overflow:auto;padding:14px 16px;scrollbar-width:none}
 #maps h4{margin:14px 0 6px;font:700 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}

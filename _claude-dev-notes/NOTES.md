@@ -16,7 +16,7 @@ working files from earlier chats.
   simply, no jargon.
 - Claude should upload changes to GitHub itself (push to `main`).
 - Version rule (from the owner): the next minor update is 0.8.x and the next
-  major update is 0.9.x. Current: **1.0.0 (Map Maker; not yet released by the owner)**. Earlier 0.9.5 work, folded into 1.0.0:  (portraits `pf/portraits.js`, spliced by `scripts/resplice_pf.py`; typed `> [!gm]` callouts; hidden sidebar scrollbar; Codex document mode `cx/doc.js` + `cx/doc.css` spliced by `scripts/resplice_cx.py`; ring dots in `medal()`; Atlas Flat 2D style (`AT.mode`, `frame2`, `atLayout2`, `pos2`, `#atmode` toggle, saved as `ST.atMode`) in `at/atlas.js`. Item 6 (Lighter Atlas Graphics) still to do. Not released yet, see `NEXT-RELEASE-NOTES.md`). 0.9.4 was the Atlas rebuild (Atlas rebuilt in Canvas2D, timeline connectors, tree drag + grid, bigger Multiverse worlds). 0.9.3 was type descriptions (`world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
+  major update is 0.9.x. Current: **1.0.1 (Example World default; 1.0.0 Map Maker not yet released by the owner)**. Earlier 0.9.5 work, folded into 1.0.0:  (portraits `pf/portraits.js`, spliced by `scripts/resplice_pf.py`; typed `> [!gm]` callouts; hidden sidebar scrollbar; Codex document mode `cx/doc.js` + `cx/doc.css` spliced by `scripts/resplice_cx.py`; ring dots in `medal()`; Atlas Flat 2D style (`AT.mode`, `frame2`, `atLayout2`, `pos2`, `#atmode` toggle, saved as `ST.atMode`) in `at/atlas.js`. Item 6 (Lighter Atlas Graphics) still to do. Not released yet, see `NEXT-RELEASE-NOTES.md`). 0.9.4 was the Atlas rebuild (Atlas rebuilt in Canvas2D, timeline connectors, tree drag + grid, bigger Multiverse worlds). 0.9.3 was type descriptions (`world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
   (it was once mislabelled "8.2.0" on GitHub; that title should read 0.8.2).
   Always write versions as 0.x.y, tag `v0.x.y`. Next: 0.9.2 (fixes) or 0.10.0.
 - Release notes for work not yet released are queued in
@@ -134,3 +134,9 @@ in the packaged app.
 - Tests: `tests/c28.py` (all ten sizes, every tool, persistence, backup round trip, picture export). `tests/mp_engine.js` (node, generation speed).
 - `mp/_preview.html` and `tests/mp_shot.py` are a dev preview harness; not part of releases.
 - Still to do: 0.9.5 item 6 (Lighter Atlas Graphics also for the 2D Atlas); a Codex "On the map" card showing which maps an entry appears on.
+
+
+## Example World (v1.0.1, first-launch world)
+- Source: `demo/example-world.json` (117 entries + images, from the owner's Test World, renamed "Example World") and `demo/example-map.json` (generated Aurenmoor map, built by `demo/build_example_map.py`, seed `aurenmoor-2`, pins/regions linked to `tw_*` entries). Do not push the owner's private original file; these demo files are the authorised copy.
+- `python3 scripts/resplice_demo.py` (from `_claude-dev-notes`) writes them into index.html as `<script type="application/json" id="demo-data">` (`DEMO`), uses a clone of `DEMO.world` as the first-launch world when nothing is saved (old localStorage users keep their data), makes `IDB.get` fall back to `DEMO.images[key]` (so pictures and the map blob appear without writing 120 blobs at start-up) and adds Settings > World > "Example World: Add it" (`addExample()` = importBackup(DEMO) renamed).
+- Older tests that assume the plain seed world (c17, c18, c20, c22, c28) now begin by switching to `seed()`. `tests/c29.py` covers the demo.

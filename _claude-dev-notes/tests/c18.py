@@ -11,6 +11,7 @@ async def main():
         pg=await (await b.new_context(viewport={'width':1440,'height':1000})).new_page()
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto('http://localhost:8766/page.html');await pg.wait_for_timeout(600)
+        await pg.evaluate("W.worlds.push({id:'wt',name:'Test',entries:seed()});switchWorld('wt')");await pg.wait_for_timeout(300)
         nchars=await pg.evaluate("live().filter(e=>e.type==='character').length")
         # ---------- Trees roster ----------
         await pg.click('.tabs button[data-v="trees"]');await pg.wait_for_timeout(1200)

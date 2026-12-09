@@ -25,6 +25,7 @@ async def main():
         pg=await (await b.new_context(viewport={'width':1440,'height':1000},color_scheme='dark')).new_page();errs=[]
         pg.on('pageerror',lambda e:errs.append('PE '+str(e)));pg.on('console',lambda m:errs.append('C '+m.text) if m.type=='error' else None)
         await pg.goto('http://localhost:8766/page.html');await pg.wait_for_timeout(700)
+        await pg.evaluate("Object.assign(W.worlds[0],{name:'My World',entries:seed(),loom:undefined,maps:[],mapOn:null});switchWorld('w1')");await pg.wait_for_timeout(300)
         # 1. opens on The Loom
         ok('opens on The Loom',await pg.evaluate("S.view==='loom'&&document.querySelector('.tabs button.on').dataset.v==='loom'&&getComputedStyle(document.querySelector('#loomsheet')).display==='block'"))
         ok('codex tabbar hidden in loom',await pg.evaluate("getComputedStyle(document.querySelector('#tabbar')).display==='none'"))

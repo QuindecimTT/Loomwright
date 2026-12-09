@@ -1,6 +1,6 @@
 /* ===== Maps, part 5: panels, the new-map dialog, saving pictures, startup ===== */
-const mpI=k=>{const i=ICONS[k];return i?`<svg class="mi" viewBox="0 0 ${i[0]} 512" aria-hidden="true"><path d="${i[1]}"/></svg>`:''};
-const mpU=d=>`<svg class="mu" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const mpI=k=>{const i=ICONS[k];return i?`<svg class="mpi" viewBox="0 0 ${i[0]} 512" aria-hidden="true"><path d="${i[1]}"/></svg>`:''};
+const mpU=d=>`<svg class="mpu" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const MP_TOOLS=[
  ['hand','Select and move','V',mpU('<path d="M6 3l12 7-5.5 1.8L10.5 18z"/>')],
  ['pin','Pins and icons','P',mpU('<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/>')],

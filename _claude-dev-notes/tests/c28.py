@@ -8,6 +8,7 @@ async def main():
         b=await p.chromium.launch();ctx=await b.new_context(viewport={'width':1440,'height':900},color_scheme='dark',accept_downloads=True);pg=await ctx.new_page()
         errs=[];pg.on('pageerror',lambda e:errs.append('PE:'+str(e)));pg.on('console',lambda m:errs.append('C:'+m.text) if m.type=='error' else None)
         await pg.goto('http://localhost:8766/page.html');await pg.wait_for_timeout(800)
+        await pg.evaluate("W.worlds.push({id:'wt',name:'Test',entries:seed()});switchWorld('wt')");await pg.wait_for_timeout(300)
         await pg.click('[data-v="maps"]');await pg.wait_for_timeout(500)
         chk('empty state shows',await pg.evaluate("getComputedStyle(document.querySelector('#mpempty')).display")!='none')
         await pg.click('[data-quick="village"]');await pg.wait_for_function("MPS.M&&!MPS.busy",timeout=20000);await pg.wait_for_timeout(1200)

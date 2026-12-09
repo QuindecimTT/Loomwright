@@ -29,3 +29,7 @@ Sources: `mp/engine.js` (generation), `mp/paint.js` (look), `mp/ui*.js` (screen)
 - **Editing**: region grow `mpGrow` (noisy radius + bridge corridor to the nearest existing patch + majority smoothing), sculpt `mpSculpt`, biome brush `mpPaintBio` (water biomes call sculpt), paths, pins/labels with collision-aware drawing, undo = snapshots (depth 20).
 - **Data**: `world().maps[]` = `{id,name,size,seed,opts,style,season,sea,pins,labels,regions,ly,vw,created}`; heavy arrays packed by `mpPack` into IndexedDB key `mp:<id>`. Pin fields: `{id,x,y,t,k(icon),n,sz,c,e(entry id),m(map id),note,lab,a(auto-generated)}`.
 - Ideas not built yet: Codex "On the map" card (reverse links), Lighter Atlas Graphics for the 2D Atlas (old 0.9.5 item 6), map sharing/export as a website page, fog of war for players, tokens/measuring tool, more icons, a lava/space/underwater style.
+
+
+## Example World data (v1.0.1)
+`demo/` holds `example-world.json`, `example-map.json` and `build_example_map.py`; `scripts/resplice_demo.py` splices them into index.html (see NOTES.md, "Example World").

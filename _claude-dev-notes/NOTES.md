@@ -9,6 +9,8 @@ dots, choose "Delete directory", then commit. The app is unaffected.
 Purpose: lets a fresh Claude chat continue the project without having lost the
 working files from earlier chats.
 
+**New chat? Also read `REFERENCE.md`** (3D library notes, build/test recipe, Map Maker design).
+
 ## About the owner
 - GitHub user QuindecimTT, repo `loomwright`. New to GitHub: explain things
   simply, no jargon.

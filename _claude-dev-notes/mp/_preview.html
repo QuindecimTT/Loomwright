@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#222}canvas{display:block}</style></head><body><canvas id="c"></canvas>
+<script src="engine.js"></script><script src="paint.js"></script>
+<script>
+window.render=function(o,style,season){const t0=performance.now();const M=mpGenerate(o);const t1=performance.now();mpDeriveTerrain(M,false);const t2=performance.now();mpBake(M,style,season);const t3=performance.now();
+ const c=document.getElementById('c');c.width=M.base.width;c.height=M.base.height;c.getContext('2d').drawImage(M.base,0,0);window.M=M;
+ // overlay buildings/paths quickly for local maps
+ const x=c.getContext('2d'),rs=M.rs;x.save();x.scale(rs,rs);
+ for(const p of M.paths){if(p.t==='wall'){x.beginPath();mpPathOf(x,p.pts,true);x.strokeStyle='#432';x.lineWidth=1.5;x.stroke();continue}x.beginPath();mpPathOf(x,p.pts,false);x.strokeStyle=p.t==='road'?'#8a6a3a':'#a88a5a';x.lineWidth=p.w||1;x.lineCap='round';x.stroke()}
+ for(const b of M.bld){x.save();x.translate(b[0],b[1]);x.rotate(b[4]);x.fillStyle=b[5]===5?'#9c7a4a':b[5]===2?'#7a6a8a':'#b5503a';x.fillRect(-b[2]/2,-b[3]/2,b[2],b[3]);x.restore()}
+ for(const p of M.pins){x.beginPath();x.arc(p.x,p.y,1.4,0,6.3);x.fillStyle='#fff';x.fill();x.strokeStyle='#000';x.lineWidth=.3;x.stroke()}
+ x.restore();
+ return{gen:t1-t0,derive:t2-t1,bake:t3-t2,w:M.base.width,h:M.base.height}}
+</script></body></html>

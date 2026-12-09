@@ -472,7 +472,7 @@ article section.quote p{font:italic 500 var(--f-lead)/1.5 "Cormorant Garamond",G
 #mvctx div{padding:8px 12px;border-radius:8px;cursor:pointer;color:#e8eeff;font-size:14px}#mvctx div:hover{background:rgba(122,162,255,.2)}#mvctx .danger{color:#ff8fa0}
 .warping .mvh,.warping #mvlist,.warping .mvpt,.warping .mvhint{opacity:0!important;transition:opacity .45s}
 .mvhint{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#6f80b0;font-size:12.5px;pointer-events:none}
-main.arrive>#codex.on,main.arrive>#map.on,main.arrive>#timeline.on,main.arrive>#trees.on{animation:mvarrive .7s cubic-bezier(.2,.7,.2,1) both}
+main.arrive>#codex.on,main.arrive>#maps.on,main.arrive>#map.on,main.arrive>#timeline.on,main.arrive>#trees.on{animation:mvarrive .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes mvarrive{from{opacity:0;transform:scale(1.04);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @media (max-width:900px){#mvlist{width:calc(100% - 40px);bottom:20px;top:auto;max-height:52%}.mvh p{display:none}}
 
@@ -846,6 +846,84 @@ html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!im
 #map .afk input[type=range]{width:100%;accent-color:var(--acc)}
 @media (max-width:900px){#atmode{top:auto;bottom:16px}#atmode button{min-width:0;padding:8px 12px}}
 /* ---------- /Atlas styles ---------- */
+/* ---------- Maps styles ---------- */
+/* ---------- Map Maker ---------- */
+#maps.on{display:block}
+#maps{background:#2a2620;overflow:hidden;user-select:none;-webkit-user-select:none}
+#mpc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#mpc.grab{cursor:grabbing}
+#maps .glass{z-index:5}
+#mptop{top:12px;left:12px;display:flex;align-items:center;gap:6px;padding:6px 8px;flex-wrap:wrap;max-width:calc(100% - 340px)}
+#mpsel{width:auto;min-width:150px;max-width:240px;appearance:auto;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-weight:600}
+.mpsep{width:1px;height:22px;background:var(--line);margin:0 3px}
+.mpb{border:1px solid var(--line);background:var(--panel2);color:var(--tx);border-radius:9px;padding:6px 12px;font-weight:500;transition:background .15s,border-color .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mpb:hover{border-color:var(--acc)}.mpb:disabled{opacity:.4;cursor:default}.mpb:disabled:hover{border-color:var(--line)}
+.mpb.ic{padding:6px 10px;font-size:16px;line-height:1}.mpb.wide{width:100%;margin-top:10px}.mpb.big{padding:12px 22px;font-size:16px}
+.mpb.pri{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}.mpb.danger{color:#e0674e;border-color:color-mix(in srgb,#e0674e 45%,var(--line))}
+.mpseg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:2px}
+.mpseg button{border:0;background:none;padding:5px 14px;border-radius:8px;color:var(--mut);font-weight:600}.mpseg button.on{background:var(--acc);color:var(--bg)}
+#mplayers{display:none;top:62px;left:12px;padding:12px 14px;min-width:230px}#mplayers.on{display:block}
+#mptools{left:12px;top:70px;display:flex;flex-direction:column;gap:4px;padding:6px}
+#mptools button{width:42px;height:42px;border:1px solid transparent;border-radius:11px;background:none;color:var(--mut);display:grid;place-items:center;transition:background .15s,color .15s}
+#mptools button:hover{background:var(--panel2);color:var(--tx)}#mptools button.on{background:var(--acc);color:var(--bg)}
+.mu{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mi{width:1em;height:1em;fill:currentColor;vertical-align:-.12em}
+#mpopt{left:66px;top:70px;width:236px;max-height:calc(100% - 150px);overflow:auto;padding:12px 14px;scrollbar-width:none}#mpopt::-webkit-scrollbar,#mpside::-webkit-scrollbar{display:none}
+#mpside{right:12px;top:12px;bottom:12px;width:288px;overflow:auto;padding:14px 16px;scrollbar-width:none}
+#maps h4{margin:14px 0 6px;font:700 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+#maps h4:first-child{margin-top:0}
+#maps h3{margin:0;font:700 21px/1.1 "Cormorant Garamond",Georgia,serif}
+.mph{display:flex;gap:11px;align-items:center;margin-bottom:12px}.mph small{display:block;color:var(--mut);margin-top:2px;font-size:12.5px}
+.mpbadge{width:38px;height:38px;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-size:18px;flex:none}
+.mpdot{width:22px;height:22px;border-radius:50%;flex:none;display:block;border:2px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.mpf{display:block;margin:9px 0}.mpf>span{display:block;font-size:12px;color:var(--mut);margin-bottom:4px;font-weight:600}
+.mpf input[type=text],.mpf select,.mpf textarea,.mpdlg select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;appearance:auto}
+.mpf textarea{resize:vertical;min-height:70px;font-size:14px}.mpf input[type=range]{width:100%;accent-color:var(--acc)}
+.mpck{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px;cursor:pointer}.mpck input{width:auto;accent-color:var(--acc)}
+.mpmut{color:var(--mut);font-size:13px;margin:6px 0;line-height:1.45}.mpmut.small{font-size:11.5px;margin-top:14px}
+.mpnote{font-size:14.5px;line-height:1.55;margin:4px 0 8px}
+.mprow{display:flex;gap:6px;align-items:center}.mprow.wrap{flex-wrap:wrap}.mprow select{flex:1;min-width:0}
+.mpch{display:flex;flex-wrap:wrap;gap:5px}.mpch button{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--tx)}
+.mpch button:hover{border-color:var(--acc)}.mpch button.on{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+.mpig{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.mpig button{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--tx);font-size:16px;display:grid;place-items:center;padding:0}
+.mpig button:hover{border-color:var(--acc)}.mpig button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.mpig.sm{grid-template-columns:repeat(8,1fr)}.mpig.sm button{font-size:13px;border-radius:7px}
+.mpcol{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.mpcol button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--line);padding:0;font-size:12px;color:var(--mut);background:var(--panel2)}
+.mpcol button.on{border-color:var(--tx)}.mpcol input[type=color]{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer}
+.mpsw{display:grid;grid-template-columns:1fr 1fr;gap:4px}.mpsw button{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:5px 8px;font-size:12.5px;text-align:left;color:var(--tx)}
+.mpsw button i{width:16px;height:16px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.mpsw button:hover{border-color:var(--acc)}.mpsw button.on{border-color:var(--acc);background:var(--accs);font-weight:600}
+.mprl{display:flex;flex-direction:column;gap:3px;max-height:230px;overflow:auto;scrollbar-width:thin}.mprl button{display:flex;align-items:center;gap:8px;border:1px solid transparent;background:none;border-radius:9px;padding:6px 8px;text-align:left;color:var(--tx)}
+.mprl button:hover{background:var(--panel2)}.mprl button.on{background:var(--accs);border-color:var(--acc)}.mprl button i{width:14px;height:14px;border-radius:50%;flex:none}
+.mplk{display:flex;gap:9px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:8px 10px;margin-bottom:6px}.mplk i{width:12px;height:12px;border-radius:50%;flex:none}
+.mplk b{display:block;font-size:14.5px}.mplk small{color:var(--mut);font-size:12px}
+#mptip{display:none;pointer-events:none;padding:8px 12px;max-width:260px;z-index:9;font-size:13.5px}#mptip.on{display:block}
+#mptip b{display:block;font:700 17px/1.2 "Cormorant Garamond",Georgia,serif}#mptip span{display:block;color:var(--mut);font-size:12px;margin-top:2px}#mptip p{margin:5px 0 0;font-size:13px;line-height:1.4}
+#maps .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;max-width:min(640px,calc(100% - 640px));text-align:center;font-size:12.5px;color:#fff;background:rgba(10,14,22,.62);padding:6px 14px;border-radius:999px;backdrop-filter:blur(8px);pointer-events:none;z-index:4}
+#mpzoom{left:12px;bottom:14px;display:flex;gap:2px;padding:4px}#mpzoom button{width:34px;height:34px;border:0;background:none;border-radius:9px;font-size:18px;color:var(--tx)}#mpzoom button:hover{background:var(--panel2)}
+#mpbusy{position:absolute;left:50%;top:70px;transform:translateX(-50%) translateY(-8px);background:var(--panel);border:1px solid var(--line);color:var(--tx);box-shadow:var(--sh);padding:9px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:12}
+#mpbusy.on{opacity:1;transform:translateX(-50%)}
+#mpbusy.on::before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;border-radius:50%;border:2px solid var(--acc);border-right-color:transparent;vertical-align:-1px;animation:mpspin .8s linear infinite}
+@keyframes mpspin{to{transform:rotate(360deg)}}
+#mpempty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(70% 70% at 50% 40%,color-mix(in srgb,var(--acc) 14%,var(--bg)),var(--bg));z-index:6}
+.mpem{max-width:520px;text-align:center;padding:30px}.mpem h2{font:700 44px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}.mpem p{color:var(--mut);font-size:16px;line-height:1.6;margin:0 0 22px}
+.mpq{display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:20px;color:var(--mut);font-size:13px}
+.mpov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,10,18,.62);backdrop-filter:blur(7px);z-index:30}.mpov.on{display:flex}
+.mpdlg{width:min(1080px,96%);height:min(760px,94%);background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden}
+.mpdlg header{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}.mpdlg h2{margin:0;font:700 30px/1 "Cormorant Garamond",Georgia,serif}
+.mpx{border:0;background:none;font-size:18px;color:var(--mut);width:34px;height:34px;border-radius:9px}.mpx:hover{background:var(--panel2);color:var(--tx)}
+.mpdb{flex:1;display:grid;grid-template-columns:320px 1fr;min-height:0}
+.mpszl{overflow:auto;padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+.mpsz{display:grid;grid-template-columns:38px 1fr auto;grid-template-rows:auto auto;column-gap:11px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:9px 12px;color:var(--tx);transition:border-color .15s,background .15s}
+.mpsz:hover{border-color:var(--acc)}.mpsz.on{border-color:var(--acc);background:var(--accs);box-shadow:0 0 0 1px var(--acc)}
+.mpsz .mpbadge{grid-row:1/3}.mpsz b{display:block;font-size:15px}.mpsz small{display:block;color:var(--mut);font-size:12px;line-height:1.3}.mpsz em{font-style:normal;font-size:12px;color:var(--acc);font-weight:700}
+.mpdots{grid-column:3;display:flex;gap:2px;justify-content:flex-end}.mpdots u{width:5px;height:5px;border-radius:50%;background:var(--line);display:block}.mpdots u.f{background:var(--acc)}
+.mpcfg{overflow:auto;padding:16px 22px;scrollbar-width:thin}
+.mppv{position:relative;background:#1a2230;border-radius:14px;padding:10px;display:flex;justify-content:center;margin-bottom:12px}.mppv canvas{height:230px;width:auto;max-width:100%;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.mppvl{position:absolute;left:18px;bottom:16px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 9px;border-radius:999px}
+.mpgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}.mpck3{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0}
+.mpdlg footer{display:flex;gap:8px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line)}
+@media (max-width:980px){#mptop{max-width:calc(100% - 24px)}#mpside{top:auto;left:12px;right:12px;bottom:60px;width:auto;max-height:36%}#mpopt{max-height:34%}#maps .hint{display:none}.mpdb{grid-template-columns:1fr}.mpszl{max-height:200px;border-right:0;border-bottom:1px solid var(--line)}.mpgrid{grid-template-columns:1fr}}
+/* ---------- /Maps styles ---------- */
 /* ---------- The Loom styles ---------- */
 .ic{width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-.125em}
 .item .dot{margin:0 3.5px}
@@ -922,7 +1000,7 @@ html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!im
 <header class="top">
  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="1.6"/><circle cx="19.5" cy="7" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M10 10.5 5.7 7M14.8 10.8l3.6-2.8M13.5 14.5l2.5 3"/></svg><span class="bt">Loomwright</span></div>
  <div class="wsw"><button class="mvb" id="wbtn" title="Open the Multiverse" aria-label="Open the Multiverse"><svg class="mvk" viewBox="0 0 224 64" aria-hidden="true"><line x1="6" y1="34" x2="24" y2="6"/><line x1="24" y1="6" x2="70" y2="3"/><line x1="70" y1="3" x2="118" y2="2"/><line x1="118" y1="2" x2="168" y2="5"/><line x1="168" y1="5" x2="206" y2="8"/><line x1="206" y1="8" x2="219" y2="30"/><line x1="219" y1="30" x2="206" y2="58"/><line x1="206" y1="58" x2="156" y2="61"/><line x1="156" y1="61" x2="104" y2="62"/><line x1="104" y1="62" x2="52" y2="60"/><line x1="52" y1="60" x2="18" y2="56"/><line x1="18" y1="56" x2="6" y2="34"/><circle cx="6" cy="34" r="2.1" style="animation-delay:0.00s"/><circle cx="24" cy="6" r="1.6" style="animation-delay:0.23s"/><circle cx="70" cy="3" r="1.6" style="animation-delay:0.46s"/><circle cx="118" cy="2" r="2.1" style="animation-delay:0.69s"/><circle cx="168" cy="5" r="1.6" style="animation-delay:0.92s"/><circle cx="206" cy="8" r="1.6" style="animation-delay:1.15s"/><circle cx="219" cy="30" r="2.1" style="animation-delay:1.38s"/><circle cx="206" cy="58" r="1.6" style="animation-delay:1.61s"/><circle cx="156" cy="61" r="1.6" style="animation-delay:1.84s"/><circle cx="104" cy="62" r="2.1" style="animation-delay:2.07s"/><circle cx="52" cy="60" r="1.6" style="animation-delay:2.30s"/><circle cx="18" cy="56" r="1.6" style="animation-delay:2.53s"/><path class="sp" style="animation-delay:0.4s" d="M38,-5.5 L39.1,-2.1 L42.5,-1 L39.1,0.10000000000000009 L38,3.5 L36.9,0.10000000000000009 L33.5,-1 L36.9,-2.1Z"/><path class="sp" style="animation-delay:1.1s" d="M190,58.5 L191.1,61.9 L194.5,63 L191.1,64.1 L190,67.5 L188.9,64.1 L185.5,63 L188.9,61.9Z"/><path class="sp" style="animation-delay:1.9s" d="M223,43.5 L224.1,46.9 L227.5,48 L224.1,49.1 L223,52.5 L221.9,49.1 L218.5,48 L221.9,46.9Z"/><path class="sp" style="animation-delay:2.3s" d="M2,7.5 L3.1,10.9 L6.5,12 L3.1,13.1 L2,16.5 L0.8999999999999999,13.1 L-2.5,12 L0.8999999999999999,10.9Z"/></svg><span class="mvi"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><radialGradient id="mvg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#cfe2ff"/><stop offset=".55" stop-color="#6f8cff"/><stop offset="1" stop-color="#2a2a88"/></radialGradient></defs><ellipse cx="15" cy="15" rx="13" ry="4.6" transform="rotate(-24 15 15)" fill="none" stroke="#9fb0ff" stroke-opacity=".55" stroke-width="1.1"/><circle cx="15" cy="15" r="7.2" fill="url(#mvg)"/><ellipse cx="15" cy="15" rx="13" ry="4.6" transform="rotate(-24 15 15)" fill="none" stroke="#e1c4ff" stroke-width="1.3" stroke-dasharray="0 13 22 40"/><g class="orb"><circle cx="15" cy="1.6" r="1.7" fill="#62e0c6"/></g></svg></span><span class="mvt"><b>Multiverse</b><small id="wname"></small></span></button></div>
- <nav class="tabs"><button data-v="loom" class="on">The Loom</button><button data-v="codex">Codex</button><button data-v="map">Atlas</button><button data-v="timeline">Timeline</button><button data-v="trees">Trees</button></nav>
+ <nav class="tabs"><button data-v="loom" class="on">The Loom</button><button data-v="codex">Codex</button><button data-v="map">Atlas</button><button data-v="maps">Maps</button><button data-v="timeline">Timeline</button><button data-v="trees">Trees</button></nav>
  <button class="ib" id="theme" title="Switch light or dark theme" aria-label="Switch theme">☾</button>
  <button class="ib" id="setbtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg></button>
 </header>
@@ -938,6 +1016,22 @@ html.noblur *,html.noblur *::before,html.noblur *::after{backdrop-filter:none!im
   <div class="glass" id="atool"><button data-az="in" title="Zoom in (+)" aria-label="Zoom in">＋</button><button data-az="out" title="Zoom out (-)" aria-label="Zoom out">－</button><button data-az="fit" title="Fit everything and re-centre (0, or double-click empty space)" aria-label="Fit everything">⤢</button></div>
   <div class="hint">Drag to orbit · right-drag or Shift-drag to move · scroll to zoom · click a star</div>
  </section>
+<!-- maps:begin -->
+ <section class="view" id="maps" aria-label="Map Maker">
+  <canvas id="mpc" aria-label="Map"></canvas>
+  <div class="glass" id="mptop"><button class="mpb ic" id="mpback" title="Back to the previous map" aria-label="Back" style="display:none">←</button><select id="mpsel" aria-label="Choose a map"></select><button class="mpb" id="mpnew">＋ New map</button><span class="mpsep"></span><div class="mpseg" id="mpmode" role="radiogroup" aria-label="Mode"><button type="button" data-m="0">Explore</button><button type="button" data-m="1">Edit</button></div><span class="mpsep"></span><button class="mpb ic" id="mpundo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="mpb ic" id="mpredo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button><span class="mpsep"></span><button class="mpb" id="mplay" title="Choose what is shown">Layers</button><button class="mpb" id="mppng" title="Save the map as a picture">Save picture</button></div>
+  <div class="glass" id="mplayers"></div>
+  <div class="glass" id="mptools" role="toolbar" aria-label="Map tools"></div>
+  <div class="glass" id="mpopt"></div>
+  <div class="glass" id="mpside"></div>
+  <div class="glass" id="mpzoom"><button type="button" data-z="in" title="Zoom in (+)" aria-label="Zoom in">＋</button><button type="button" data-z="out" title="Zoom out (-)" aria-label="Zoom out">－</button><button type="button" data-z="fit" title="Fit the whole map (0)" aria-label="Fit the map">⤢</button></div>
+  <div class="glass" id="mptip"></div>
+  <div class="hint" id="mphint"></div>
+  <div id="mpbusy" role="status"></div>
+  <div id="mpempty"><div class="mpem"><h2>Chart your world</h2><p>Draw a farm, a city, a kingdom or a whole planet. Loomwright paints it for you, then you make it yours: grow borders, drop pins, link places to your Codex, and turn any patch of land into desert, rainforest, ocean or ice.</p><button class="mpb pri big" id="mpempty-go" type="button">Draw my first map</button><div class="mpq"><span>or jump straight in:</span><button type="button" class="mpb" data-quick="village">A village</button><button type="button" class="mpb" data-quick="city">A city</button><button type="button" class="mpb" data-quick="kingdom">A kingdom</button><button type="button" class="mpb" data-quick="world">A world</button></div></div></div>
+  <div class="mpov" id="mpnewov"></div>
+ </section>
+<!-- maps:end -->
  <section class="view" id="timeline"></section>
  <section class="view" id="trees"></section>
  <section class="view" id="multi" aria-label="The Multiverse">
@@ -2126,11 +2220,1412 @@ function atSetMode(m){
 function showMap(){if(!AT.cv&&!initMap())return false;resize();if(!AT.raf)AT.raf=requestAnimationFrame(frame);return true}
 /* ---------- /Atlas ---------- */
 
+/* ---------- Maps (procedural map maker) ---------- */
+/* ===== Maps, part 1: engine (seeded noise, sizes, terrain, rivers, names, towns, roads, realms) ===== */
+const MP_V=1;
+function mpHash(s){let h=2166136261>>>0;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mpRng(seed){let a=(typeof seed==='string'?mpHash(seed):seed)>>>0;return function(){a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function mpNoise(seed){
+ const r=mpRng(seed),p=new Uint8Array(512),perm=[];for(let i=0;i<256;i++)perm.push(i);
+ for(let i=255;i>0;i--){const j=(r()*(i+1))|0;const t=perm[i];perm[i]=perm[j];perm[j]=t}
+ for(let i=0;i<512;i++)p[i]=perm[i&255];
+ const gr=[[1,1],[-1,1],[1,-1],[-1,-1],[1.4,0],[-1.4,0],[0,1.4],[0,-1.4]],F2=.5*(Math.sqrt(3)-1),G2=(3-Math.sqrt(3))/6;
+ return function(x,y){
+  const s=(x+y)*F2,i=Math.floor(x+s),j=Math.floor(y+s),t=(i+j)*G2,x0=x-(i-t),y0=y-(j-t);
+  const i1=x0>y0?1:0,j1=x0>y0?0:1,x1=x0-i1+G2,y1=y0-j1+G2,x2=x0-1+2*G2,y2=y0-1+2*G2,ii=i&255,jj=j&255;
+  let n=0,tt=.5-x0*x0-y0*y0;
+  if(tt>0){const g=gr[p[ii+p[jj]]&7];tt*=tt;n+=tt*tt*(g[0]*x0+g[1]*y0)}
+  tt=.5-x1*x1-y1*y1;if(tt>0){const g=gr[p[ii+i1+p[jj+j1]]&7];tt*=tt;n+=tt*tt*(g[0]*x1+g[1]*y1)}
+  tt=.5-x2*x2-y2*y2;if(tt>0){const g=gr[p[ii+1+p[jj+1]]&7];tt*=tt;n+=tt*tt*(g[0]*x2+g[1]*y2)}
+  n*=62;return n>1?1:n<-1?-1:n}}
+function mpFbm(n,x,y,o,lac,gain){let a=1,f=1,s=0,m=0;lac=lac||2;gain=gain||.5;for(let i=0;i<o;i++){s+=a*n(x*f,y*f);m+=a;a*=gain;f*=lac}return s/m}
+const mpClamp=(v,a,b)=>v<a?a:v>b?b:v;
+const mpSm=(a,b,x)=>{x=mpClamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const mpLerp=(a,b,t)=>a+(b-a)*t;
+/* ----- sizes ----- */
+const MP_SIZES=[
+ {id:'homestead',n:'Homestead',km:.4,gw:240,gh:176,cls:'local',ds:'One farm, its barn and fields',ex:'a farm'},
+ {id:'hamlet',n:'Hamlet',km:1.2,gw:256,gh:192,cls:'local',ds:'A handful of cottages and a green',ex:'a few homes'},
+ {id:'village',n:'Village',km:3,gw:288,gh:208,cls:'local',ds:'Lanes, a church and a market cross',ex:'a village'},
+ {id:'town',n:'Town',km:7,gw:320,gh:240,cls:'local',ds:'Walls, gates, markets and districts',ex:'a walled town'},
+ {id:'city',n:'City',km:16,gw:384,gh:288,cls:'local',ds:'A great city, its walls and farmland',ex:'a great city'},
+ {id:'barony',n:'Barony',km:70,gw:384,gh:288,cls:'region',ds:'A lord’s lands: villages, roads and woods',ex:'a lord’s lands'},
+ {id:'region',n:'Region',km:300,gw:448,gh:320,cls:'region',ds:'A duchy or province with several towns',ex:'a province'},
+ {id:'kingdom',n:'Kingdom',km:1200,gw:512,gh:384,cls:'realm',ds:'A whole realm of cities, rivers and ranges',ex:'a kingdom'},
+ {id:'continent',n:'Continent',km:5000,gw:640,gh:448,cls:'realm',ds:'Many kingdoms and a long coastline',ex:'a continent'},
+ {id:'world',n:'World',km:24000,gw:768,gh:384,cls:'world',ds:'The whole planet, pole to pole',ex:'a world'}];
+const MP_KINDS=[['river','River valley'],['coast','Harbour on the coast'],['lake','Lakeside'],['hill','Hilltop'],['plain','Open farmland'],['woods','Forest clearing'],['marsh','Marshland'],['crossroads','Crossroads']];
+const MP_SHAPES=[['continent','Continent'],['island','Single island'],['archipelago','Archipelago'],['pangaea','Great landmass'],['twin','Two continents'],['inland','Inland sea'],['peninsula','Peninsula'],['coast','Coastline'],['highlands','Highlands'],['lowlands','Lowlands and fens'],['atoll','Ring of islands']];
+const MP_CLIMATES=[['temperate','Temperate'],['tropical','Tropical'],['arid','Arid'],['cold','Cold'],['varied','Varied']];
+const MP_LAND0={continent:.42,island:.22,archipelago:.27,pangaea:.62,twin:.38,inland:.5,peninsula:.5,coast:.55,highlands:.93,lowlands:.95,atoll:.16};
+function mpSize(id){return MP_SIZES.find(s=>s.id===id)||MP_SIZES[6]}
+function mpDefaults(sizeId){
+ const z=mpSize(sizeId),o={size:z.id,name:'',seed:'',climate:'temperate',land:.5,mount:.5,wet:.5,river:.5,towns:true,realms:z.cls==='region'?z.id==='region':z.cls!=='local',style:'parchment',season:'summer',culture:'human',roads:true};
+ if(z.cls==='local'){o.kind='river';o.climate='temperate'}else{o.shape={barony:'coast',region:'peninsula',kingdom:'continent',continent:'continent',world:'archipelago'}[z.id]||'continent'}
+ if(z.id==='world'){o.shape='twin';o.climate='varied';o.land=.45}
+ return o}
+const MP_STYLES=[['parchment','Old Parchment','Ink, vellum and hand-drawn symbols'],['vivid','Vivid Realm','Rich painted colour and deep relief'],['ink','Ink and Quill','Black and white, ready for a book'],['night','Midnight Arcana','Dark slate with glowing gold and teal'],['satellite','Satellite','Natural colour from above'],['watercolour','Watercolour','Soft washes on rough paper']];
+const MP_SEASONS=[['spring','Spring'],['summer','Summer'],['autumn','Autumn'],['winter','Winter']];
+/* ----- names ----- */
+const MP_CULT={
+ human:{n:'Human',p:['Ash','Bram','Cor','Dun','El','Fen','Glen','Hal','Iron','King','Lang','Mar','North','Oak','Pen','Red','Silver','Thorn','Wen','West','Whit','Black','Stone','Raven','Hollow','Brook','Marsh','Wolf','Green','High','Low','Old','Amber','Gold','Elder','Frost','Cold','Sun','Mill','Bell'],s:['ford','ton','wick','mere','bury','haven','vale','field','wood','stead','bridge','gate','crest','hollow','mouth','minster','holm','combe','worth','ley','by','dale','fell','moor','port','cross','watch','reach','den','ham']},
+ elven:{n:'Elven',p:['Ae','Cal','El','Fae','Gal','Ith','Lor','Mel','Nim','Sil','Thal','Vael','Eri','Ila','Lae','Naer','Syl','Tir','Ara','Cele'],m:['an','el','il','ar','en','or','ae','ith','ia','am'],s:['ion','ael','indor','lorien','wen','thil','riel','dell','anor','iel','essa','oth','mir','vale','ethil']},
+ dwarven:{n:'Dwarven',p:['Bar','Dur','Khaz','Mor','Thor','Brom','Gim','Dwal','Kaz','Orm','Bel','Grun','Hord','Dun','Ak'],m:['in','ak','um','ol','ad','ur'],s:['gard','heim','dun','delve','hold','forge','kar','bek','drum','mar','durn','zad','thrim','khul']},
+ orcish:{n:'Orcish',p:['Gor','Krag','Zug','Mog','Uruk','Gash','Skar','Gru','Naz','Dro','Ug','Thrak','Bol','Mur'],m:['ak','ug','ol','uk','ash','og'],s:['gash','mok','dum','nak','rot','gar','maw','bol','zul','thak','gul']},
+ nordic:{n:'Nordic',p:['Skjol','Hrafn','Vik','Fjall','Gard','Sol','Eld','Ulf','Bjorn','Rag','Stor','Tyr','Hel','Frost','Kald','Jar','Sven','Thor'],s:['heim','fjord','vik','stad','borg','holm','by','gard','ness','dal','fors','hamn','ey','vang','sund']},
+ desert:{n:'Desert',p:['Al','Qas','Zah','Bar','Khar','Sah','Ras','Tal','Umm','Wadi','Dar','Nur','Sha','Jab','Ma','Ibn'],m:['ra','ma','di','far','zi','ba'],s:['bad','ar','ir','esh','ud','han','qar','shir','mat','ahn','dun','zar','nah']},
+ eastern:{n:'Eastern',p:['Shin','Kai','Ryu','Han','Min','Tao','Yan','Su','Lin','Mei','Jin','Xu','Hana','Sora','Aki'],m:['ra','shi','ko','ma','wa','ta'],s:['gawa','mori','jima','shan','jing','dao','zaki','yama','hara','ling','an','saki']},
+ fey:{n:'Fey',p:['Bri','Wil','Pix','Thistle','Moss','Dew','Fern','Lun','Twi','Glim','Pip','Bram','Nim','Elder'],m:['ber','wick','ling','mer','tle','glo'],s:['hollow','glade','bloom','dell','wyn','shade','spark','mere','thorn','whisper']}};
+function mpPick(r,a){return a[(r()*a.length)|0]}
+function mpFix(s){s=s.replace(/(.)\1\1+/g,'$1$1').replace(/([aeiou])\1\1/gi,'$1$1');return s.charAt(0).toUpperCase()+s.slice(1)}
+function mpName(r,cult){
+ const c=MP_CULT[cult]||MP_CULT.human;let s=mpPick(r,c.p);
+ if(c.m&&r()<.45)s+=mpPick(r,c.m);s+=mpPick(r,c.s);
+ return mpFix(s.toLowerCase().replace(/(.)\1\1/g,'$1$1'))}
+const MP_ADJ=['Verdant','Gilded','Shattered','Silent','Amber','Crimson','Pale','Hollow','Iron','Storm','Ashen','Radiant','Forgotten','Frozen','Burning','Whispering','Sunken','Golden','Emerald','Veiled'];
+function mpRealmName(r,cult){const N=mpName(r,cult),a=r();
+ return a<.2?N:a<.34?'Kingdom of '+N:a<.46?N+' Reach':a<.56?'Duchy of '+N:a<.66?'The '+mpPick(r,MP_ADJ)+' '+mpPick(r,['Marches','Reaches','Vale','Coast','Dominion','Expanse','Lowlands']):a<.76?'The '+N+' Concord':a<.86?'Empire of '+N:N+'land'}
+function mpFeatName(r,cult,kind){const N=mpName(r,cult),a=r();
+ switch(kind){
+ case'sea':return a<.4?'The '+N+' Sea':a<.7?N+' Ocean':'The '+mpPick(r,MP_ADJ)+' Deep';
+ case'bay':return a<.5?N+' Bay':'Gulf of '+N;
+ case'lake':return a<.5?'Lake '+N:N+' Mere';
+ case'river':return a<.6?N+' River':'River '+N;
+ case'mount':return a<.4?'Mount '+N:a<.7?N+' Peaks':'The '+mpPick(r,MP_ADJ)+' Spine';
+ case'forest':return a<.5?N+' Forest':'The '+mpPick(r,MP_ADJ)+' Wood';
+ case'desert':return a<.5?'The '+N+' Wastes':N+' Desert';
+ case'isles':return 'The '+N+' Isles';
+ case'ice':return a<.5?'The '+mpPick(r,['Frozen','White','Pale','Bitter'])+' Waste':N+' Glacier';
+ case'swamp':return a<.5?N+' Fen':'The '+mpPick(r,MP_ADJ)+' Mire';
+ case'hills':return N+' Downs';
+ default:return N}}
+/* ----- heap ----- */
+function mpHeap(){const k=[],v=[];return{get n(){return k.length},push(key,val){let i=k.length;k.push(key);v.push(val);while(i>0){const p=(i-1)>>1;if(k[p]<=k[i])break;[k[p],k[i]]=[k[i],k[p]];[v[p],v[i]]=[v[i],v[p]];i=p}},
+ pop(){const rk=k[0],rv=v[0],lk=k.pop(),lv=v.pop();if(k.length){k[0]=lk;v[0]=lv;let i=0;for(;;){let l=2*i+1,r=l+1,m=i;if(l<k.length&&k[l]<k[m])m=l;if(r<k.length&&k[r]<k[m])m=r;if(m===i)break;[k[m],k[i]]=[k[i],k[m]];[v[m],v[i]]=[v[i],v[m]];i=m}}return[rk,rv]}}}
+/* ----- grid helpers ----- */
+function mpBlur(src,gw,gh,r,passes){ // box blur (separable), returns new Float32Array
+ let a=Float32Array.from(src),b=new Float32Array(a.length);
+ for(let p=0;p<(passes||1);p++){
+  for(let y=0;y<gh;y++){let s=0,o=y*gw;for(let x=-r;x<=r;x++)s+=a[o+mpClamp(x,0,gw-1)];for(let x=0;x<gw;x++){b[o+x]=s/(2*r+1);s+=a[o+Math.min(gw-1,x+r+1)]-a[o+Math.max(0,x-r)]}}
+  for(let x=0;x<gw;x++){let s=0;for(let y=-r;y<=r;y++)s+=b[mpClamp(y,0,gh-1)*gw+x];for(let y=0;y<gh;y++){a[y*gw+x]=s/(2*r+1);s+=b[Math.min(gh-1,y+r+1)*gw+x]-b[Math.max(0,y-r)*gw+x]}}}
+ return a}
+function mpSample(a,gw,gh,x,y){ // bilinear at world coords (cell centres at +.5)
+ x-=.5;y-=.5;const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,i0=mpClamp(i,0,gw-1),i1=mpClamp(i+1,0,gw-1),j0=mpClamp(j,0,gh-1),j1=mpClamp(j+1,0,gh-1);
+ return (a[j0*gw+i0]*(1-fx)+a[j0*gw+i1]*fx)*(1-fy)+(a[j1*gw+i0]*(1-fx)+a[j1*gw+i1]*fx)*fy}
+/* ----- terrain ----- */
+function mpTerrain(o,gw,gh){
+ const z=mpSize(o.size),sea=.32,seed=o.seed,n1=mpNoise(seed+'a'),n2=mpNoise(seed+'b'),n3=mpNoise(seed+'c'),n4=mpNoise(seed+'d'),rg=mpRng(seed+'g');
+ const h=new Float32Array(gw*gh),asp=gw/gh;
+ if(z.cls==='local')return mpLocalTerrain(o,gw,gh,sea,n1,n2,n3,rg);
+ const shape=o.shape||'continent',lf0=MP_LAND0[shape]||.4,s=mpClamp(o.land==null?.5:o.land,0,1);
+ let land=mpLerp(lf0*.55,Math.min(.97,lf0*1.55),s);if(shape==='highlands'||shape==='lowlands')land=mpLerp(.75,.98,s);
+ const blobs=[];const add=(cx,cy,rx,ry,w)=>blobs.push([cx,cy,rx,ry,w||1]);
+ const J=()=>rg()-.5;
+ if(shape==='continent'){add(J()*.1,J()*.1,.62,.56);const k=2+((rg()*3)|0);for(let i=0;i<k;i++){const a=rg()*6.28;add(Math.cos(a)*.42,Math.sin(a)*.34,.3+rg()*.15,.26+rg()*.12,.75)}}
+ else if(shape==='island'){add(J()*.1,J()*.1,.42,.5);for(let i=0;i<3;i++){const a=rg()*6.28;add(Math.cos(a)*.62,Math.sin(a)*.5,.1+rg()*.08,.1+rg()*.08,.7)}}
+ else if(shape==='archipelago'){const k=14+((rg()*8)|0);for(let i=0;i<k;i++)add(J()*1.5,J()*1.1,.11+rg()*.2,.1+rg()*.17,.45+rg()*.55)}
+ else if(shape==='pangaea'){add(0,0,.9,.82);add(J()*.4,J()*.4,.6,.6,.9)}
+ else if(shape==='twin'){add(-.5+J()*.12,J()*.2,.44,.62);add(.5+J()*.12,J()*.2,.42,.58);add(J()*.1,.62,.22,.18,.6)}
+ else if(shape==='inland'){add(0,0,.8,.8);}
+ else if(shape==='peninsula'){add(-.7,J()*.2,.82,.95);add(.1,J()*.2,.52,.2,.9)}
+ else if(shape==='atoll'){}
+ const ang=rg()*6.28,ca=Math.cos(ang),sa=Math.sin(ang),minDim=Math.min(1,asp);
+ const raw=new Float32Array(gw*gh),fr=(z.cls==='world'?3.1:z.cls==='realm'?2.6:2.1);
+ let mn=1e9,mx=-1e9;
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){
+  const nx=(i+.5)/gw,ny=(j+.5)/gh;
+  const wx=nx+.16*n1(nx*1.7,ny*1.7)+.05*n1(nx*5,ny*5+9),wy=ny+.16*n2(nx*1.7+7,ny*1.7)+.05*n2(nx*5+3,ny*5);
+  const x=(wx-.5)*2,y=(wy-.5)*2;let m=0;
+  if(shape==='coast'||shape==='highlands'||shape==='lowlands'){
+   const d=x*ca+y*sa;m=shape==='coast'?mpSm(-.55,.55,-d*1.0+.1)*1.1:1}
+  else if(shape==='atoll'){m=Math.max(0,1-Math.abs(Math.hypot(x*.85,y)-.62)/.2)}
+  else{for(const b of blobs){const bx=b[0],by=b[1],d=Math.hypot((x-bx)/b[2],(y-by)/b[3]);if(d<1){const v=(1-d)*b[4];if(v>m)m=v}}
+   if(shape==='inland'){const d=Math.hypot((x+.02)/.3,(y)/.26);if(d<1)m=Math.max(0,m-(1-d)*1.8)}}
+  let e=m;
+  if(shape==='archipelago')e=m*.8+.2*(n3(nx*4,ny*4)*.5+.5)*(m>0?1:0);
+  const det=mpFbm(n3,nx*fr*2.2,ny*fr*2.2/asp*asp,6,2.05,.52)*.5+.5;
+  let v=e*.62+det*.4*(.25+.75*Math.min(1,e*1.6));
+  if(shape!=='coast'&&shape!=='highlands'&&shape!=='lowlands'&&shape!=='peninsula'){const ed=Math.min(nx,1-nx,ny,1-ny);v*=mpSm(0,.07,ed)}
+  else if(shape==='peninsula'){const ed=Math.min(1-nx,ny,1-ny);v*=mpSm(0,.07,ed)}
+  else if(shape==='coast'){const ed=Math.min(ny,1-ny);v*=.55+.45*mpSm(0,.08,ed)}
+  raw[j*gw+i]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+ const srt=Float32Array.from(raw).sort(),t=srt[Math.min(srt.length-1,Math.floor((1-land)*srt.length))],gam=shape==='lowlands'?1.9:1.25;
+ const ridgeF=z.cls==='world'?2.6:z.cls==='realm'?2.2:1.7,mt=mpClamp(o.mount==null?.5:o.mount,0,1)*(shape==='lowlands'?.35:1);
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){
+  const k=j*gw+i,v=raw[k];let e;
+  if(v<=t)e=sea*Math.pow(mpClamp((v-mn)/(t-mn+1e-6),0,1),.85);
+  else{const u=mpClamp((v-t)/(mx-t+1e-6),0,1);e=sea+(1-sea)*Math.pow(u,gam)*.78;
+   const nx=(i+.5)/gw,ny=(j+.5)/gh,r1=1-Math.abs(mpFbm(n4,nx*ridgeF*2.4,ny*ridgeF*2.4/asp*asp,3,2.1,.5)),rd=Math.pow(Math.max(0,r1),3.2);
+   const inl=mpSm(.04,.3,e-sea);e+=rd*mt*.34*inl*(.45+.55*u);
+   if(e>1)e=1}
+  h[k]=e}
+ mpCarveLakes(h,gw,gh,sea,rg,z.cls==='world'?.5:1);
+ return h}
+function mpLocalTerrain(o,gw,gh,sea,n1,n2,n3,rg){
+ const h=new Float32Array(gw*gh),kind=o.kind||'river',asp=gw/gh;
+ const base=(nx,ny)=>sea+.09+.06*(n1(nx*2.2,ny*2.2)*.5+.5)+.03*(n2(nx*6,ny*6)*.5+.5)+.003*n3(nx*22,ny*22);
+ // river centre line
+ const rp=[],ph=rg()*6.28,side=rg()<.5;
+ for(let t=0;t<=1.0001;t+=.01){const x=t,y=.5+.17*Math.sin(t*Math.PI*1.6+ph)+.1*n2(t*3,3.3);rp.push(side?[x*gw,y*gh]:[y*gw,x*gh])}
+ const rd=(px,py)=>{let b=1e9;for(let i=0;i<rp.length;i++){const d=Math.hypot(rp[i][0]-px,rp[i][1]-py);if(d<b)b=d}return b};
+ const cside=rg()*6.28,cdx=Math.cos(cside),cdy=Math.sin(cside);
+ const lx=.3+rg()*.4,ly=.3+rg()*.4,lr=.2+rg()*.08,hx=.42+rg()*.16,hy=.42+rg()*.16;
+ const ponds=[];for(let i=0;i<26;i++)ponds.push([rg()*gw,rg()*gh,gw*(.012+rg()*.03)]);
+ const rw0=gw*.018;
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){
+  const nx=(i+.5)/gw,ny=(j+.5)/gh;let e=base(nx,ny);
+  if(kind==='river'||kind==='crossroads'&&false){const d=rd(i,j),w=rw0*(.85+.3*Math.sin(nx*9));e-= .5*mpSm(w*2.6,w*.4,d);e+=.05*mpSm(w*3.5,w*1.8,d)*mpSm(w*.7,w*1.7,d)}
+  else if(kind==='coast'){const yc=.74+.08*n1(nx*3,3)+.03*n2(nx*9,1)-(Math.abs(nx-.5)<.12?.08*mpSm(.12,0,Math.abs(nx-.5)):0),dd=ny-yc;if(dd>0)e=sea-.025-mpSm(0,.26,dd)*.28;else e+=mpSm(0,-.07,dd)*-.02+.02*mpSm(.05,0,-dd)}
+  else if(kind==='lake'){const d=Math.hypot((nx-lx)*asp,(ny-ly))/lr*(1+.25*n2(nx*6,ny*6));if(d<1.15)e-=.45*mpSm(1.12,.35,d)}
+  else if(kind==='hill'){const d=Math.hypot((nx-hx)*asp,ny-hy);e+=.38*Math.exp(-d*d*9)}
+  else if(kind==='marsh'){e=sea+.025+.025*(n1(nx*5,ny*5)*.5+.5);for(const p of ponds){const d=Math.hypot(i-p[0],j-p[1]);if(d<p[2])e=Math.min(e,sea-.02*(1-d/p[2]))}}
+  else if(kind==='woods'){e+=.02*n1(nx*10,ny*10)}
+  h[j*gw+i]=e}
+ return h}
+function mpCarveLakes(h,gw,gh,sea,rg,amt){
+ const H=mpHydro({gw,gh,h,sea,wet:.5},0),n=gw*gh,fill=H.fill,mark=new Uint8Array(n);
+ for(let i=0;i<n;i++)if(h[i]>=sea&&fill[i]-h[i]>.006)mark[i]=1;
+ const seen=new Uint8Array(n),minA=Math.max(3,Math.round(gw*gh/16000));
+ for(let s=0;s<n;s++){if(!mark[s]||seen[s])continue;const st=[s],comp=[];seen[s]=1;
+  while(st.length){const c=st.pop();comp.push(c);const x=c%gw,y=(c/gw)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=gw||yy>=gh)continue;const q=yy*gw+xx;if(mark[q]&&!seen[q]){seen[q]=1;st.push(q)}}}
+  if(comp.length<minA||rg()>amt)continue;
+  for(const c of comp)h[c]=sea-.012-Math.min(.03,(fill[c]-h[c])*.6)}
+}
+/* ----- hydrology ----- */
+function mpHydro(M,rivDensity){
+ const gw=M.gw,gh=M.gh,h=M.h,sea=M.sea,n=gw*gh,fill=new Float32Array(n),done=new Uint8Array(n),order=new Int32Array(n);let on=0;
+ const hp=mpHeap();
+ for(let i=0;i<n;i++){const x=i%gw,y=(i/gw)|0;if(h[i]<sea||x===0||y===0||x===gw-1||y===gh-1){fill[i]=h[i];done[i]=1;hp.push(h[i],i)}}
+ const dx=[1,-1,0,0,1,1,-1,-1],dy=[0,0,1,-1,1,-1,1,-1];
+ while(hp.n){const[k,c]=hp.pop();order[on++]=c;const x=c%gw,y=(c/gw)|0;
+  for(let d=0;d<8;d++){const xx=x+dx[d],yy=y+dy[d];if(xx<0||yy<0||xx>=gw||yy>=gh)continue;const q=yy*gw+xx;if(done[q])continue;done[q]=1;const f=Math.max(h[q],fill[c]+(d<4?1e-5:1.4e-5));fill[q]=f;hp.push(f,q)}}
+ const out={fill,order,on};
+ if(rivDensity===0)return out;
+ const dir=new Int32Array(n).fill(-1),acc=new Float32Array(n);
+ for(let i=0;i<n;i++){if(h[i]<sea){continue}const x=i%gw,y=(i/gw)|0;let best=-1,bf=fill[i];
+  for(let d=0;d<8;d++){const xx=x+dx[d],yy=y+dy[d];if(xx<0||yy<0||xx>=gw||yy>=gh)continue;const q=yy*gw+xx,f=fill[q]+(d>=4?.0000004:0);if(f<bf){bf=f;best=q}}
+  dir[i]=best}
+ const wet=M.moist;for(let i=0;i<n;i++)acc[i]=h[i]<sea?0:(.55+(wet?wet[i]:.5));
+ for(let k=on-1;k>=0;k--){const c=order[k];if(h[c]<sea)continue;const d=dir[c];if(d>=0)acc[d]+=acc[c]}
+ out.dir=dir;out.acc=acc;
+ const T=Math.max(14,n*.0016/(.25+(rivDensity==null?.5:rivDensity)*1.5)*(M.rscale||1));out.T=T;
+ const isR=i=>h[i]>=sea&&acc[i]>=T,indeg=new Uint8Array(n);
+ for(let i=0;i<n;i++)if(isR(i)&&dir[i]>=0&&isR(dir[i]))indeg[dir[i]]++;
+ const used=new Uint8Array(n),rivers=[];
+ const srcs=[];for(let i=0;i<n;i++)if(isR(i)&&!indeg[i])srcs.push(i);
+ srcs.sort((a,b)=>acc[b]-acc[a]);
+ for(const s of srcs){const pts=[];let c=s,guard=0;
+  while(c>=0&&guard++<n){const x=c%gw,y=(c/gw)|0;pts.push([x+.5,y+.5,acc[c]]);if(h[c]<sea)break;if(used[c]&&c!==s){break}used[c]=1;const d=dir[c];if(d<0)break;c=d}
+  if(pts.length>=5)rivers.push(pts)}
+ out.rivers=rivers;return out}
+/* ----- biomes ----- */
+const MP_BIO=[null,
+ ['grass','Grassland','Grass & fields','#7fb04a'],['meadow','Wildflower meadow','Grass & fields','#8fc65a'],['steppe','Dry steppe','Grass & fields','#b6b25a'],['savanna','Savanna','Grass & fields','#c3a64a'],
+ ['forest','Temperate forest','Woods','#3f7f3c'],['taiga','Pine taiga','Woods','#2f6a52'],['jungle','Rainforest','Woods','#1f7a3a'],['swamp','Swamp and marsh','Wet','#4f6f45'],
+ ['desert','Desert dunes','Arid','#dcbb78'],['badlands','Red badlands','Arid','#b8683c'],['tundra','Tundra','Cold','#a7b5a0'],['glacier','Glacier and ice','Cold','#dff0f7'],
+ ['moor','Heath and moor','Grass & fields','#85708a'],['farmland','Farmland','Built','#b8c36a'],['suburb','Suburban sprawl','Built','#b3a58a'],['urban','City streets','Built','#9b9486'],
+ ['volcanic','Volcanic ash','Strange','#4a3b3b'],['waste','Blighted wasteland','Strange','#7c8070'],['enchanted','Enchanted glade','Strange','#5fc9b4'],['fungal','Fungal forest','Strange','#9a5fb4'],
+ ['blossom','Blossom grove','Woods','#e9a6c0'],['salt','Salt flats','Arid','#ece8de'],['sand','Sandy shore','Arid','#e8d8a0'],['rock','Bare rock','Strange','#8c8a86'],
+ ['autumn','Autumn forest','Woods','#c9742c'],['frost','Frostwood','Woods','#9fc4c8'],['snow','Snowfield','Cold','#f4f8fb']];
+const MP_BID={};MP_BIO.forEach((b,i)=>{if(b)MP_BID[b[0]]=i});
+const MP_FOREST=new Set([5,6,7,19,20,21,25,26]);
+function mpAutoBio(t,m,e,d){
+ if(e>.5)return MP_BID.rock;
+ if(t<.1)return m>.5?MP_BID.snow:MP_BID.glacier;
+ if(t<.2)return m<.36?MP_BID.tundra:m>.62?MP_BID.snow:MP_BID.taiga;
+ if(t<.36)return m<.3?MP_BID.tundra:m<.45?MP_BID.moor:MP_BID.taiga;
+ if(t<.6){if(m>.86&&e<.06)return MP_BID.swamp;if(m<.2)return MP_BID.steppe;if(m<.42)return d>.55?MP_BID.meadow:MP_BID.grass;if(m<.5)return d>.62?MP_BID.moor:MP_BID.grass;return MP_BID.forest}
+ if(t<.76){if(m>.88&&e<.05)return MP_BID.swamp;if(m<.15)return MP_BID.desert;if(m<.28)return d>.5?MP_BID.badlands:MP_BID.steppe;if(m<.46)return d>.5?MP_BID.meadow:MP_BID.grass;return MP_BID.forest}
+ if(m>.86&&e<.05)return MP_BID.swamp;if(m<.17)return MP_BID.desert;if(m<.34)return MP_BID.savanna;if(m<.58)return d>.5?MP_BID.grass:MP_BID.savanna;return MP_BID.jungle}
+function mpSlope(M){const{gw,gh,h}=M,s=new Float32Array(gw*gh);
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const a=h[j*gw+Math.max(0,i-1)],b=h[j*gw+Math.min(gw-1,i+1)],c=h[Math.max(0,j-1)*gw+i],d=h[Math.min(gh-1,j+1)*gw+i];s[j*gw+i]=Math.hypot(b-a,d-c)*.5}
+ return s}
+function mpClimate(M){
+ const{gw,gh,h,sea}=M,o=M.opts||{},n=gw*gh,z=mpSize(o.size||M.size),seed=M.seed||'x',nz=mpNoise(seed+'cl'),nm=mpNoise(seed+'cm');
+ const wat=new Float32Array(n);for(let i=0;i<n;i++)wat[i]=h[i]<sea?1:0;
+ const near=mpBlur(wat,gw,gh,Math.max(2,Math.round(gw/(z.cls==='local'?18:38))),3),T=new Float32Array(n),Mo=new Float32Array(n);
+ const cl=o.climate||'temperate',kb=({marsh:.5,woods:.3,lake:.1,river:.08}[o.kind]||0),wetp=((o.wet==null?.5:o.wet)-.5)*.55+kb;
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){
+  const k=j*gw+i,nx=(i+.5)/gw,ny=(j+.5)/gh,e=Math.max(0,h[k]-sea);let t,m;
+  if(z.cls==='world'){const lat=Math.abs(ny-.5)*2;t=.97-Math.pow(lat,1.25)*.93+(cl==='cold'?-.12:cl==='tropical'||cl==='arid'?.1:0);m=.5+.24*Math.cos(lat*Math.PI*2.5)+(cl==='arid'?-.2:cl==='tropical'?.1:0)}
+  else{t=cl==='temperate'?.5:cl==='tropical'?.84:cl==='arid'?.74:cl==='cold'?.16:mpLerp(.16,.82,ny);
+   m=cl==='temperate'?.44:cl==='tropical'?.72:cl==='arid'?.16:cl==='cold'?.42:.5+.2*nm(nx*1.5,ny*1.5)}
+  t+=.08*nz(nx*3,ny*3)-e*.55;
+  m+=.3*nm(nx*3.4+11,ny*3.4)+near[k]*(cl==='arid'?.25:.3)+wetp;
+  T[k]=mpClamp(t,0,1);Mo[k]=mpClamp(m,0,1)}
+ return{t:T,m:Mo,near}}
+function mpBiomeMap(M,R){
+ const{gw,gh,h,sea}=M,n=gw*gh,nd=mpNoise((M.seed||'x')+'bd'),out=R&&M.bid&&M.bid.length===n?M.bid:new Uint8Array(n),T=M.temp,Mo=M.moist;
+ const x0=R?Math.max(0,R[0]):0,y0=R?Math.max(0,R[1]):0,x1=R?Math.min(gw,R[2]):gw,y1=R?Math.min(gh,R[3]):gh;
+ for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){const k=j*gw+i;
+  if(h[k]<sea){out[k]=0;continue}
+  let b=M.bio[k];
+  if(!b){b=mpAutoBio(T[k],Mo[k],h[k]-sea,nd(i*.09,j*.09));
+   if(h[k]-sea<.02&&b!==MP_BID.swamp&&b!==MP_BID.glacier&&b!==MP_BID.snow&&b!==MP_BID.tundra&&b!==MP_BID.rock){
+    let w=false;for(let dy=-1;dy<=1&&!w;dy++)for(let dx=-1;dx<=1;dx++){const x=i+dx,y=j+dy;if(x>=0&&y>=0&&x<gw&&y<gh&&h[y*gw+x]<sea){w=true;break}}
+    if(w)b=MP_BID.sand}}
+  out[k]=b}
+ return out}
+/* ----- geometry ----- */
+const mpId=()=>Math.random().toString(36).slice(2,8);
+function mpSeg(ax,ay,bx,by,cx,cy,dx,dy){const rx=bx-ax,ry=by-ay,sx=dx-cx,sy=dy-cy,den=rx*sy-ry*sx;if(Math.abs(den)<1e-9)return null;
+ const t=((cx-ax)*sy-(cy-ay)*sx)/den,u=((cx-ax)*ry-(cy-ay)*rx)/den;if(t<0||t>1||u<0||u>1)return null;return[ax+t*rx,ay+t*ry,t]}
+function mpHull(P){const p=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(p.length<3)return p;const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+ const lo=[];for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+ const up=[];for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+ lo.pop();up.pop();return lo.concat(up)}
+function mpChaikin(pts,it,closed){let p=pts;for(let k=0;k<it;k++){const q=[];const n=p.length;
+ for(let i=0;i<(closed?n:n-1);i++){const a=p[i],b=p[(i+1)%n];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25].concat(a.length>2?[a[2]]:[]),[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75].concat(b.length>2?[b[2]]:[]))}
+ if(!closed){q.unshift(p[0]);q.push(p[n-1])}p=q}return p}
+function mpRDP(pts,eps){if(pts.length<3)return pts;const a=pts[0],b=pts[pts.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let m=0,mi=0;
+ for(let i=1;i<pts.length-1;i++){const d=Math.abs((pts[i][0]-a[0])*dy-(pts[i][1]-a[1])*dx)/L;if(d>m){m=d;mi=i}}
+ if(m>eps){const l=mpRDP(pts.slice(0,mi+1),eps),r=mpRDP(pts.slice(mi),eps);return l.slice(0,-1).concat(r)}return[a,b]}
+function mpAlong(pts,step,fn){let carry=0;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<1e-6)continue;const tx=(b[0]-a[0])/L,ty=(b[1]-a[1])/L;let d=carry;while(d<L){fn(a[0]+tx*d,a[1]+ty*d,tx,ty,i);d+=step}carry=d-L}}
+/* ----- settlements, roads, realms on large maps ----- */
+const MP_REALMCOL=['#e45f5f','#4f9de0','#58c76f','#e0b04a','#a974e0','#e07fb3','#46c2b8','#e08a4a','#7c8be0','#9cc34a','#c4635a','#5ab0a0','#d9c34a','#8f7fe0'];
+function mpSettle(M,rg,cult,count){
+ const{gw,gh,h,sea}=M,n=gw*gh,sl=mpSlope(M),H=M.hy,acc=H.acc||new Float32Array(n),T=H.T||1e9,cand=[],sc0=Math.max(1,Math.round(gw/160));
+ for(let j=2;j<gh-2;j+=sc0)for(let i=2;i<gw-2;i+=sc0){const k=j*gw+i,e=h[k]-sea;if(e<.02||e>.4)continue;
+  let s=1-sl[k]*16;const t=M.temp[k],m=M.moist[k];s+=(1-Math.abs(t-.55)*1.5-Math.abs(m-.5)*.9)*.8;
+  if(M.near[k]>.04&&M.near[k]<.55)s+=.25;
+  if(acc[k]>=T*.25||acc[k-1]>=T*.25||acc[k+1]>=T*.25||acc[k-gw]>=T*.25||acc[k+gw]>=T*.25)s+=.55;
+  if(t<.12||(m<.12&&t>.6))s-=1.1;
+  cand.push([s+rg()*.35,i,j])}
+ cand.sort((a,b)=>b[0]-a[0]);
+ const dmin=Math.sqrt(gw*gh/count)*.5,bs=Math.max(4,dmin),B=new Map(),sel=[];
+ for(const c of cand){if(sel.length>=count)break;const bx=(c[1]/bs)|0,by=(c[2]/bs)|0;let ok=true;
+  for(let dy=-1;dy<=1&&ok;dy++)for(let dx=-1;dx<=1;dx++){const l=B.get((bx+dx)+','+(by+dy));if(l)for(const q of l)if(Math.hypot(q[1]-c[1],q[2]-c[2])<dmin){ok=false;break}}
+  if(!ok)continue;const key=bx+','+by;if(!B.has(key))B.set(key,[]);B.get(key).push(c);sel.push(c)}
+ const used=new Set(),pins=[],nCity=Math.max(1,Math.round(count*.14)),nTown=Math.round(count*.32);
+ sel.forEach((c,i)=>{let nm,tr=0;do{nm=mpName(rg,cult)}while(used.has(nm)&&tr++<12);used.add(nm);
+  const ty=i===0?'capital':i<=nCity?'city':i<=nCity+nTown?'town':'village',port=M.near[c[2]*gw+c[1]]>.2&&rg()<.5&&ty!=='capital';
+  pins.push({id:mpId(),x:c[1]+.5,y:c[2]+.5,t:ty,k:ty==='capital'?'crown':port?'anchor':ty==='city'?'city':ty==='town'?'landmark':'house',n:nm,sz:ty==='capital'?1.35:ty==='city'?1.15:ty==='town'?1:.8,lab:1})});
+ return pins}
+function mpRoads(M,rg,pins){
+ const{gw,gh,h,sea}=M,ds=gw>420?2:1,cw=Math.ceil(gw/ds),ch=Math.ceil(gh/ds),sl=M.slope||mpSlope(M),acc=M.hy.acc,T=M.hy.T||1e9,cost=new Float32Array(cw*ch);
+ for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const x=Math.min(gw-1,i*ds+(ds>>1)),y=Math.min(gh-1,j*ds+(ds>>1)),k=y*gw+x,e=h[k]-sea;
+  cost[j*cw+i]=h[k]<sea+.002?1e9:1+sl[k]*70+(e>.4?(e-.4)*50:0)+(acc[k]>=T*.5?6:0)}
+ const rm=new Uint8Array(cw*ch),P=pins.filter(p=>p),edges=[];
+ if(P.length<2)return[];
+ const inT=new Set([0]),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ while(inT.size<P.length){let bd=1e18,bi=-1,bj=-1;for(const i of inT)for(let j=0;j<P.length;j++){if(inT.has(j))continue;const d=dist(P[i],P[j]);if(d<bd){bd=d;bi=i;bj=j}}inT.add(bj);edges.push([bi,bj])}
+ const have=new Set(edges.map(e=>Math.min(e[0],e[1])+'_'+Math.max(e[0],e[1])));
+ P.forEach((p,i)=>{if(p.t==='village')return;const ds2=P.map((q,j)=>[dist(p,q),j]).filter(x=>x[1]!==i).sort((a,b)=>a[0]-b[0]);let c=0;
+  for(const[,j]of ds2){const key=Math.min(i,j)+'_'+Math.max(i,j);if(have.has(key))continue;if(c++>=1)break;have.add(key);edges.push([i,j])}});
+ edges.sort((a,b)=>dist(P[a[0]],P[a[1]])-dist(P[b[0]],P[b[1]]));
+ const out=[],g=new Float32Array(cw*ch),par=new Int32Array(cw*ch);
+ for(const[ai,bi]of edges){const A=P[ai],Bp=P[bi];
+  const si=Math.min(cw-1,(A.x/ds)|0),sj=Math.min(ch-1,(A.y/ds)|0),ti=Math.min(cw-1,(Bp.x/ds)|0),tj=Math.min(ch-1,(Bp.y/ds)|0),s=sj*cw+si,t=tj*cw+ti;
+  if(cost[s]>1e8||cost[t]>1e8)continue;g.fill(1e18);par.fill(-1);const hp=mpHeap();g[s]=0;hp.push(0,s);let vis=0,found=false;
+  while(hp.n&&vis++<500000){const[f,c]=hp.pop();if(c===t){found=true;break}const x=c%cw,y=(c/cw)|0,gc=g[c];if(f>gc+Math.hypot(ti-x,tj-y)+1e-3)continue;
+   for(let d=0;d<8;d++){const xx=x+(d===0||d===4||d===5?1:d===1||d===6||d===7?-1:0),yy=y+(d===2||d===4||d===6?1:d===3||d===5||d===7?-1:0);if(xx<0||yy<0||xx>=cw||yy>=ch)continue;const q=yy*cw+xx;if(cost[q]>1e8)continue;
+    const step=(d>=4?1.414:1)*(cost[q]*(rm[q]?.3:1)),ng=gc+step;if(ng<g[q]){g[q]=ng;par[q]=c;hp.push(ng+Math.hypot(ti-xx,tj-yy),q)}}}
+  if(!found)continue;
+  let pts=[],c=t;while(c!==-1){rm[c]=1;pts.push([(c%cw)*ds+ds/2,((c/cw)|0)*ds+ds/2]);c=par[c]}
+  pts.reverse();pts[0]=[A.x,A.y];pts[pts.length-1]=[Bp.x,Bp.y];pts=mpRDP(pts,ds*.9);
+  out.push({id:mpId(),t:(A.t==='village'&&Bp.t==='village')?'trail':'road',pts,w:1})}
+ return out}
+function mpRealms(M,rg,pins,cult,count){
+ const{gw,gh,h,sea}=M,n=gw*gh,sl=M.slope||mpSlope(M),big=pins.filter(p=>p.t!=='village').sort((a,b)=>b.sz-a.sz),caps=[];
+ for(const p of big){if(caps.length>=count)break;if(caps.every(c=>Math.hypot(c.x-p.x,c.y-p.y)>Math.sqrt(gw*gh/count)*.6))caps.push(p)}
+ if(caps.length<2&&count>1)return{regions:[],reg:new Uint8Array(n)};
+ const reg=new Uint8Array(n),dist=new Float32Array(n).fill(1e18),hp=mpHeap();
+ caps.forEach((c,i)=>{const k=Math.min(n-1,(c.y|0)*gw+(c.x|0));dist[k]=0;reg[k]=i+1;hp.push(0,k)});
+ while(hp.n){const[d,c]=hp.pop();if(d>dist[c])continue;const x=c%gw,y=(c/gw)|0;
+  for(let q=0;q<8;q++){const xx=x+[1,-1,0,0,1,1,-1,-1][q],yy=y+[0,0,1,-1,1,-1,1,-1][q];if(xx<0||yy<0||xx>=gw||yy>=gh)continue;const k=yy*gw+xx;
+   const land=h[k]>=sea;const w=land?1+sl[k]*30+(h[k]-sea>.45?4:0):7;const nd=d+w*(q>=4?1.414:1);if(nd<dist[k]&&nd<(land?1e9:60)){dist[k]=nd;reg[k]=reg[c];hp.push(nd,k)}}}
+ for(let k=0;k<n;k++)if(h[k]<sea)reg[k]=0;
+ // tidy borders: one majority pass
+ const r2=reg.slice();for(let j=1;j<gh-1;j++)for(let i=1;i<gw-1;i++){const k=j*gw+i;if(h[k]<sea)continue;const cnt={};let best=reg[k],bc=0;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const v=reg[k+dy*gw+dx];if(!v)continue;cnt[v]=(cnt[v]||0)+1;if(cnt[v]>bc){bc=cnt[v];best=v}}
+  if(bc>=5)r2[k]=best}
+ const used=new Set(),regions=caps.map((c,i)=>{let nm,tr=0;do{nm=mpRealmName(rg,cult)}while(used.has(nm)&&tr++<12);used.add(nm);return{id:i+1,n:nm,c:MP_REALMCOL[i%MP_REALMCOL.length],e:null,note:'',lab:1}});
+ return{regions,reg:r2,caps}}
+/* ----- local towns (homestead to city) ----- */
+function mpTown(M,rg,cult){
+ const{gw,gh,h,sea}=M,id=M.size,n=gw*gh,sl=mpSlope(M),nz=mpNoise((M.seed||'x')+'tw'),
+  P={homestead:{nb:6,R:.075,F:.24,mains:1,w:0,rw:1.5,farms:3},hamlet:{nb:18,R:.14,F:.34,mains:2,w:0,rw:1.6,farms:5},village:{nb:56,R:.21,F:.42,mains:3,w:0,rw:1.8,farms:9},town:{nb:230,R:.3,F:.5,mains:4,w:1,rw:2.2,farms:12},city:{nb:700,R:.4,F:.62,mains:6,w:1,rw:2.6,farms:22}}[id]||{nb:20,R:.14,F:.3,mains:2,w:0,rw:1.6,farms:4};
+ const R=P.R*gw,F=P.F*gw,blocked=new Uint8Array(n),kind=(M.opts&&M.opts.kind)||'river';
+ for(let i=0;i<n;i++)blocked[i]=(h[i]<sea+.003||sl[i]>.05)?1:0;
+ const solid=(x,y)=>{x=x|0;y=y|0;return x<1||y<1||x>=gw-1||y>=gh-1||blocked[y*gw+x]===1};
+ let cx=gw/2,cy=gh/2,best=-1e9;
+ for(let t=0;t<300;t++){const x=gw*(.26+rg()*.48),y=gh*(.26+rg()*.48);if(solid(x,y))continue;let bad=0;
+  for(let a=0;a<14;a++){const px=x+Math.cos(a*.449)*R*.75,py=y+Math.sin(a*.449)*R*.75;if(solid(px,py))bad++}
+  let sc=-Math.hypot(x-gw/2,y-gh/2)/gw*5;
+  if(kind==='coast'||kind==='river'||kind==='lake')sc+=(bad>=1&&bad<=6?2.5:0)-(bad>6?bad*.8:0);else sc-=bad*2.4;
+  if(kind==='hill')sc+=h[(y|0)*gw+(x|0)]*16;
+  if(sc>best){best=sc;cx=x;cy=y}}
+ const rk=new Uint8Array(n),roads=[],mark=(pts,w)=>{const r=w/2+.55;mpAlong(pts,.6,(x,y)=>{const x0=Math.max(0,Math.floor(x-r)),x1=Math.min(gw-1,Math.ceil(x+r)),y0=Math.max(0,Math.floor(y-r)),y1=Math.min(gh-1,Math.ceil(y+r));for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++)if(Math.hypot(xx+.5-x,yy+.5-y)<=r)rk[yy*gw+xx]=1})};
+ const trace=(x,y,a,maxLen,o)=>{const pts=[[x,y]];let len=0;
+  let wr=0;while(len<maxLen){a+=(rg()-.5)*o.turn;x+=Math.cos(a)*o.step;y+=Math.sin(a)*o.step;len+=o.step;
+   if(o.main&&x>=1&&y>=1&&x<gw-1&&y<gh-1){if(h[(y|0)*gw+(x|0)]<sea){if(++wr>7){pts.length=Math.max(2,pts.length-wr+1);break}}else wr=0}
+   if(x<1||y<1||x>=gw-1||y>=gh-1){pts.push([Math.max(0,Math.min(gw,x)),Math.max(0,Math.min(gh,y))]);break}
+   if(!o.main&&solid(x,y))break;
+   if(o.main&&len>6&&h[(y|0)*gw+(x|0)]>=sea&&sl[(y|0)*gw+(x|0)]>.05)a+=(rg()<.5?1:-1)*.45;
+   if(o.stop&&pts.length>4&&rk[(y|0)*gw+(x|0)]===1){pts.push([x,y]);break}
+   pts.push([x,y])}
+  return pts};
+ const rp=id==='city'?9:id==='town'?7:id==='village'?4.5:0,sector=Math.PI*2/Math.max(1,P.mains),a0=rg()*6.28,mains=Math.max(P.mains,kind==='crossroads'?4:0);
+ for(let m=0;m<mains;m++){const a=mains===1?a0:a0+m*Math.PI*2/mains+(rg()-.5)*.5,off=id==='homestead'?9:rp*.5,pts=trace(cx+Math.cos(a)*off,cy+Math.sin(a)*off,a,gw*2,{step:2,turn:.12,main:true});if(pts.length>4){if(id!=='homestead')pts.unshift([cx,cy]);roads.push({id:mpId(),t:'road',pts,w:P.rw});mark(pts,P.rw)}}
+ if(rp){mark([[cx,cy],[cx+.01,cy]],rp*2-1.1)}
+ let totalLen=0;const need=P.nb*2.2;
+ const addStreets=(srcs,depth,pr)=>{const sp=Math.max(6.5,Math.min(15,R*.12)),made=[];
+  for(const r of srcs){let first=true;mpAlong(r.pts,sp*(depth?.75:1),(x,y,tx,ty)=>{if(first){first=false;return}if(totalLen>need)return;const dc=Math.hypot(x-cx,y-cy);if(dc>R*1.18||dc<(rp||0)+3)return;
+    for(const sd of[-1,1]){if(rg()>pr*(1.05-dc/(R*1.4)))continue;const a=Math.atan2(ty,tx)+sd*Math.PI/2+(rg()-.5)*.5,L=Math.max(9,Math.min(46,R*.55*(1.05-dc/(R*1.3))*(depth?.7:1))),pts=trace(x,y,a,L,{step:1.6,turn:.32,stop:true});
+     if(pts.length>=4){const rr={id:mpId(),t:'street',pts,w:Math.max(1,P.rw*.62)};roads.push(rr);mark(pts,rr.w);made.push(rr);totalLen+=pts.length*1.6}}})}
+  return made};
+ if(P.mains>1||id!=='homestead'){const s1=addStreets(roads.filter(r=>r.t==='road'),0,.9);const s2=addStreets(s1,1,.55);if(id==='city'||id==='town')addStreets(s2,2,.4)}
+ if((id==='town'||id==='city')&&rg()<.95){const rr=R*(id==='city'?.5:.46),pts=[];let seg=[];
+  for(let a=0;a<=6.4;a+=.07){const r=rr*(1+.08*nz(Math.cos(a)*2,Math.sin(a)*2)),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(solid(x,y)){if(seg.length>3)pts.push(seg);seg=[]}else seg.push([x,y])}
+  if(seg.length>3)pts.push(seg);for(const s of pts){roads.push({id:mpId(),t:'street',pts:s,w:Math.max(1,P.rw*.7)});mark(s,P.rw*.7)}}
+ // buildings
+ const bocc=new Uint8Array(n),B=[];
+ const tryB=(x,y,w,d,rot,kd,tone)=>{const c=Math.cos(rot),s=Math.sin(rot);
+  for(const[u,v]of[[0,0],[w/2,d/2],[-w/2,d/2],[w/2,-d/2],[-w/2,-d/2],[w/2,0],[-w/2,0],[0,d/2],[0,-d/2]]){const px=x+u*c-v*s,py=y+u*s+v*c;if(solid(px,py))return false;const q=(py|0)*gw+(px|0);if(bocc[q]||rk[q])return false}
+  const e=Math.ceil(Math.hypot(w,d)/2)+1;for(let yy=Math.max(0,(y-e)|0);yy<=Math.min(gh-1,(y+e)|0);yy++)for(let xx=Math.max(0,(x-e)|0);xx<=Math.min(gw-1,(x+e)|0);xx++){const dx=xx+.5-x,dy=yy+.5-y,u=dx*c+dy*s,v=-dx*s+dy*c;if(Math.abs(u)<=w/2+.3&&Math.abs(v)<=d/2+.3)bocc[yy*gw+xx]=1}
+  B.push([x,y,w,d,rot,kd,tone==null?rg():tone]);return true};
+ const pins=[],labels=[],name=mpName(rg,cult);
+ // special buildings
+ if(rp){for(let t=0;t<40;t++){const a=rg()*6.28,rr=rp+4.5,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;const big=id==='city'?[10,15]:id==='town'?[8,11]:[6,8.5];
+   if(tryB(x,y,big[0],big[1],a+Math.PI/2,2,.5)){pins.push({id:mpId(),x,y,t:'poi',k:'place-of-worship',n:(id==='city'?'Great Temple of ':'Chapel of ')+mpName(rg,cult),sz:.9,lab:1});break}}
+  if(id==='town'||id==='city'){const kk=id==='city'?15:10;for(let t=0;t<60;t++){const a=rg()*6.28,rr=R*(.42+rg()*.2),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;if(tryB(x,y,kk,kk,a,3,.5)){
+    if(id==='city')for(const[ox,oy]of[[1,1],[-1,1],[1,-1],[-1,-1]])B.push([x+ox*kk/2,y+oy*kk/2,3.4,3.4,a,7,.5]);
+    pins.push({id:mpId(),x,y,t:'poi',k:id==='city'?'castle':'tower-observation',n:id==='city'?'The Citadel':'The Guildhall',sz:1,lab:1});break}}}
+  pins.push({id:mpId(),x:cx,y:cy,t:'poi',k:'store',n:'Market Square',sz:.85,lab:1});
+  B.push([cx,cy,2.6,2.6,0,11,.5])}
+ const dens=id==='city'?1:.92;
+ const order=roads.slice().sort((a,b)=>(a.t==='road'?0:1)-(b.t==='road'?0:1));
+ const passes=id==='homestead'?0:3;
+ for(let pass=0;pass<passes&&B.length<P.nb;pass++)for(const r of order){if(B.length>=P.nb)break;
+  mpAlong(r.pts,pass?2.9:3.5,(x,y,tx,ty)=>{if(B.length>=P.nb)return;const dc=Math.hypot(x-cx,y-cy);if(dc>R*1.22)return;
+   const pr=Math.max(.05,Math.min(1,(1.1-Math.pow(dc/(R*1.2),1.7))*dens));
+   for(const sd of[-1,1]){if(rg()>pr)continue;const kd=dc<R*.4&&rg()<.22?4:rg()<.1?1:0,w=2.3+rg()*2.1,d=2.2+rg()*2.1*(kd===1?1.5:1),off=r.w/2+.9+d/2,rot=Math.atan2(ty,tx);
+    tryB(x-ty*sd*off,y+tx*sd*off,kd===1?w*1.3:w,d,rot,kd)}})}
+ // farms and fields
+ const farms=[];for(let t=0;t<P.farms*30&&farms.length<P.farms;t++){const a=rg()*6.28,rr=id==='homestead'?(farms.length?F*.28+rg()*F*.25:0):R*1.15+rg()*(F*.85-R*1.15),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;
+  if(solid(x,y)||farms.some(f=>Math.hypot(f[0]-x,f[1]-y)<R*.3+7))continue;const rot=rg()*6.28;
+  if(tryB(x,y,4.6,3.7,rot,0,.4)){farms.push([x,y]);tryB(x+Math.cos(rot+1.57)*7.5,y+Math.sin(rot+1.57)*7.5,7,4.6,rot,5,.4);if(rg()<.7)tryB(x+Math.cos(rot-1.57)*5.5,y+Math.sin(rot-1.57)*5.5,3,2.4,rot,8,.4)}}
+ if(id==='homestead'&&!farms.length){B.push([cx,cy,5,4,.4,0,.4],[cx+7,cy+3,7.5,4.8,.4,5,.4]);farms.push([cx,cy])}
+ for(const f of farms){let bd=1e9,bp=null;for(const r of roads)for(const p of r.pts){const d=Math.hypot(p[0]-f[0],p[1]-f[1]);if(d<bd){bd=d;bp=p}}
+  if(bp&&bd>5&&bd<F*.6){const mid=[(f[0]+bp[0])/2+(rg()-.5)*4,(f[1]+bp[1])/2+(rg()-.5)*4];const lane=[[f[0],f[1]],mid,[bp[0],bp[1]]];if(!lane.slice(1).some(p=>solid(p[0],p[1])))roads.push({id:mpId(),t:'lane',pts:lane,w:.9})}}
+ if(id==='homestead'||id==='hamlet'){const f0=farms[0];if(f0)pins.push({id:mpId(),x:f0[0],y:f0[1],t:'poi',k:id==='homestead'?'wheat-awn':'house',n:id==='homestead'?mpName(rg,cult)+' Farm':name,sz:.9,lab:1})}
+ // docks
+ if(kind==='coast'||kind==='lake'){const sh=[];for(let j=2;j<gh-2;j++)for(let i=2;i<gw-2;i++){const k=j*gw+i;if(h[k]>=sea&&h[k+1]<sea||h[k]>=sea&&h[k-1]<sea||h[k]>=sea&&h[k+gw]<sea||h[k]>=sea&&h[k-gw]<sea){const d=Math.hypot(i-cx,j-cy);if(d<R*1.1)sh.push([d,i,j])}}
+  sh.sort((a,b)=>a[0]-b[0]);const piers=[];
+  for(const[,i,j]of sh){if(piers.length>=(id==='city'?4:id==='town'?3:2)||piers.some(p=>Math.hypot(p[0]-i,p[1]-j)<(id==='city'?10:14)))continue;
+   let vx=0,vy=0;for(let a=0;a<16;a++){const px=i+Math.cos(a*.3927)*4,py=j+Math.sin(a*.3927)*4;if(!solid(px,py)||h[(py|0)*gw+(px|0)]<sea){if(h[(py|0)*gw+(px|0)]<sea){vx+=Math.cos(a*.3927);vy+=Math.sin(a*.3927)}}}
+   const L=Math.hypot(vx,vy);if(L<.5)continue;vx/=L;vy/=L;const len=9+rg()*6,rot=Math.atan2(vy,vx);
+   B.push([i+.5+vx*len/2,j+.5+vy*len/2,len,1.5,rot,9,.5]);piers.push([i,j]);
+   if(rg()<.85)B.push([i+.5+vx*len*.6-vy*2.2,j+.5+vy*len*.6+vx*2.2,3.8,1.5,rot+.1,10,rg()]);
+   if(id!=='homestead')tryB(i-vx*5,j-vy*5,6,4,rot,1,.5)}
+  if(piers.length)pins.push({id:mpId(),x:piers[0][0],y:piers[0][1],t:'poi',k:'anchor',n:'The Docks',sz:.9,lab:1})}
+ // walls
+ let wall=null;
+ if(P.w&&B.length>25){const dd=B.map(b=>[Math.hypot(b[0]-cx,b[1]-cy),b]).sort((a,b)=>a[0]-b[0]),cut=dd[Math.min(dd.length-1,Math.floor(dd.length*(id==='city'?.84:.8)))][0];
+  let pts=dd.filter(x=>x[0]<=cut&&x[1][5]<9).map(x=>[x[1][0],x[1][1]]);for(let a=0;a<12;a++)pts.push([cx+Math.cos(a*.5236)*(rp+2),cy+Math.sin(a*.5236)*(rp+2)]);
+  let hull=mpHull(pts);const pad=id==='city'?7:6;hull=hull.map(p=>{const dx=p[0]-cx,dy=p[1]-cy,L=Math.hypot(dx,dy)||1;return[p[0]+dx/L*pad,p[1]+dy/L*pad]});
+  hull=mpChaikin(hull,3,true);const rs=[];mpAlong(hull.concat([hull[0]]),2.4,(x,y)=>rs.push([x,y]));
+  const keep=B.filter(b=>{let md=1e9;for(let i=0;i<rs.length;i+=2)md=Math.min(md,Math.hypot(rs[i][0]-b[0],rs[i][1]-b[1]));return md>3.4||b[5]===9||b[5]===10});B.length=0;keep.forEach(b=>B.push(b));
+  const per=rs.length*2.4,nT=Math.max(8,Math.round(per/24)),towers=[],gates=[];
+  for(let i=0;i<nT;i++){const q=rs[Math.floor(i*rs.length/nT)];towers.push([q[0],q[1],2.5])}
+  for(const r of roads){if(r.t!=='road')continue;let done=false;for(let i=0;i<r.pts.length-1&&!done;i++){const a=r.pts[i],b=r.pts[i+1];
+    for(let k=0;k<rs.length-1;k++){const it=mpSeg(a[0],a[1],b[0],b[1],rs[k][0],rs[k][1],rs[k+1][0],rs[k+1][1]);if(it){const ang=Math.atan2(rs[k+1][1]-rs[k][1],rs[k+1][0]-rs[k][0]);gates.push([it[0],it[1],ang]);done=true;break}}}}
+  for(const g of gates){const tx=Math.cos(g[2]),ty=Math.sin(g[2]);towers.push([g[0]+tx*3.2,g[1]+ty*3.2,3],[g[0]-tx*3.2,g[1]-ty*3.2,3])}
+  wall={id:mpId(),t:'wall',pts:rs,closed:true,w:1.7,towers,gates};roads.push(wall);
+  gates.forEach(g=>{const dir=['East','South-East','South','South-West','West','North-West','North','North-East'][(Math.round(((g[2]+Math.PI/2+Math.PI*2)%(Math.PI*2))/(Math.PI/4))+0)%8];void dir;});
+  const names=['East','South','West','North'];gates.slice(0,4).forEach(g=>{const a=Math.atan2(g[1]-cy,g[0]-cx),dn=names[((Math.round(a/(Math.PI/2))%4)+4)%4];pins.push({id:mpId(),x:g[0],y:g[1],t:'poi',k:'archway',n:dn+' Gate',sz:.7,lab:1})})}
+ // ground cover
+ const FARM=MP_BID.farmland,URB=MP_BID.urban,SUB=MP_BID.suburb,MEAD=MP_BID.meadow;
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const k=j*gw+i;if(blocked[k])continue;const d=Math.hypot(i+.5-cx,j+.5-cy);
+  if((id==='town'||id==='city')&&d<R*(id==='city'?.6:.45)){M.bio[k]=URB;continue}
+  if((id==='town'||id==='city')&&d<R*1.05&&bocc[k]){M.bio[k]=SUB;continue}
+  if(id==='village'&&d<rp*1.7){M.bio[k]=MEAD;continue}
+  if(d>R*.85&&d<F&&!bocc[k]){const pr=mpSm(F,F*.62,d),v=nz(i*.033,j*.033)*.5+.5;if(v<pr*1.08)M.bio[k]=FARM}}
+ labels.push({id:mpId(),x:cx,y:Math.max(gw*.055,cy-R*(id==='homestead'?1.05:.98)),t:name,sz:{homestead:9,hamlet:11,village:14,town:18,city:23}[id]||12,rot:0,k:'town',sp:.12});
+ return{paths:roads,bld:B,pins,labels,name,cx,cy}}
+/* ----- names on the map, generation, saving ----- */
+function mpComps(test,gw,gh,minA){const n=gw*gh,seen=new Uint8Array(n),out=[],st=new Int32Array(n);
+ for(let s=0;s<n;s++){if(seen[s]||!test(s))continue;let sp=0;st[sp++]=s;seen[s]=1;let a=0,sx=0,sy=0,sxx=0,sxy=0,syy=0,border=false;const cells=[];
+  while(sp){const c=st[--sp],x=c%gw,y=(c/gw)|0;a++;sx+=x;sy+=y;sxx+=x*x;sxy+=x*y;syy+=y*y;if(x===0||y===0||x===gw-1||y===gh-1)border=true;if(a%5===0)cells.push(c);
+   if(x>0&&!seen[c-1]&&test(c-1)){seen[c-1]=1;st[sp++]=c-1}if(x<gw-1&&!seen[c+1]&&test(c+1)){seen[c+1]=1;st[sp++]=c+1}
+   if(y>0&&!seen[c-gw]&&test(c-gw)){seen[c-gw]=1;st[sp++]=c-gw}if(y<gh-1&&!seen[c+gw]&&test(c+gw)){seen[c+gw]=1;st[sp++]=c+gw}}
+  if(a>=minA){const mx=sx/a,my=sy/a,cxx=sxx/a-mx*mx,cyy=syy/a-my*my,cxy=sxy/a-mx*my,tr=cxx+cyy,det=cxx*cyy-cxy*cxy,disc=Math.sqrt(Math.max(0,tr*tr/4-det)),l1=tr/2+disc,l2=Math.max(1e-6,tr/2-disc);
+   let bx=mx,by=my;const ci=Math.round(my)*gw+Math.round(mx);if(!(Math.round(mx)>=0&&Math.round(mx)<gw&&Math.round(my)>=0&&Math.round(my)<gh&&test(ci))){let bd=1e18;for(const c of cells){const d=Math.hypot(c%gw-mx,((c/gw)|0)-my);if(d<bd){bd=d;bx=c%gw;by=(c/gw)|0}}}
+   let ang=.5*Math.atan2(2*cxy,cxx-cyy);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;
+   out.push({a,x:bx+.5,y:by+.5,ang,el:Math.sqrt(l1/l2),border,cells})}}
+ return out}
+function mpAutoLabels(M,rg,cult){
+ const{gw,gh,h,sea}=M,L=[],bm=M.bid||mpBiomeMap(M),tot=gw*gh,sc=gw/512;
+ const push=(c,text,sz,k,rot,sp)=>L.push({id:mpId(),x:c.x,y:c.y,t:text,sz:Math.round(sz*10)/10,rot:rot==null?0:Math.round(rot*100)/100,k,sp:sp==null?.25:sp});
+ const wat=mpComps(i=>h[i]<sea,gw,gh,Math.max(8,tot*.004)).sort((a,b)=>b.a-a.a);let seas=0,lakes=0;
+ for(const c of wat){if(c.border){if(seas++>=3)continue;push(c,mpFeatName(rg,cult,'sea'),Math.max(7,Math.min(30,Math.sqrt(c.a)*.12))*sc*1.2,'sea',c.el>1.8?c.ang*.7:0,.35)}
+  else if(lakes<5&&c.a>=Math.max(10,tot*.0006)){lakes++;push(c,mpFeatName(rg,cult,'lake'),Math.max(3.5,Math.min(10,Math.sqrt(c.a)*.5))*sc*1.2,'lake',c.el>1.8?c.ang:0,.2)}}
+ const mt=mpComps(i=>h[i]>sea+.36,gw,gh,Math.max(20,tot*.0012)).sort((a,b)=>b.a-a.a).slice(0,6);
+ for(const c of mt)push(c,mpFeatName(rg,cult,'mount'),Math.max(4.5,Math.min(13,Math.sqrt(c.a)*.28))*sc*1.2,'mount',c.el>1.6?c.ang:-.05,.2);
+ const fo=mpComps(i=>MP_FOREST.has(bm[i]),gw,gh,Math.max(60,tot*.004)).sort((a,b)=>b.a-a.a).slice(0,4);
+ for(const c of fo)push(c,mpFeatName(rg,cult,'forest'),Math.max(4.5,Math.min(13,Math.sqrt(c.a)*.12))*sc*1.2,'land',c.el>1.8?c.ang*.8:0,.2);
+ const ds=mpComps(i=>bm[i]===MP_BID.desert||bm[i]===MP_BID.badlands||bm[i]===MP_BID.salt,gw,gh,Math.max(60,tot*.004)).sort((a,b)=>b.a-a.a).slice(0,2);
+ for(const c of ds)push(c,mpFeatName(rg,cult,'desert'),Math.max(5,Math.min(14,Math.sqrt(c.a)*.12))*sc*1.2,'land',c.el>1.8?c.ang*.8:0,.3);
+ const ic=mpComps(i=>bm[i]===MP_BID.glacier||bm[i]===MP_BID.snow,gw,gh,Math.max(60,tot*.004)).sort((a,b)=>b.a-a.a).slice(0,2);
+ for(const c of ic)push(c,mpFeatName(rg,cult,'ice'),Math.max(5,Math.min(14,Math.sqrt(c.a)*.1))*sc*1.2,'land',0,.3);
+ const sw=mpComps(i=>bm[i]===MP_BID.swamp,gw,gh,Math.max(40,tot*.003)).sort((a,b)=>b.a-a.a).slice(0,2);
+ for(const c of sw)push(c,mpFeatName(rg,cult,'swamp'),Math.max(4,Math.min(10,Math.sqrt(c.a)*.12))*sc*1.2,'land',0,.2);
+ const rv=(M.hy.rivers||[]).slice().sort((a,b)=>b.length-a.length).slice(0,Math.min(5,Math.floor(tot/30000)+1));
+ for(const r of rv){if(r.length<30*sc)continue;const m=r[Math.floor(r.length*.5)],m2=r[Math.floor(r.length*.5)+3]||m;let a=Math.atan2(m2[1]-m[1],m2[0]-m[0]);if(a>Math.PI/2)a-=Math.PI;if(a<-Math.PI/2)a+=Math.PI;
+  L.push({id:mpId(),x:m[0],y:m[1],t:mpFeatName(rg,cult,'river'),sz:Math.max(3.2,4*sc),rot:Math.round(a*100)/100,k:'river',sp:.15})}
+ return L}
+function mpGenerate(o){
+ o=Object.assign(mpDefaults(o.size||'region'),o);if(!o.seed)o.seed=Math.random().toString(36).slice(2,8);
+ const z=mpSize(o.size),gw=o.gw||z.gw,gh=o.gh||z.gh,rg=mpRng(o.seed+'gen'),n=gw*gh;
+ const M={v:MP_V,size:z.id,gw,gh,sea:.32,seed:o.seed,opts:o,bio:new Uint8Array(n),reg:new Uint8Array(n),paths:[],bld:[],pins:[],labels:[],regions:[]};
+ M.h=mpTerrain(o,gw,gh);
+ const cl=mpClimate(M);M.temp=cl.t;M.moist=cl.m;M.near=cl.near;M.slope=mpSlope(M);
+ M.rscale=z.cls==='local'?9:1;
+ M.hy=mpHydro(M,o.river==null?.5:(z.cls==='local'?o.river*.5:o.river));
+ if(z.cls==='local'){if(o.towns!==false){const r=mpTown(M,rg,o.culture);M.paths=r.paths;M.bld=r.bld;M.pins=r.pins;M.labels=r.labels;M.townName=r.name}}
+ else{
+  const cnt={barony:8,region:14,kingdom:24,continent:38,world:50}[z.id]||12,land=(()=>{let c=0;for(let i=0;i<n;i+=7)if(M.h[i]>=M.sea)c++;return c/(n/7)})();
+  if(o.towns!==false){M.pins=mpSettle(M,rg,o.culture,Math.max(4,Math.round(cnt*Math.sqrt(Math.max(.15,land)/.45))));
+   if(o.roads!==false)M.paths=mpRoads(M,rg,M.pins)}
+  const rc=o.realms&&o.towns!==false?({region:3,kingdom:5,continent:8,world:11}[z.id]||0):0;
+  if(rc>=2){const R=mpRealms(M,rg,M.pins,o.culture,rc);if(R.regions.length){M.reg=R.reg;M.regions=R.regions;
+   const cu=['human','elven','dwarven','nordic','desert','eastern','human','orcish','fey'],names=new Set();
+   M.regions.forEach((r,i)=>{r.cu=i===0?o.culture:cu[(mpHash(o.seed+i)%cu.length)];if(i>0&&rc>3)r.n=mpRealmName(rg,r.cu)});
+   for(const p of M.pins){const r=M.reg[(p.y|0)*gw+(p.x|0)];if(r&&M.regions[r-1].cu!==o.culture&&rc>3){let nm;let tr=0;do{nm=mpName(rg,M.regions[r-1].cu)}while(names.has(nm)&&tr++<8);names.add(nm);p.n=nm}}
+   for(const c of R.caps){c.t='capital';c.k='crown';c.sz=1.35}}}
+  M.bid=mpBiomeMap(M);M.labels=mpAutoLabels(M,rg,o.culture)}
+
+ for(const l of[M.pins,M.labels,M.regions])for(const x of l)x.a=1;
+ return M}
+async function mpPack(M){
+ const n=M.gw*M.gh,h16=new Uint16Array(n);for(let i=0;i<n;i++)h16[i]=Math.round(mpClamp(M.h[i],0,1)*65535);
+ const json=new TextEncoder().encode(JSON.stringify({paths:M.paths,bld:M.bld.map(b=>b.map(v=>Math.round(v*100)/100))})),
+  segs=[[new Uint8Array(h16.buffer)],[M.bio],[M.reg],[json]],lens=[h16.byteLength,M.bio.length,M.reg.length,json.length],
+  hdr=new TextEncoder().encode(JSON.stringify({v:1,gw:M.gw,gh:M.gh,l:lens})),total=8+hdr.length+lens.reduce((a,b)=>a+b,0),u8=new Uint8Array(total);
+ u8.set([76,87,77,49],0);new DataView(u8.buffer).setUint32(4,hdr.length,true);u8.set(hdr,8);let o=8+hdr.length;for(const s of segs){u8.set(s[0],o);o+=s[0].length}
+ let flag=0,body=u8;
+ try{if(typeof CompressionStream!=='undefined'){const b=await new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();body=new Uint8Array(b);flag=1}}catch(e){flag=0;body=u8}
+ const out=new Uint8Array(body.length+1);out[0]=flag;out.set(body,1);return new Blob([out],{type:'application/octet-stream'})}
+async function mpUnpack(blob){
+ let u8=new Uint8Array(await blob.arrayBuffer());const flag=u8[0];u8=u8.subarray(1);
+ if(flag===1)u8=new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ if(u8[0]!==76||u8[1]!==87||u8[2]!==77)throw new Error('bad map');
+ const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),hl=dv.getUint32(4,true),hdr=JSON.parse(new TextDecoder().decode(u8.subarray(8,8+hl))),L=hdr.l;let o=8+hl;
+ const take=k=>{const s=u8.slice(o,o+L[k]);o+=L[k];return s};
+ const h16=new Uint16Array(take(0).buffer),bio=take(1),reg=take(2),js=JSON.parse(new TextDecoder().decode(take(3)));
+ const h=new Float32Array(h16.length);for(let i=0;i<h.length;i++)h[i]=h16[i]/65535;
+ return{gw:hdr.gw,gh:hdr.gh,h,bio,reg,paths:js.paths||[],bld:js.bld||[]}}
+/* ===== Maps, part 2: painting (styles, derived layers, raster, coast, rivers, symbols) ===== */
+const MP_STY={
+ parchment:{paper:[233,216,176],wdeep:[146,176,172],wshal:[196,206,186],wlake:[176,200,196],landMix:.5,sat:.55,shade:.62,grain:.1,macro:.07,line:[78,52,30],lineA:.95,ripple:[96,84,60],rippleA:.5,glow:0,glowC:[236,230,200],sym:'ink',symC:[84,58,34],lab:[70,44,24],labHalo:[238,224,186],font:'"Cormorant Garamond",Georgia,serif',frame:[78,52,30],shc:[92,60,34],river:[132,164,170],riverLine:[84,70,50],vig:.28,regA:.2,pinBg:[240,226,190],pinFg:[88,56,30],dark:false},
+ vivid:{wdeep:[18,66,128],wshal:[72,186,206],wlake:[60,160,196],landMix:0,sat:1.14,shade:1.0,grain:.05,macro:.09,line:[255,255,255],lineA:.0,ripple:[235,250,255],rippleA:.35,glow:.55,glowC:[190,246,240],sym:'color',symC:[40,60,30],lab:[255,248,226],labHalo:[34,30,24],font:'"Cormorant Garamond",Georgia,serif',frame:[240,214,150],shc:[34,28,60],river:[84,176,206],riverLine:[40,110,150],vig:.14,regA:.22,pinBg:[252,244,222],pinFg:[60,40,28],dark:false},
+ ink:{paper:[251,249,243],wdeep:[251,249,243],wshal:[251,249,243],wlake:[251,249,243],landMix:.9,sat:0,shade:.2,grain:.035,macro:.02,line:[24,22,20],lineA:1,ripple:[24,22,20],rippleA:.55,glow:0,glowC:[255,255,255],sym:'ink',symC:[28,26,24],lab:[22,20,18],labHalo:[251,249,243],font:'"Cormorant Garamond",Georgia,serif',frame:[24,22,20],shc:[40,38,34],river:[251,249,243],riverLine:[24,22,20],vig:0,regA:.1,pinBg:[251,249,243],pinFg:[24,22,20],dark:false,mono:true},
+ night:{wdeep:[6,14,30],wshal:[14,50,72],wlake:[12,44,70],landMix:.0,sat:.55,shade:.95,grain:.04,macro:.07,dim:.42,line:[96,232,214],lineA:.9,ripple:[70,190,190],rippleA:.28,glow:.4,glowC:[60,170,180],sym:'glow',symC:[96,232,214],lab:[238,204,128],labHalo:[8,14,24],font:'"Cormorant Garamond",Georgia,serif',frame:[238,204,128],shc:[4,8,20],river:[40,130,160],riverLine:[96,232,214],vig:.3,regA:.2,pinBg:[16,30,44],pinFg:[238,204,128],dark:true},
+ satellite:{wdeep:[7,30,64],wshal:[44,118,146],wlake:[34,100,132],landMix:0,sat:.92,shade:1.25,grain:.09,macro:.11,line:[255,255,255],lineA:0,ripple:[255,255,255],rippleA:0,glow:.5,glowC:[160,224,226],sym:'none',symC:[30,50,30],lab:[255,255,255],labHalo:[12,24,36],font:'"Figtree",system-ui,sans-serif',frame:[255,255,255],shc:[10,20,30],river:[52,128,158],riverLine:[30,90,120],vig:.1,regA:.2,pinBg:[255,255,255],pinFg:[20,40,60],dark:true,forestTex:1},
+ watercolour:{paper:[247,242,230],wdeep:[142,186,204],wshal:[190,222,222],wlake:[168,208,216],landMix:.28,sat:.78,shade:.55,grain:.12,macro:.12,line:[80,100,110],lineA:.4,ripple:[120,160,176],rippleA:.35,glow:.3,glowC:[236,248,246],sym:'soft',symC:[70,90,70],lab:[56,66,72],labHalo:[247,242,230],font:'"Cormorant Garamond",Georgia,serif',frame:[110,130,140],shc:[70,70,100],river:[150,198,214],riverLine:[100,150,176],vig:.1,regA:.2,pinBg:[250,246,236],pinFg:[56,66,72],dark:false}};
+const mpHex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const mpMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+let MP_TEX=null;
+function mpTex(){if(MP_TEX)return MP_TEX;const N=256,t=new Float32Array(N*N),r=mpRng(7);
+ for(const[f,a]of[[8,.5],[16,.28],[32,.16],[64,.1]]){const g=new Float32Array(f*f);for(let i=0;i<g.length;i++)g[i]=r();
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/N*f,v=y/N*f,i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j,su=fu*fu*(3-2*fu),sv=fv*fv*(3-2*fv),i1=(i+1)%f,j1=(j+1)%f,i0=i%f,j0=j%f;
+   t[y*N+x]+=a*((g[j0*f+i0]*(1-su)+g[j0*f+i1]*su)*(1-sv)+(g[j1*f+i0]*(1-su)+g[j1*f+i1]*su)*sv)}}
+ return MP_TEX=t}
+function mpTexS(T,x,y){x=((x%256)+256)%256;y=((y%256)+256)%256;const i=x|0,j=y|0,fx=x-i,fy=y-j,i1=(i+1)&255,j1=(j+1)&255;return(T[j*256+i]*(1-fx)+T[j*256+i1]*fx)*(1-fy)+(T[j1*256+i]*(1-fx)+T[j1*256+i1]*fx)*fy}
+/* ----- contours (marching squares) ----- */
+function mpContours(f,gw,gh,level,x0,y0,x1,y1){
+ x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(gw-2,x1|0);y1=Math.min(gh-2,y1|0);
+ const segs=[],adj=new Map(),add=(a,b)=>{const s=segs.length;segs.push([a,b]);let l=adj.get(a);if(!l)adj.set(a,l=[]);l.push(s);l=adj.get(b);if(!l)adj.set(b,l=[]);l.push(s)};
+ const H=(i,j)=>(j*gw+i)*2,V=(i,j)=>(j*gw+i)*2+1;
+ for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
+  const a=f[j*gw+i]>level?1:0,b=f[j*gw+i+1]>level?1:0,c=f[(j+1)*gw+i+1]>level?1:0,d=f[(j+1)*gw+i]>level?1:0,cs=a|(b<<1)|(c<<2)|(d<<3);
+  if(cs===0||cs===15)continue;
+  const T=H(i,j),R=V(i+1,j),B=H(i,j+1),L=V(i,j);
+  switch(cs){case 1:case 14:add(L,T);break;case 2:case 13:add(T,R);break;case 3:case 12:add(L,R);break;case 4:case 11:add(R,B);break;case 6:case 9:add(T,B);break;case 7:case 8:add(L,B);break;
+   case 5:{const m=(f[j*gw+i]+f[j*gw+i+1]+f[(j+1)*gw+i+1]+f[(j+1)*gw+i])/4>level;if(m){add(L,B);add(T,R)}else{add(L,T);add(R,B)}break}
+   case 10:{const m=(f[j*gw+i]+f[j*gw+i+1]+f[(j+1)*gw+i+1]+f[(j+1)*gw+i])/4>level;if(m){add(L,T);add(R,B)}else{add(L,B);add(T,R)}break}}}
+ const pos=k=>{const e=k&1,c=(k-e)/2,i=c%gw,j=(c/gw)|0;if(!e){const a=f[c],b=f[c+1],t=(level-a)/(b-a||1e-9);return[i+t+.5,j+.5]}const a=f[c],b=f[c+gw],t=(level-a)/(b-a||1e-9);return[i+.5,j+t+.5]};
+ const used=new Uint8Array(segs.length),out=[];
+ for(let s=0;s<segs.length;s++){if(used[s])continue;used[s]=1;const keys=[segs[s][0],segs[s][1]];
+  for(let dir=0;dir<2;dir++){for(;;){const end=dir?keys[0]:keys[keys.length-1],l=adj.get(end);let nx=-1;for(const q of l)if(!used[q]){nx=q;break}if(nx<0)break;used[nx]=1;const o=segs[nx][0]===end?segs[nx][1]:segs[nx][0];if(dir)keys.unshift(o);else keys.push(o)}}
+  const pts=keys.map(pos);pts.closed=keys[0]===keys[keys.length-1];out.push(pts)}
+ return out}
+/* ----- derived layers (not style dependent) ----- */
+function mpDeriveTerrain(M,full){
+ const{gw,gh,h,sea}=M,n=gw*gh,z=mpSize(M.size);
+ if(!M.temp||full){const cl=mpClimate(M);M.temp=cl.t;M.moist=cl.m;M.near=cl.near}
+ M.slope=mpSlope(M);
+ M.hy=mpHydro(M,M.opts.river==null?.5:(z.cls==='local'?M.opts.river*.5:M.opts.river));
+ M.bid=mpBiomeMap(M);
+ // ocean (1) / lake (2) / land (0)
+ const oc=new Uint8Array(n),st=[];
+ for(let i=0;i<n;i++){const x=i%gw,y=(i/gw)|0;if(h[i]<sea&&(x===0||y===0||x===gw-1||y===gh-1)){oc[i]=1;st.push(i)}}
+ while(st.length){const c=st.pop(),x=c%gw,y=(c/gw)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=gw||yy>=gh)continue;const q=yy*gw+xx;if(!oc[q]&&h[q]<sea){oc[q]=1;st.push(q)}}}
+ for(let i=0;i<n;i++)if(h[i]<sea&&!oc[i])oc[i]=2;
+ M.oc=oc;
+ // hillshade
+ const sh=new Float32Array(n);mpShadeCells(M,sh,null);
+ M.shd=mpBlur(sh,gw,gh,1,1);
+ // coast and ripples
+ const smooth=mpBlur(h,gw,gh,1,1);void smooth;
+ M.coast=mpContours(h,gw,gh,sea,0,0,gw,gh).map(p=>{const q=mpChaikin(p,2,p.closed);q.closed=p.closed;return q});
+ const lm=new Float32Array(n);for(let i=0;i<n;i++)lm[i]=h[i]>=sea?1:0;
+ const R=Math.max(2,Math.round(gw/(z.cls==='local'?36:110)));const lf=mpBlur(lm,gw,gh,R,3);M.lf=lf;M.lf2=mpBlur(lm,gw,gh,R*3,3);
+ M.ripples=[.36,.25,.15].map(l=>mpContours(lf,gw,gh,l,0,0,gw,gh).filter(p=>p.length>6).map(p=>{const q=mpChaikin(p,1,p.closed);q.closed=p.closed;return q}));
+ // rivers (smooth)
+ M.rivP=(M.hy.rivers||[]).map(r=>mpChaikin(r,1,false));
+ mpDeriveSymbols(M);mpDeriveRegions(M)}
+function mpShadeCells(M,sh,R){
+ const{gw,gh,h,sea}=M,z=mpSize(M.size),Z={local:60,region:115,realm:95,world:80}[z.cls]||100,Lx=-.55,Ly=-.55,Lz=.63,ll=Math.hypot(Lx,Ly,Lz);
+ const x0=R?Math.max(0,R[0]):0,y0=R?Math.max(0,R[1]):0,x1=R?Math.min(gw,R[2]):gw,y1=R?Math.min(gh,R[3]):gh;
+ for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){const k=j*gw+i;if(h[k]<sea){sh[k]=0;continue}
+  const a=h[j*gw+Math.max(0,i-1)],b=h[j*gw+Math.min(gw-1,i+1)],c=h[Math.max(0,j-1)*gw+i],d=h[Math.min(gh-1,j+1)*gw+i],dx=(b-a)*.5*Z,dy=(d-c)*.5*Z,nl=Math.hypot(dx,dy,1),v=((-dx)*Lx+(-dy)*Ly+Lz)/(nl*ll)-Lz/ll;
+  sh[k]=Math.max(-1,Math.min(1,v*2.6))}}
+function mpDeriveRegions(M){
+ const{gw,gh}=M,n=gw*gh;M.rl=[];
+ const ids=new Set();for(let i=0;i<n;i++)if(M.reg[i])ids.add(M.reg[i]);
+ M.rbox={};for(const id of ids)M.rbox[id]=[gw,gh,0,0];
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const id=M.reg[j*gw+i];if(!id)continue;const b=M.rbox[id];if(i<b[0])b[0]=i;if(j<b[1])b[1]=j;if(i>b[2])b[2]=i;if(j>b[3])b[3]=j}
+ M.rb={};
+ for(const id of ids){const b=M.rbox[id],bx0=Math.max(0,b[0]-3),by0=Math.max(0,b[1]-3),bx1=Math.min(gw-1,b[2]+3),by1=Math.min(gh-1,b[3]+3),w=bx1-bx0+1,hh=by1-by0+1,f=new Float32Array(w*hh);
+  for(let j=0;j<hh;j++)for(let i=0;i<w;i++)f[j*w+i]=M.reg[(by0+j)*gw+bx0+i]===id?1:0;
+  const bl=mpBlur(f,w,hh,1,1),cs=mpContours(bl,w,hh,.5,0,0,w,hh).map(p=>{const q=p.map(a=>[a[0]+bx0,a[1]+by0]);q.closed=p.closed;return mpChaikin(q,1,p.closed)});
+  M.rb[id]=cs;
+  const comps=mpComps(k=>{const x=k%w,y=(k/w)|0;return bl[k]>.5},w,hh,6).sort((a,b)=>b.a-a.a);
+  if(comps.length){const c=comps[0];M.rl.push({id,x:c.x+bx0,y:c.y+by0,ang:c.el>1.6?c.ang*.7:0,a:c.a,w:Math.max(w,hh)})}}}
+function mpDeriveSymbols(M){
+ const{gw,gh,h,sea}=M,z=mpSize(M.size),r=mpRng((M.seed||'x')+'sy'),S=[],bm=M.bid,
+  base=Math.max(1.5,Math.min(5,gw/(z.cls==='local'?170:z.cls==='world'?150:135)));M.symSize=base;
+ const sp=base*.95,nz=mpNoise((M.seed||'x')+'ty');
+ for(let gy=sp*.5;gy<gh-1;gy+=sp)for(let gx=sp*.5;gx<gw-1;gx+=sp){
+  const x=gx+(r()-.5)*sp*.9,y=gy+(r()-.5)*sp*.9,ci=Math.min(gw-1,x|0),cj=Math.min(gh-1,y|0),k=cj*gw+ci;
+  if(h[k]<sea)continue;
+  const e=h[k]-sea,b=bm[k],hv=mpSample(h,gw,gh,x,y)-sea;
+  if(hv<0)continue;
+  const lim=z.cls==='local'?.2:.38;
+  if(hv>lim+.08){if(r()<.5)S.push([x,y,'m',base*(1+Math.min(1,(hv-lim)*2.2)*.9),r()]);continue}
+  if(hv>lim){if(r()<.4)S.push([x,y,'h',base*.75,r()]);continue}
+  if(MP_FOREST.has(b)){const dn=nz(x*.15,y*.15)*.5+.5;if(r()<.2+dn*.5){S.push([x,y,'t'+b,base*(.78+r()*.35),r()])}continue}
+  if(b===MP_BID.desert&&r()<.28)S.push([x,y,'d',base*.8,r()]);
+  else if(b===MP_BID.swamp&&r()<.5)S.push([x,y,'s',base*.7,r()]);
+  else if((b===MP_BID.grass||b===MP_BID.meadow||b===MP_BID.steppe||b===MP_BID.savanna||b===MP_BID.moor)&&r()<.1)S.push([x,y,'g',base*.5,r()]);
+  else if(b===MP_BID.tundra&&r()<.1)S.push([x,y,'g',base*.5,r()]);
+  else if(b===MP_BID.volcanic&&r()<.3)S.push([x,y,'h',base*.8,r()]);}
+ S.sort((a,b)=>a[1]-b[1]);M.sym=S}
+/* ----- per-style colours ----- */
+function mpBakeColors(M,st,season,rect){
+ const{gw,gh,h,sea}=M,n=gw*gh,re=!!(rect&&M.cr&&M.cr.length===n),F=()=>new Float32Array(n),cr=re?M.cr:F(),cg=re?M.cg:F(),cb=re?M.cb:F(),snw=re?M.snw:F(),pwf=re?M.pwf:F(),pwd=re?M.pwd:F(),pwt=re?M.pwt:F(),pwu=re?M.pwu:F(),iw=re?M.iw:F(),T=M.temp,bm=M.bid;
+ const RX0=re?Math.max(0,rect[0]):0,RY0=re?Math.max(0,rect[1]):0,RX1=re?Math.min(gw,rect[2]):gw,RY1=re?Math.min(gh,rect[3]):gh;
+ const pal=MP_BIO.map(b=>b?mpHex(b[3]):null),rock=[132,128,122],snowC=[244,248,252],paper=st.paper||[236,230,214],nzc=mpNoise((M.seed||'x')+'co'),sea0=sea;
+ const veg=new Set([MP_BID.grass,MP_BID.meadow,MP_BID.forest,MP_BID.taiga,MP_BID.blossom,MP_BID.farmland,MP_BID.moor,MP_BID.savanna,MP_BID.steppe,MP_BID.jungle,MP_BID.swamp]);
+ const lum=c=>c[0]*.3+c[1]*.59+c[2]*.11;
+ for(let j=RY0;j<RY1;j++)for(let i=RX0;i<RX1;i++){const k=j*gw+i;
+  if(h[k]<sea){const t=T[k];
+   let w=0;if(season==='winter')w=Math.max(0,Math.min(.9,.7-t*1.5));else w=Math.max(0,Math.min(.6,.1-t));iw[k]=w;cr[k]=0;cg[k]=0;cb[k]=0;continue}
+  const b=bm[k]||1;let c=pal[b].slice();const e=h[k]-sea,t=T[k];
+  // season
+  if(veg.has(b)&&b!==MP_BID.swamp){
+   if(season==='spring')c=mpMix(c,[150,214,96],.18);
+   else if(season==='autumn'){const f=b===MP_BID.forest||b===MP_BID.blossom?.62:b===MP_BID.taiga||b===MP_BID.jungle?.1:.4,tc=b===MP_BID.forest?[206,112,38]:[200,164,72];c=mpMix(c,tc,f)}
+   else if(season==='winter'){}}
+  c=mpMix(c,[c[0]*.94,c[1]*.97,c[2]*.9],.0);
+  const vn=nzc(i*.07,j*.07);c=[c[0]*(1+vn*.07),c[1]*(1+vn*.07),c[2]*(1+vn*.06)];
+  c=mpMix(c,rock,mpSm(.32,.52,e)*(b===MP_BID.glacier||b===MP_BID.snow?0:1));
+  if(season==='winter'&&b!==MP_BID.urban){const s=Math.max(.06,Math.min(.9,1.08-t*1.25));c=mpMix(c,snowC,s*(b===MP_BID.desert?.5:1))}
+  // style tint
+  if(st.sat!==1){const l=lum(c);c=[l+(c[0]-l)*st.sat,l+(c[1]-l)*st.sat,l+(c[2]-l)*st.sat]}
+  if(st.landMix)c=mpMix(c,paper,st.landMix);
+  if(st.dim){c=[c[0]*st.dim,c[1]*st.dim,c[2]*st.dim*1.05]}
+  if(st.mono){const l=lum(c);const q=250-(250-l)*.45;c=[q,q,q*.985]}
+  cr[k]=c[0];cg[k]=c[1];cb[k]=c[2];
+  const eb=Math.max(0,e);snw[k]=mpSm(.5+(t-.5)*.4,.62+(t-.5)*.4,eb)*(st.mono?.0:1);
+  pwf[k]=b===MP_BID.farmland?1:0;pwd[k]=b===MP_BID.desert?1:0;pwt[k]=MP_FOREST.has(b)?1:0;pwu[k]=b===MP_BID.urban?1:b===MP_BID.suburb?.5:0}
+ // extend colours into water so bilinear blends never bleed blue
+ for(let p=0;p<3;p++){const c2=[cr.slice(),cg.slice(),cb.slice()];
+  for(let j=Math.max(0,RY0-2);j<Math.min(gh,RY1+2);j++)for(let i=Math.max(0,RX0-2);i<Math.min(gw,RX1+2);i++){const k=j*gw+i;if(h[k]>=sea)continue;let s=0,rr=0,gg=0,bb=0;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=i+dx,y=j+dy;if(x<0||y<0||x>=gw||y>=gh)continue;const q=y*gw+x;if(h[q]>=sea||cr[q]>0||c2[0][q]>0){const w=c2[0][q]>0||h[q]>=sea?1:0;if(w){s++;rr+=c2[0][q];gg+=c2[1][q];bb+=c2[2][q]}}}
+   if(s&&!(cr[k]>0)){cr[k]=rr/s;cg[k]=gg/s;cb[k]=bb/s}}}
+ M.cr=cr;M.cg=cg;M.cb=cb;M.snw=snw;M.pwf=pwf;M.pwd=pwd;M.pwt=pwt;M.pwu=pwu;M.iw=iw}
+/* ----- raster ----- */
+function mpRaster(M,st,img,x0,y0,ppc,W,Hh,rx0,ry0,rx1,ry1){
+ const gw=M.gw,gh=M.gh,h=M.h,sea=M.sea,cr=M.cr,cg=M.cg,cb=M.cb,shd=M.shd,snw=M.snw,pwf=M.pwf,pwd=M.pwd,pwt=M.pwt,pwu=M.pwu,oc=M.oc,iw=M.iw,lf2=M.lf2,lf1=M.lf,D=img.data,TX=mpTex();
+ const wd=st.wdeep,ws=st.wshal,wl=st.wlake,shade=st.shade,gr=st.grain,mc=st.macro,glow=st.glow,gc=st.glowC,shc=st.shc,mono=!!st.mono,ftx=!!st.forestTex;
+ const sc=Math.pow(2,(Math.log2(ppc)));const local=mpSize(M.size).cls==='local',ps=local?7:2.6,ca=.5,sa=.866;
+ rx0=rx0|0;ry0=ry0|0;rx1=rx1==null?W:rx1;ry1=ry1==null?Hh:ry1;
+ const paperC=st.paper;
+ for(let py=ry0;py<ry1;py++){const y=y0+(py+.5)/ppc,v=y-.5,j=Math.floor(v),fy=v-j,j0=j<0?0:j>gh-1?gh-1:j,j1=j+1<0?0:j+1>gh-1?gh-1:j+1;
+  for(let px=rx0;px<rx1;px++){const x=x0+(px+.5)/ppc,u=x-.5,i=Math.floor(u),fx=u-i,i0=i<0?0:i>gw-1?gw-1:i,i1=i+1<0?0:i+1>gw-1?gw-1:i+1;
+   const a=j0*gw+i0,b=j0*gw+i1,c=j1*gw+i0,d=j1*gw+i1,w00=(1-fx)*(1-fy),w10=fx*(1-fy),w01=(1-fx)*fy,w11=fx*fy;
+   let hh=h[a]*w00+h[b]*w10+h[c]*w01+h[d]*w11;
+   hh+=(mpTexS(TX,x*2.4+13,y*2.4+7)-.5)*.016*(hh>sea-.03&&hh<sea+.03?1:0);
+   const gx=x*1.9,gy=y*1.9;let tg=0,tm=0;
+   if(gr>0)tg=mpTexS(TX,gx*3.1,gy*3.1)-.5;if(mc>0)tm=mpTexS(TX,x*.55,y*.55)-.5;
+   let r,g,bl;const eps=.0045,wl8=hh<sea+eps;
+   if(wl8){
+    const lake=oc[a]===2,dd=sea-hh,L2=lf2[a]*w00+lf2[b]*w10+lf2[c]*w01+lf2[d]*w11,t0=1-L2/(lake?.3:.36),t1=t0<=0?0:t0>=1?1:t0*t0*(3-2*t0),A=lake?wl:ws,Bc=lake?wl:wd;
+    const t2=t1;r=A[0]+(Bc[0]-A[0])*t2;g=A[1]+(Bc[1]-A[1])*t2;bl=A[2]+(Bc[2]-A[2])*t2;
+    if(lake){r=ws[0]+(wl[0]-ws[0])*t2;g=ws[1]+(wl[1]-ws[1])*t2;bl=ws[2]+(wl[2]-ws[2])*t2}
+    const mod=1+tm*mc*.55+tg*gr*.5;r*=mod;g*=mod;bl*=mod;
+    if(glow>0){const L1=lf1[a]*w00+lf1[b]*w10+lf1[c]*w01+lf1[d]*w11,gl=(L1>.12?Math.min(1,(L1-.12)/.38):0)*glow*(dd<.06?1:0);r+=(gc[0]-r)*gl*.55;g+=(gc[1]-g)*gl*.55;bl+=(gc[2]-bl)*gl*.55}
+    if(M.iw){const ic=iw[a]*w00+iw[b]*w10+iw[c]*w01+iw[d]*w11;if(ic>.01){const q=ic*(1-Math.min(1,dd/.3));r+=(226-r)*q;g+=(238-g)*q;bl+=(246-bl)*q}}
+   }
+   if(!wl8||hh>sea-eps){
+    // land colour
+    let lr=cr[a]*w00+cr[b]*w10+cr[c]*w01+cr[d]*w11,lg=cg[a]*w00+cg[b]*w10+cg[c]*w01+cg[d]*w11,lb=cb[a]*w00+cb[b]*w10+cb[c]*w01+cb[d]*w11;
+    const sh=shd[a]*w00+shd[b]*w10+shd[c]*w01+shd[d]*w11,sw=snw[a]*w00+snw[b]*w10+snw[c]*w01+snw[d]*w11;
+    const wf=pwf[a]*w00+pwf[b]*w10+pwf[c]*w01+pwf[d]*w11;
+    if(wf>.03){const ux=x*ca+y*sa,uy=-x*sa+y*ca,pi=Math.floor(ux/ps),pj=Math.floor(uy/ps),hs=((pi*73856093)^(pj*19349663))>>>0,rr=(hs%1000)/1000,rot=(hs%7)*.45,st2=Math.sin((x*Math.cos(rot)+y*Math.sin(rot))*(local?1.5:5.2)),tone=.9+rr*.2;
+     const fr=lr*tone*(1+st2*.045),fg=mono?fr*lg/(lr||1):lg*(.95+rr*.12)*(1+st2*.045),fb=mono?fr*lb/(lr||1):lb*(.9+rr*.12)*(1+st2*.045);lr+=(fr-lr)*wf*.85;lg+=(fg-lg)*wf*.85;lb+=(fb-lb)*wf*.85}
+    const wdn=pwd[a]*w00+pwd[b]*w10+pwd[c]*w01+pwd[d]*w11;
+    if(wdn>.03){const q=Math.sin((x*.8+y*.33+tm*5)*(local?.7:2.4))*.5+.5,m=1+(q-.5)*.14*wdn;lr*=m;lg*=m;lb*=m}
+    if(ftx){const wt=pwt[a]*w00+pwt[b]*w10+pwt[c]*w01+pwt[d]*w11;if(wt>.03){const q=mpTexS(TX,x*3.3,y*3.3);const m=1-wt*(.16+.3*q);lr*=m;lg*=m;lb*=m}}
+    const wu=pwu[a]*w00+pwu[b]*w10+pwu[c]*w01+pwu[d]*w11;
+    
+    // relief
+    if(sh<0){const k=-sh*shade*.52;lr+=(shc[0]-lr)*k*.85;lg+=(shc[1]-lg)*k*.85;lb+=(shc[2]-lb)*k*.85}
+    else{const k=sh*shade*.3;lr+=(255-lr)*k;lg+=(250-lg)*k;lb+=(236-lb)*k}
+    if(sw>.01&&!mono){const q=Math.min(1,sw),sl=.96+sh*.1;lr+=(246*sl-lr)*q;lg+=(250*sl-lg)*q;lb+=(255*sl-lb)*q}
+    const mod=1+tm*mc+tg*gr;lr*=mod;lg*=mod;lb*=mod;
+    if(wl8){const t=(hh-(sea-eps))/(2*eps);r+=(lr-r)*t;g+=(lg-g)*t;bl+=(lb-bl)*t}else{r=lr;g=lg;bl=lb}
+   }
+   if(paperC&&(st===MP_STY.parchment||st===MP_STY.watercolour||st===MP_STY.ink)){const pf=mpTexS(TX,x*1.1+40,y*1.1+90)-.5;const q=1+pf*(st===MP_STY.ink?.03:.06);r*=q;g*=q;bl*=q}
+   const o=(py*W+px)*4;D[o]=r<0?0:r>255?255:r;D[o+1]=g<0?0:g>255?255:g;D[o+2]=bl<0?0:bl>255?255:bl;D[o+3]=255}}}
+/* ----- vector drawing of terrain features ----- */
+function mpPathOf(ctx,pts,closed){ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);if(closed)ctx.closePath()}
+function mpRGBA(c,a){return`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`}
+function mpDrawWater(ctx,M,st,sc,vis){ // ripples + coast + rivers; ctx already has world transform
+ const px=1/sc;
+ if(st.rippleA>0){ctx.lineCap='round';ctx.lineJoin='round';
+  M.ripples.forEach((lv,i)=>{ctx.beginPath();for(const p of lv)mpPathOf(ctx,p,p.closed);ctx.strokeStyle=mpRGBA(st.ripple,st.rippleA*(1-i*.28));ctx.lineWidth=Math.max(.6*px*(st.mono?1.1:1),(st.mono?.7:1.1)*px*(1-i*.15));ctx.stroke()})}
+ if(st.lineA>0){ctx.lineCap='round';ctx.lineJoin='round';
+  if(st.sym==='glow'){ctx.beginPath();for(const p of M.coast)mpPathOf(ctx,p,p.closed);ctx.strokeStyle=mpRGBA(st.line,.2);ctx.lineWidth=7*px;ctx.stroke()}
+  ctx.beginPath();for(const p of M.coast)mpPathOf(ctx,p,p.closed);ctx.strokeStyle=mpRGBA(st.line,st.lineA);ctx.lineWidth=(st.mono?1.9:st.sym==='glow'?1.4:1.6)*px;ctx.stroke()}
+ else if(st.glow>0&&st.rippleA<=0){}
+ // rivers
+ const T=M.hy.T||1,wk=mpSize(M.size).cls==='local'?1.15:.5;
+ for(const r of M.rivP){if(r.length<2)continue;
+  if(st.riverLine&&sc>.4){ctx.strokeStyle=mpRGBA(st.riverLine,st.mono?1:.85);ctx.lineCap='round';
+   for(let i=0;i<r.length-1;i++){const a=r[i],b=r[i+1],w=Math.max(.55*px,(.18+.34*Math.sqrt(a[2]/T))*wk*sc*px*(st.mono?.9:1.0)*.0+((.9+.55*Math.sqrt(a[2]/T))*px*(sc>3?sc/3:1)*(wk>1?1.4:1))*(st.mono?.9:1));ctx.lineWidth=w+(st.mono?0:1.2*px);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}
+  ctx.strokeStyle=mpRGBA(st.mono?[251,249,243]:st.river,1);ctx.lineCap='round';
+  for(let i=0;i<r.length-1;i++){const a=r[i],b=r[i+1],w=Math.max(.55*px,(.9+.55*Math.sqrt(a[2]/T))*px*(sc>3?sc/3:1)*(wk>1?1.4:1)*(st.mono?.9:1));ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}}
+function mpTreeCol(st,b){const c=mpHex(MP_BIO[b][3]);return st.sym==='ink'?st.symC:st.sym==='glow'?st.symC:c}
+function mpDrawSymbols(ctx,M,st,sc,vx0,vy0,vx1,vy1){
+ if(st.sym==='none')return;const S=M.sym,px=1/sc,ink=st.sym==='ink',glow=st.sym==='glow',soft=st.sym==='soft',sc2=st.symC;
+ const A=soft?.6:1;let cnt=0;
+ ctx.lineJoin='round';ctx.lineCap='round';
+ for(const s of S){const x=s[0],y=s[1];if(x<vx0||x>vx1||y<vy0||y>vy1)continue;if(++cnt>26000)break;const k=s[2],z=s[3],tn=s[4];
+  if(k==='m'){const w=z*.95,hh=z*1.05;
+   if(ink){const pc=st.paper||[240,232,210];ctx.beginPath();ctx.moveTo(x-w,y+hh*.5);ctx.lineTo(x-w*.1,y-hh*.55);ctx.lineTo(x+w*.25,y-hh*.15);ctx.lineTo(x+w*.6,y-hh*.5);ctx.lineTo(x+w,y+hh*.5);ctx.closePath();ctx.fillStyle=mpRGBA(pc,.96);ctx.fill();ctx.strokeStyle=mpRGBA(sc2,.95);ctx.lineWidth=Math.max(1*px,.11*z);ctx.stroke();
+    ctx.beginPath();for(let q=0;q<3;q++){const f=(q+1)/4;ctx.moveTo(x-w*.1+w*.3*f,y-hh*.5+hh*.12*q);ctx.lineTo(x-w*.1+w*.7*f+w*.1,y+hh*.5)}ctx.lineWidth=Math.max(.7*px,.06*z);ctx.stroke()}
+   else if(glow){ctx.beginPath();ctx.moveTo(x-w,y+hh*.5);ctx.lineTo(x-w*.1,y-hh*.55);ctx.lineTo(x+w*.25,y-hh*.15);ctx.lineTo(x+w*.6,y-hh*.5);ctx.lineTo(x+w,y+hh*.5);ctx.strokeStyle=mpRGBA(sc2,.5);ctx.lineWidth=Math.max(.7*px,.09*z);ctx.stroke()}
+   else{ctx.globalAlpha=A;ctx.beginPath();ctx.moveTo(x-w,y+hh*.5);ctx.lineTo(x-w*.1,y-hh*.6);ctx.lineTo(x+w*.25,y-hh*.2);ctx.lineTo(x+w*.6,y-hh*.55);ctx.lineTo(x+w,y+hh*.5);ctx.closePath();ctx.fillStyle='rgb(150,140,128)';ctx.fill();
+    ctx.beginPath();ctx.moveTo(x-w*.1,y-hh*.6);ctx.lineTo(x+w*.25,y-hh*.2);ctx.lineTo(x+w*.12,y+hh*.5);ctx.lineTo(x-w*.35,y+hh*.5);ctx.closePath();ctx.fillStyle='rgba(60,52,60,.36)';ctx.fill();
+    ctx.beginPath();ctx.moveTo(x-w*.1,y-hh*.6);ctx.lineTo(x-w*.32,y-hh*.2);ctx.lineTo(x-w*.12,y-hh*.12);ctx.lineTo(x+w*.05,y-hh*.28);ctx.lineTo(x+w*.25,y-hh*.2);ctx.closePath();ctx.fillStyle='rgba(250,252,255,.92)';ctx.fill();ctx.globalAlpha=1}}
+  else if(k==='h'){const w=z*.9,hh=z*.5;ctx.beginPath();ctx.moveTo(x-w,y+hh*.3);ctx.quadraticCurveTo(x,y-hh*1.1,x+w,y+hh*.3);
+   if(ink||glow){ctx.strokeStyle=mpRGBA(sc2,glow?.45:.85);ctx.lineWidth=Math.max(1*px,.1*z);ctx.stroke()}else{ctx.globalAlpha=A;ctx.strokeStyle='rgba(70,56,40,.55)';ctx.lineWidth=Math.max(.7*px,.09*z);ctx.stroke();ctx.globalAlpha=1}}
+  else if(k[0]==='t'){const b=+k.slice(1),col=mpTreeCol(st,b),r=z*.55,pine=b===6||b===26,palm=b===7,mush=b===20;
+   if(ink||glow){ctx.beginPath();if(pine){ctx.moveTo(x,y-r*1.5);ctx.lineTo(x+r*.8,y+r*.6);ctx.lineTo(x-r*.8,y+r*.6);ctx.closePath()}else{ctx.arc(x,y-r*.3,r*.75,0,6.283)}
+    if(ink){ctx.fillStyle=mpRGBA(st.paper||[240,232,210],.95);ctx.fill()}ctx.strokeStyle=mpRGBA(sc2,glow?.4:.9);ctx.lineWidth=Math.max(.95*px,.09*z);ctx.stroke();
+    if(ink&&tn>.5){ctx.beginPath();ctx.moveTo(x,y+r*.5);ctx.lineTo(x,y+r*1);ctx.stroke()}}
+   else{ctx.globalAlpha=A;const dk=[col[0]*.62,col[1]*.62,col[2]*.62],lt=[Math.min(255,col[0]*1.18+14),Math.min(255,col[1]*1.18+14),Math.min(255,col[2]*1.18+10)];
+    ctx.beginPath();ctx.ellipse(x+r*.25,y+r*.55,r*.75,r*.28,0,0,6.283);ctx.fillStyle='rgba(20,30,20,.22)';ctx.fill();
+    if(pine){ctx.beginPath();ctx.moveTo(x,y-r*1.7);ctx.lineTo(x+r*.85,y+r*.55);ctx.lineTo(x-r*.85,y+r*.55);ctx.closePath();ctx.fillStyle=mpRGBA(dk,1);ctx.fill();ctx.beginPath();ctx.moveTo(x,y-r*1.7);ctx.lineTo(x-r*.85,y+r*.55);ctx.lineTo(x-r*.1,y+r*.55);ctx.closePath();ctx.fillStyle=mpRGBA(col,1);ctx.fill()}
+    else if(mush){ctx.beginPath();ctx.arc(x,y-r*.2,r*.9,Math.PI,0);ctx.fillStyle=mpRGBA(col,1);ctx.fill();ctx.fillStyle='rgba(255,240,255,.8)';ctx.fillRect(x-r*.1,y-r*.2,r*.2,r*.8)}
+    else{ctx.beginPath();ctx.arc(x,y-r*.35,r*.82,0,6.283);ctx.fillStyle=mpRGBA(dk,1);ctx.fill();ctx.beginPath();ctx.arc(x-r*.18,y-r*.5,r*.6,0,6.283);ctx.fillStyle=mpRGBA(col,1);ctx.fill();ctx.beginPath();ctx.arc(x-r*.3,y-r*.65,r*.3,0,6.283);ctx.fillStyle=mpRGBA(lt,.85);ctx.fill();
+     if(palm){ctx.fillStyle='rgba(30,70,30,.5)';ctx.fillRect(x-r*.08,y-r*.2,r*.16,r*.7)}}
+    ctx.globalAlpha=1}}
+  else if(k==='d'){ctx.beginPath();ctx.arc(x,y,z*.7,Math.PI*1.1,Math.PI*1.9);ctx.strokeStyle=ink||glow?mpRGBA(sc2,.55):'rgba(150,110,50,.45)';ctx.lineWidth=Math.max(.6*px,.08*z);ctx.stroke()}
+  else if(k==='s'){ctx.beginPath();ctx.moveTo(x-z*.3,y+z*.2);ctx.lineTo(x-z*.35,y-z*.3);ctx.moveTo(x,y+z*.2);ctx.lineTo(x,y-z*.45);ctx.moveTo(x+z*.3,y+z*.2);ctx.lineTo(x+z*.38,y-z*.3);ctx.strokeStyle=ink||glow?mpRGBA(sc2,.55):'rgba(40,70,40,.6)';ctx.lineWidth=Math.max(.6*px,.07*z);ctx.stroke()}
+  else if(k==='g'){ctx.beginPath();ctx.moveTo(x-z*.4,y+z*.15);ctx.lineTo(x-z*.15,y-z*.25);ctx.moveTo(x,y+z*.2);ctx.lineTo(x,y-z*.35);ctx.moveTo(x+z*.4,y+z*.15);ctx.lineTo(x+z*.15,y-z*.25);ctx.strokeStyle=ink||glow?mpRGBA(sc2,.45):'rgba(50,90,40,.5)';ctx.lineWidth=Math.max(.5*px,.06*z);ctx.stroke()}}}
+/* bake: raster + water lines + symbols into one canvas */
+function mpPickRes(M){const lo=!!(typeof ST!=='undefined'&&ST.lowgfx),t=lo?1500:2300;return Math.max(2,Math.min(7,Math.round(t/M.gw)))}
+function mpBake(M,styleId,season){
+ const st=MP_STY[styleId]||MP_STY.parchment;M.st=st;M.styleId=styleId;
+ mpBakeColors(M,st,season||'summer');
+ const rs=mpPickRes(M),W=M.gw*rs,H=M.gh*rs,cv=M.base&&M.base.width===W&&M.base.height===H?M.base:document.createElement('canvas');cv.width=W;cv.height=H;
+ const ctx=cv.getContext('2d'),img=ctx.createImageData(W,H);mpRaster(M,st,img,0,0,rs,W,H);ctx.putImageData(img,0,0);
+ M.rs=rs;M.base=cv;M.baseImg=img;M.season=season;mpVec(ctx,M,st,rs,0,0,M.gw,M.gh,0,0);return cv}
+function mpVec(ctx,M,st,sc,wx0,wy0,wx1,wy1,ox,oy){ctx.save();ctx.setTransform(sc,0,0,sc,-wx0*sc+(ox||0),-wy0*sc+(oy||0));mpDrawWater(ctx,M,st,sc);mpDrawSymbols(ctx,M,st,sc,wx0-3,wy0-3,wx1+3,wy1+3);ctx.restore()}
+function mpRepaintRect(M,x0,y0,x1,y1){ // cells; raster only (fast, used while brushing)
+ const rs=M.rs,st=M.st;if(!M.baseImg)return;x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(M.gw,Math.ceil(x1));y1=Math.min(M.gh,Math.ceil(y1));
+ const W=M.gw*rs,px0=x0*rs,py0=y0*rs,px1=x1*rs,py1=y1*rs;mpRaster(M,st,M.baseImg,0,0,rs,W,M.gh*rs,px0,py0,px1,py1);M.base.getContext('2d').putImageData(M.baseImg,0,0,px0,py0,px1-px0,py1-py0)}
+
+function mpUpdateRect(M,x0,y0,x1,y1){
+ x0=Math.max(0,Math.floor(x0)-3);y0=Math.max(0,Math.floor(y0)-3);x1=Math.min(M.gw,Math.ceil(x1)+3);y1=Math.min(M.gh,Math.ceil(y1)+3);
+ mpBiomeMap(M,[x0,y0,x1,y1]);mpShadeCells(M,M.shd,[x0,y0,x1,y1]);mpBakeColors(M,M.st,M.season||'summer',[x0,y0,x1,y1]);mpRepaintRect(M,x0,y0,x1,y1)}
+/* ===== Maps, part 3: the Maps tab (state, saving, camera, drawing) ===== */
+const MP_ICONS=[['crown','Capital'],['city','City'],['landmark','Town'],['house','Village'],['tent','Camp'],['campground','Campsite'],['castle','Castle'],['sword','Fort'],['tower-observation','Tower'],['church','Church'],['place-of-worship','Temple'],['torii-gate','Shrine'],['monument','Monument'],['anchor','Port'],['ship','Ship'],['bridge','Bridge'],['store','Market'],['mug-hot','Inn'],['industry','Mill or forge'],['wheat-awn','Farm'],['gem','Mine'],['mountain','Peak'],['volcano','Volcano'],['tree','Forest'],['leaf','Grove'],['water','Spring'],['dungeon','Dungeon'],['door-open','Cave'],['skull','Danger'],['skull-crossbones','Graveyard'],['swords','Battle'],['dragon','Dragon lair'],['ghost','Haunted'],['hat-wizard','Wizard'],['fire','Fire'],['flag','Banner'],['star','Star'],['moon','Moon'],['compass','Compass'],['signs-post','Crossroads'],['route','Route'],['key','Secret'],['scroll','Quest'],['book','Library'],['map-location-dot','Marker'],['coins','Treasure'],['eye','Lookout'],['ring','Relic'],['bell','Bell'],['dove','Peace']];
+const MP_PATHS=[['road','Road'],['street','Street'],['lane','Lane'],['trail','Trail'],['river','River'],['wall','Wall'],['rail','Railway'],['sea','Sea route']];
+const MP_LABELK=[['land','Land or region'],['sea','Sea'],['lake','Lake'],['town','Town'],['mount','Mountains'],['river','River'],['note','Note']];
+const MP_SIZEICON={homestead:'house',hamlet:'campground',village:'church',town:'landmark',city:'city',barony:'castle',region:'tree',kingdom:'crown',continent:'map',world:'earth-americas'};
+const MPS={id:null,M:null,tool:'hand',edit:true,br:10,bio:1,sc:'raise',str:.5,icon:'house',ps:1,pt:'road',reg:0,lt:'land',lsz:7,v:{x:0,y:0,k:1},kfit:1,dpr:1,cw:0,ch:0,sel:null,hover:null,mouse:null,undo:[],redo:[],raf:0,drag:null,drawing:null,hits:[],busy:false,nw:null,ly:{reg:1,pin:1,lab:1,road:1,bld:1,grid:0,comp:1},tileT:0,init:false,dirtyBlob:false,dirtyMeta:false,saveT:0,refT:0,pick:''};
+const mpMaps=()=>{const w=world();if(!w.maps)w.maps=[];return w.maps};
+const mpCur=()=>MPS.M;
+const mpPathCache=new Map();
+function mpIconPath(k){let p=mpPathCache.get(k);if(!p&&ICONS[k]){p={p:new Path2D(ICONS[k][1]),w:ICONS[k][0]};mpPathCache.set(k,p)}return p}
+function mpReset(){MPS.id=null;MPS.M=null;MPS.sel=null;MPS.undo=[];MPS.redo=[];MPS.drawing=null}
+/* ----- persistence ----- */
+function mpDirty(){if(!MPS.raf)MPS.raf=requestAnimationFrame(mpDraw)}
+function mpTouch(blob){MPS.dirtyMeta=true;if(blob)MPS.dirtyBlob=true;clearTimeout(MPS.saveT);MPS.saveT=setTimeout(mpPersist,700)}
+async function mpPersist(){const M=MPS.M;if(!M)return;
+ if(MPS.dirtyMeta){save();MPS.dirtyMeta=false}
+ if(MPS.dirtyBlob){MPS.dirtyBlob=false;try{await IDB.put('mp:'+M.meta.id,await mpPack(M))}catch(e){toast('Could not save the map terrain just now.')}}}
+function mpAttach(M,meta){ // wire runtime map to its saved record
+ M.meta=meta;M.opts=meta.opts;M.seed=meta.seed;M.size=meta.size;M.sea=meta.sea||.32;M.pins=meta.pins;M.labels=meta.labels;M.regions=meta.regions;M.km=mpSize(meta.size).km;return M}
+async function mpLoadMap(id){
+ const meta=mpMaps().find(m=>m.id===id);if(!meta)return null;let M=null;
+ try{const b=await IDB.get('mp:'+id);if(b){const d=await mpUnpack(b);M={...d,v:MP_V,gw:d.gw,gh:d.gh}}}catch(e){M=null}
+ if(!M){const g=mpGenerate({...meta.opts,seed:meta.seed,size:meta.size});M={v:MP_V,gw:g.gw,gh:g.gh,h:g.h,bio:g.bio,reg:g.reg,paths:g.paths,bld:g.bld};toast('The saved terrain was missing, so the map was redrawn from its seed.')}
+ M.rscale=mpSize(meta.size).cls==='local'?9:1;mpAttach(M,meta);return M}
+function mpPrepare(M){mpDeriveTerrain(M,true);mpBake(M,M.meta.style||'parchment',M.meta.season||'summer');mpRegBuild(M);M.ver=(M.ver||0)+1;M.tile=null}
+async function mpOpen(id){
+ MPS.busy=true;mpBusy('Opening the map…');await new Promise(r=>setTimeout(r,30));
+ try{const M=await mpLoadMap(id);if(!M){MPS.busy=false;mpBusy('');return}
+  MPS.id=id;MPS.M=M;MPS.sel=null;MPS.undo=[];MPS.redo=[];MPS.ly=Object.assign({reg:1,pin:1,lab:1,road:1,bld:1,grid:0,comp:1},M.meta.ly||{});mpPrepare(M);mpFit(true);if(M.meta.vw&&M.meta.vw.k){MPS.v.x=M.meta.vw.x;MPS.v.y=M.meta.vw.y;MPS.v.k=M.meta.vw.k}
+  const w=world();w.mapOn=id;save()}catch(e){console.error(e);toast('Could not open that map.')}
+ MPS.busy=false;mpBusy('');mpPanels();mpDirty();mpScheduleTile()}
+async function mpCreate(o){
+ MPS.busy=true;mpBusy('Drawing the world…');await new Promise(r=>setTimeout(r,40));
+ try{const t0=performance.now();const g=mpGenerate(o);
+  const meta={id:'m'+mpId(),name:o.name||g.townName||(mpName(mpRng(g.seed+'nm'),o.culture)+' ('+mpSize(o.size).n+')'),size:o.size,seed:g.seed,opts:{...g.opts},style:o.style||'parchment',season:o.season||'summer',sea:g.sea,pins:g.pins,labels:g.labels,regions:g.regions,created:Date.now()};
+  delete meta.opts.gw;delete meta.opts.gh;mpMaps().push(meta);
+  const M={v:MP_V,gw:g.gw,gh:g.gh,h:g.h,bio:g.bio,reg:g.reg,paths:g.paths,bld:g.bld,rscale:g.rscale,townName:g.townName};mpAttach(M,meta);MPS.ly=Object.assign({reg:1,pin:1,lab:1,road:1,bld:1,grid:0,comp:1},{});
+  MPS.id=meta.id;MPS.M=M;MPS.sel=null;MPS.undo=[];MPS.redo=[];mpPrepare(M);mpFit(true);world().mapOn=meta.id;save();await mpPersistNow();
+  console.log('map built in',Math.round(performance.now()-t0),'ms')}catch(e){console.error(e);toast('Something went wrong while drawing the map.')}
+ MPS.busy=false;mpBusy('');mpPanels();mpDirty();mpScheduleTile()}
+async function mpPersistNow(){MPS.dirtyBlob=true;MPS.dirtyMeta=true;await mpPersist()}
+function mpBusy(t){const b=$('#mpbusy');if(!b)return;b.textContent=t||'';b.classList.toggle('on',!!t)}
+/* ----- camera ----- */
+function mpResize(){const sec=$('#maps'),cv=$('#mpc');if(!sec||!cv)return;const r=sec.getBoundingClientRect();if(!r.width)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1)*(ST.lowgfx?.75:1);MPS.dpr=dpr;MPS.cw=r.width;MPS.ch=r.height;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);cv.style.width=r.width+'px';cv.style.height=r.height+'px';if(MPS.M)mpFit(false);mpDirty()}
+function mpPads(){const wide=MPS.cw>980;return{l:wide?72:12,r:wide?312:12,t:70,b:wide?60:150}}
+function mpFit(reset){const M=MPS.M;if(!M||!MPS.cw)return;const P=mpPads(),aw=MPS.cw-P.l-P.r,ah=MPS.ch-P.t-P.b,k=Math.max(.05,Math.min(aw/M.gw,ah/M.gh)*.96);MPS.kfit=k;
+ if(reset||!MPS.v.k){MPS.v.k=k;const cx=P.l+aw/2,cy=P.t+ah/2;MPS.v.x=M.gw/2-(cx-MPS.cw/2)/k;MPS.v.y=M.gh/2-(cy-MPS.ch/2)/k}}
+const mpW2S=(x,y)=>[(x-MPS.v.x)*MPS.v.k+MPS.cw/2,(y-MPS.v.y)*MPS.v.k+MPS.ch/2];
+const mpS2W=(px,py)=>[(px-MPS.cw/2)/MPS.v.k+MPS.v.x,(py-MPS.ch/2)/MPS.v.k+MPS.v.y];
+function mpZoom(f,cx,cy){const v=MPS.v,M=MPS.M;if(!M)return;cx=cx==null?MPS.cw/2:cx;cy=cy==null?MPS.ch/2:cy;const w=mpS2W(cx,cy),k=Math.max(MPS.kfit*.3,Math.min(60,v.k*f));v.k=k;v.x=w[0]-(cx-MPS.cw/2)/k;v.y=w[1]-(cy-MPS.ch/2)/k;mpDirty();mpScheduleTile();mpSaveView()}
+function mpSaveView(){const M=MPS.M;if(!M)return;clearTimeout(MPS.vwT);MPS.vwT=setTimeout(()=>{M.meta.vw={x:Math.round(MPS.v.x*10)/10,y:Math.round(MPS.v.y*10)/10,k:Math.round(MPS.v.k*1000)/1000};mpTouch(false)},900)}
+/* high-resolution tile for the part of the map you are looking at */
+function mpScheduleTile(){clearTimeout(MPS.tileT);MPS.tileT=setTimeout(mpMakeTile,170)}
+function mpMakeTile(){const M=MPS.M;if(!M||!M.base||MPS.busy||S.view!=='maps')return;const v=MPS.v,dpr=MPS.dpr;
+ if(v.k*dpr<=M.rs*1.05){if(M.tile){M.tile=null;mpDirty()}return}
+ const a=mpS2W(-40,-40),b=mpS2W(MPS.cw+40,MPS.ch+40),x0=Math.max(0,a[0]),y0=Math.max(0,a[1]),x1=Math.min(M.gw,b[0]),y1=Math.min(M.gh,b[1]);if(x1<=x0||y1<=y0)return;
+ let ppc=v.k*dpr;const maxPx=1.5e6;let W=Math.ceil((x1-x0)*ppc),H=Math.ceil((y1-y0)*ppc);if(W*H>maxPx){const f=Math.sqrt(maxPx/(W*H));ppc*=f;W=Math.ceil((x1-x0)*ppc);H=Math.ceil((y1-y0)*ppc)}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d'),img=ctx.createImageData(W,H);mpRaster(M,M.st,img,x0,y0,ppc,W,H);ctx.putImageData(img,0,0);mpVec(ctx,M,M.st,ppc,x0,y0,x1,y1,0,0);
+ M.tile={cv,x0,y0,w:W/ppc,h:H/ppc,k:v.k,ver:M.ver};mpDirty()}
+/* ----- regions overlay ----- */
+function mpRegBuild(M){
+ const{gw,gh}=M;if(!M.regCv||M.regCv.width!==gw){M.regCv=document.createElement('canvas');M.regCv.width=gw;M.regCv.height=gh;M.regImg=M.regCv.getContext('2d').createImageData(gw,gh)}
+ mpRegPaint(M,0,0,gw,gh);mpDeriveRegions(M);mpRegPaths(M)}
+function mpRegCol(M){const c={};for(const r of M.regions){const h=r.c||'#888888';c[r.id]=[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}return c}
+function mpRegPaint(M,x0,y0,x1,y1){const{gw,gh}=M,D=M.regImg.data,col=mpRegCol(M);x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(gw,Math.ceil(x1));y1=Math.min(gh,Math.ceil(y1));
+ for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){const k=j*gw+i,id=M.reg[k],c=id&&col[id],o=k*4;if(c){D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}else{D[o]=D[o+1]=D[o+2]=D[o+3]=0}}
+ M.regCv.getContext('2d').putImageData(M.regImg,0,0,x0,y0,x1-x0,y1-y0)}
+function mpRegPaths(M){M.rbp={};for(const id in M.rb){const p=new Path2D();for(const q of M.rb[id])mpPathOf(p,q,q.closed);M.rbp[id]=p}}
+/* ----- drawing ----- */
+function mpStyleOf(M){return M.st||MP_STY.parchment}
+function mpNice(x){const e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return(f<1.5?1:f<3.5?2:f<7.5?5:10)*e}
+function mpFmtLen(km){return km<1?Math.round(km*1000)+' m':(km>=100?Math.round(km).toLocaleString():+km.toFixed(1))+' km'}
+function mpScene(ctx,cw,ch,v,dpr,live){
+ const M=MPS.M,st=M.st,k=v.k,ox=cw/2-v.x*k,oy=ch/2-v.y*k,ly=MPS.ly,hits=live?(MPS.hits=[]):[];
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.drawImage(M.base,ox,oy,M.gw*k,M.gh*k);
+ const T=(live||MPS.exporting)&&M.tile;if(T&&T.ver===M.ver&&Math.abs(Math.log(k/T.k))<.14)ctx.drawImage(T.cv,ox+T.x0*k,oy+T.y0*k,T.w*k,T.h*k);
+ ctx.setTransform(dpr*k,0,0,dpr*k,ox*dpr,oy*dpr);
+ // region wash and borders
+ if(ly.reg&&M.regions.length){ctx.save();ctx.globalAlpha=st.regA*(MPS.tool==='region'?1.5:1);ctx.imageSmoothingEnabled=true;ctx.drawImage(M.regCv,0,0,M.gw,M.gh);ctx.restore();
+  ctx.lineJoin='round';ctx.lineCap='round';const px=1/k;
+  for(const r of M.regions){const p=M.rbp&&M.rbp[r.id];if(!p)continue;const on=MPS.reg===r.id&&MPS.tool==='region'||MPS.sel&&MPS.sel.k==='region'&&MPS.sel.id===r.id,c=r.c||'#888';
+   ctx.strokeStyle=c;ctx.globalAlpha=on?.45:.22;ctx.lineWidth=(on?9:6)*px;ctx.stroke(p);ctx.globalAlpha=1;ctx.strokeStyle=st.dark?c:mpRGBA(mpMix(mpHex(c.length===7?c:'#888888'),[40,30,20],.35),1);ctx.lineWidth=(on?2.6:1.7)*px;ctx.setLineDash([7*px,3.5*px]);ctx.stroke(p);ctx.setLineDash([])}}
+ if(ly.road){mpDrawPaths(ctx,M,st,k,hits);if(ly.bld&&k>.9)mpDrawBuildings(ctx,M,st,k)}
+ if(ly.grid)mpDrawGrid(ctx,M,k);
+ // screen-space layers
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ mpDrawFrame(ctx,M,st,ox,oy,k,cw,ch);
+ if(ly.comp)mpDrawCompass(ctx,M,st,ox,oy,k);
+ const placed=[];
+ if(ly.reg)mpDrawRegionNames(ctx,M,st,ox,oy,k,placed);
+ if(ly.lab)mpDrawLabels(ctx,M,st,ox,oy,k,placed,hits,live);
+ if(ly.pin)mpDrawPins(ctx,M,st,ox,oy,k,placed,hits,live);
+ if(live)mpDrawTool(ctx,M,st,ox,oy,k);
+ // vignette
+ if(st.vig>0){const g=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.35,cw/2,ch/2,Math.max(cw,ch)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(${st.dark?'0,0,0':'60,36,10'},${st.vig})`);ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch)}
+ if(ly.comp!==0||true)mpDrawScale(ctx,M,st,k,cw,ch,live)}
+function mpDraw(){MPS.raf=0;const cv=$('#mpc');if(!cv||!cv.width)return;const ctx=cv.getContext('2d'),M=MPS.M;
+ ctx.setTransform(1,0,0,1,0,0);const dk=M&&M.st?M.st.dark:isDark();ctx.fillStyle=dk?'#0a0e16':'#2a2620';ctx.fillRect(0,0,cv.width,cv.height);
+ if(!M||!M.base)return;
+ try{mpScene(ctx,MPS.cw,MPS.ch,MPS.v,MPS.dpr,true)}catch(e){console.error(e)}}
+function mpDrawFrame(ctx,M,st,ox,oy,k){const x=ox,y=oy,w=M.gw*k,h=M.gh*k,c=mpRGBA(st.frame,st.dark?.7:.85);
+ ctx.save();ctx.strokeStyle=c;ctx.lineWidth=3;ctx.strokeRect(x-1.5,y-1.5,w+3,h+3);
+ if(!st.dark||true){ctx.lineWidth=1;ctx.strokeStyle=mpRGBA(st.frame,.55);ctx.strokeRect(x-8,y-8,w+16,h+16)}ctx.restore()}
+function mpDrawCompass(ctx,M,st,ox,oy,k){const s=Math.min(M.gw,M.gh)*.065*k;if(s<18)return;const cx=ox+M.gw*k-Math.min(M.gw*k*.08,s*1.9),cy=oy+Math.min(M.gh*k*.14,s*2.1);
+ ctx.save();ctx.translate(cx,cy);const fg=mpRGBA(st.frame,.95),bg=mpRGBA(st.paper||(st.dark?[18,26,40]:[240,230,200]),.0);
+ ctx.beginPath();ctx.arc(0,0,s*.92,0,6.283);ctx.strokeStyle=mpRGBA(st.frame,.55);ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(0,0,s*.78,0,6.283);ctx.stroke();
+ for(let q=0;q<8;q++){const a=q*Math.PI/4-Math.PI/2,L=q%2?s*.5:s*.95,Wd=q%2?s*.1:s*.16;ctx.save();ctx.rotate(a+Math.PI/2);
+  ctx.beginPath();ctx.moveTo(0,-L);ctx.lineTo(Wd,0);ctx.lineTo(0,0);ctx.closePath();ctx.fillStyle=fg;ctx.fill();ctx.beginPath();ctx.moveTo(0,-L);ctx.lineTo(-Wd,0);ctx.lineTo(0,0);ctx.closePath();ctx.fillStyle=mpRGBA(st.frame,.4);ctx.fill();ctx.restore()}
+ ctx.font=`700 ${Math.max(10,s*.3)}px ${st.font}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=fg;ctx.fillText('N',0,-s*1.17);ctx.restore()}
+function mpDrawScale(ctx,M,st,k,cw,ch,live){const kmCell=M.km/M.gw,km=mpNice(130/k*kmCell),px=km/kmCell*k,x=live?150:24,y=ch-24,txt=mpFmtLen(km);
+ ctx.save();ctx.font=`600 12px ${st.font}`;const tw=ctx.measureText(txt).width,bw=Math.max(px,tw)+22,col=st.dark?[232,232,232]:st.frame;
+ ctx.fillStyle=mpRGBA(st.dark?[8,14,24]:[245,238,220],.8);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-11,y-30,bw,44,8):ctx.rect(x-11,y-30,bw,44);ctx.fill();
+ ctx.strokeStyle=mpRGBA(col,1);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x,y);ctx.lineTo(x+px,y);ctx.lineTo(x+px,y-5);ctx.moveTo(x+px/2,y);ctx.lineTo(x+px/2,y-3);ctx.stroke();
+ ctx.fillStyle=mpRGBA(col,1);ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText(txt,x,y-11);ctx.restore()}
+function mpDrawGrid(ctx,M,k){const kmCell=M.km/M.gw,km=mpNice(60/k*kmCell),u=km/kmCell,px=1/k;ctx.save();ctx.strokeStyle='rgba(120,120,120,.35)';ctx.lineWidth=px;ctx.beginPath();for(let x=u;x<M.gw;x+=u){ctx.moveTo(x,0);ctx.lineTo(x,M.gh)}for(let y=u;y<M.gh;y+=u){ctx.moveTo(0,y);ctx.lineTo(M.gw,y)}ctx.stroke();ctx.restore()}
+/* paths: roads, rivers, walls */
+function mpPtsOf(p){if(p._sm&&p._n===p.pts.length)return p._sm;const q=p.pts.length>2&&p.t!=='wall'?mpChaikin(p.pts,2,false):p.pts;p._sm=q;p._n=p.pts.length;return q}
+function mpDrawPaths(ctx,M,st,k,hits){
+ const loc=mpSize(M.size).cls==='local',px=1/k,sel=MPS.sel,all=M.paths;
+ const style=(p)=>{const t=p.t,w=p.w||1;
+  if(t==='road')return loc?{c:st.dark?[150,130,90]:[176,140,92],edge:st.dark?[20,18,14]:[84,60,36],w:w,ew:w+.7,dash:null}:{c:st.dark?[226,196,140]:[104,70,38],edge:st.dark?[10,10,10]:[236,224,190],w:Math.max(w,1.1/(k||1)*1.8),ew:0,dash:null,solid:1};
+  if(t==='street')return{c:st.dark?[140,124,92]:[190,160,112],edge:st.dark?[20,18,14]:[96,70,44],w:w,ew:w+.55};
+  if(t==='lane')return{c:st.dark?[130,114,86]:[200,172,124],edge:st.dark?[20,18,14]:[110,84,56],w:w,ew:w+.45};
+  if(t==='trail')return{c:st.dark?[210,180,120]:[110,78,46],w:Math.max(.7,w)/1,ew:0,dash:[3,2.2],solid:1};
+  if(t==='river')return{c:mpMix(st.river,[255,255,255],.0),edge:st.riverLine||[60,110,150],w:w,ew:w+.5};
+  if(t==='rail')return{c:st.dark?[200,200,210]:[50,46,44],w:Math.max(.5,w*.55),ew:0,dash:null,solid:1,rail:1};
+  if(t==='sea')return{c:st.dark?[150,220,230]:[60,86,120],w:.7,ew:0,dash:[1.6,2.4],solid:1};
+  return{c:[90,90,90],w:1,ew:0}};
+ ctx.lineCap='round';ctx.lineJoin='round';
+ // draw order: rivers, roads under walls
+ const order=['river','sea','trail','lane','street','road','rail','wall'];
+ for(const ty of order)for(const p of all){if(p.t!==ty)continue;
+  if(p.t==='wall'){mpDrawWall(ctx,p,st,k);continue}
+  const s=style(p),pts=mpPtsOf(p);if(pts.length<2)continue;
+  const ww=s.solid?Math.max(s.w,(s.minpx||1.7)*px):s.w;
+  // bridges: parts of roads over water
+  ctx.beginPath();mpPathOf(ctx,pts,false);
+  if(s.ew){ctx.setLineDash([]);ctx.strokeStyle=mpRGBA(s.edge,.92);ctx.lineWidth=Math.max(s.ew,2.2*px);ctx.stroke()}
+  if(s.solid&&!s.rail&&p.t==='road'&&!loc){ctx.setLineDash([]);ctx.strokeStyle=mpRGBA(s.edge,.55);ctx.lineWidth=ww+1.8*px;ctx.stroke()}
+  ctx.setLineDash(s.dash?s.dash.map(d=>d*Math.max(1,k>2?1:1.4)*px*(loc?3:3.2)):[]);
+  ctx.strokeStyle=mpRGBA(s.c,1);ctx.lineWidth=Math.max(ww,1.3*px);ctx.beginPath();mpPathOf(ctx,pts,false);ctx.stroke();ctx.setLineDash([]);
+  if(s.rail){ctx.strokeStyle=mpRGBA(s.c,.9);ctx.lineWidth=Math.max(.5,w1(p))*px*3;ctx.setLineDash([.0001,4*px]);ctx.beginPath();mpPathOf(ctx,pts,false);ctx.stroke();ctx.setLineDash([])}
+  if(p.t==='road'||p.t==='street'){mpDrawBridges(ctx,M,pts,s,px,loc)}}
+ function w1(p){return p.w||1}
+ if(MPS.sel&&MPS.sel.k==='path'){const p=all.find(a=>a.id===MPS.sel.id);if(p){ctx.strokeStyle='rgba(255,220,100,.9)';ctx.lineWidth=3*px;ctx.setLineDash([4*px,3*px]);ctx.beginPath();mpPathOf(ctx,mpPtsOf(p),p.closed);ctx.stroke();ctx.setLineDash([])}}}
+function mpDrawBridges(ctx,M,pts,s,px,loc){const{gw,gh,h,sea}=M;let run=null;const out=[];
+ mpAlong(pts,.8,(x,y,tx,ty)=>{const i=Math.max(0,Math.min(gw-1,x|0)),j=Math.max(0,Math.min(gh-1,y|0)),w=h[j*gw+i]<sea;if(w){if(!run)run={x0:x,y0:y,x1:x,y1:y,tx,ty};run.x1=x;run.y1=y}else if(run){out.push(run);run=null}});if(run)out.push(run);
+ for(const r of out){const L=Math.hypot(r.x1-r.x0,r.y1-r.y0);if(L<1.2)continue;const nx=-r.ty,ny=r.tx,hw=Math.max(.9,(s.w||1)*.7)+.5*px*2;ctx.save();ctx.strokeStyle='rgba(60,40,24,.95)';ctx.lineWidth=px*1.6;
+  for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(r.x0+nx*hw*sd,r.y0+ny*hw*sd);ctx.lineTo(r.x1+nx*hw*sd,r.y1+ny*hw*sd);ctx.stroke()}
+  ctx.strokeStyle='rgba(206,176,126,.95)';ctx.lineWidth=hw*2-px*2;ctx.beginPath();ctx.moveTo(r.x0,r.y0);ctx.lineTo(r.x1,r.y1);ctx.stroke();ctx.restore()}}
+function mpDrawWall(ctx,p,st,k){const px=1/k,pts=p.pts;if(pts.length<2)return;const w=p.w||1.7;
+ ctx.beginPath();mpPathOf(ctx,pts,p.closed);ctx.strokeStyle=st.dark?'rgba(6,10,16,.95)':'rgba(46,34,24,.96)';ctx.lineWidth=w+.9;ctx.stroke();
+ ctx.strokeStyle=st.dark?'rgba(150,170,190,.95)':st.mono?'rgba(250,248,244,1)':'rgba(190,178,158,.98)';ctx.lineWidth=w-.15;ctx.stroke();
+ for(const t of p.towers||[]){ctx.beginPath();ctx.arc(t[0],t[1],t[2]*.9,0,6.283);ctx.fillStyle=st.dark?'rgba(120,140,160,1)':st.mono?'rgba(250,248,244,1)':'rgba(176,162,140,1)';ctx.fill();ctx.strokeStyle='rgba(40,30,22,.95)';ctx.lineWidth=Math.max(.5,1.2*px);ctx.stroke()}
+ for(const g of p.gates||[]){ctx.save();ctx.translate(g[0],g[1]);ctx.rotate(g[2]);ctx.fillStyle=st.dark?'rgba(30,40,54,1)':'rgba(120,92,60,1)';ctx.fillRect(-2.4,-w*.9,4.8,w*1.8);ctx.restore()}}
+function mpDrawBuildings(ctx,M,st,k){
+ const B=M.bld;if(!B||!B.length)return;const sx=k*MPS.dpr,v=MPS.v,cw=MPS.cw,ch=MPS.ch,a=mpS2W(-20,-20),b=mpS2W(cw+20,ch+20),px=1/k;
+ const roof=(kd,tn)=>{if(st.mono)return[250,248,244];if(st.dark)return kd===2?[70,90,110]:kd===3?[84,104,126]:[40+tn*22,56+tn*20,74+tn*18];
+  if(st===MP_STY.watercolour)return kd===2?[200,184,206]:kd===5?[216,196,150]:[232-tn*26,168-tn*18,142-tn*14];
+  if(st===MP_STY.parchment)return kd===2?[186,170,176]:kd===3?[170,160,150]:kd===5?[196,170,120]:[206-tn*30,148-tn*26,110-tn*22];
+  if(kd===2)return[150,130,170];if(kd===3)return[126,128,138];if(kd===5)return[188,150,92];if(kd===8)return[158,130,90];if(kd===9)return[142,108,72];if(kd===10)return[120,86,56];
+  const r=tn;return r<.55?[196-tn*40,86+tn*20,60+tn*10]:r<.85?[112+tn*30,104,100]:[196,160,96]};
+ const edge=st.dark?'rgba(140,200,210,.55)':st.mono?'rgba(26,24,22,.95)':'rgba(48,32,22,.7)';
+ // shadows
+ if(!st.mono&&k>1.4){ctx.fillStyle=st.dark?'rgba(0,0,0,.5)':'rgba(40,24,10,.28)';
+  for(const o of B){const x=o[0],y=o[1];if(x<a[0]||x>b[0]||y<a[1]||y>b[1]||o[5]>8)continue;const c=Math.cos(o[4]),s=Math.sin(o[4]);ctx.setTransform(c*sx,s*sx,-s*sx,c*sx,(x+.5)*sx+(MPS.cw/2-v.x*k-0)*MPS.dpr*0+((cw/2-v.x*k)*MPS.dpr),(y+.6)*sx+((ch/2-v.y*k)*MPS.dpr));ctx.fillRect(-o[2]/2,-o[3]/2,o[2],o[3])}}
+ for(const o of B){const x=o[0],y=o[1];if(x<a[0]-4||x>b[0]+4||y<a[1]-4||y>b[1]+4)continue;const kd=o[5],c=Math.cos(o[4]),s=Math.sin(o[4]),w=o[2],d=o[3],col=roof(kd,o[6]);
+  ctx.setTransform(c*sx,s*sx,-s*sx,c*sx,x*sx+(cw/2-v.x*k)*MPS.dpr,y*sx+(ch/2-v.y*k)*MPS.dpr);
+  if(kd===11){ctx.beginPath();ctx.arc(0,0,w/2,0,6.283);ctx.fillStyle=st.dark?'rgba(30,70,100,1)':'rgba(110,160,190,1)';ctx.fill();ctx.lineWidth=.35;ctx.strokeStyle=edge;ctx.stroke();continue}
+  if(kd===10){ctx.beginPath();ctx.ellipse(0,0,w/2,d/2,0,0,6.283);ctx.fillStyle=mpRGBA(col,1);ctx.fill();ctx.lineWidth=.3;ctx.strokeStyle=edge;ctx.stroke();continue}
+  ctx.fillStyle=mpRGBA(col,1);ctx.fillRect(-w/2,-d/2,w,d);
+  if(!st.mono&&kd!==9){ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(-w/2,-d/2,w,d/2)}
+  ctx.lineWidth=kd===9?.2:.3;ctx.strokeStyle=edge;ctx.strokeRect(-w/2,-d/2,w,d);
+  if(kd===0||kd===1||kd===4||kd===5){ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(w/2,0);ctx.lineWidth=.22;ctx.stroke()}
+  if(kd===2){ctx.beginPath();ctx.moveTo(0,-d/2+1);ctx.lineTo(0,d/2-1);ctx.moveTo(-w/3,-d/6);ctx.lineTo(w/3,-d/6);ctx.lineWidth=.45;ctx.stroke()}
+  if(kd===3){ctx.strokeRect(-w/2+1.6,-d/2+1.6,w-3.2,d-3.2)}
+  if(kd===7){ctx.beginPath();ctx.arc(0,0,w/2*.95,0,6.283);ctx.fillStyle=mpRGBA(col,1);ctx.fill();ctx.stroke()}}
+ ctx.setTransform(MPS.dpr,0,0,MPS.dpr,0,0);ctx.setTransform(sx,0,0,sx,(cw/2-v.x*k)*MPS.dpr,(ch/2-v.y*k)*MPS.dpr)}
+/* ===== Maps, part 4: labels, pins, tools, mouse and touch ===== */
+const MP_RANK={capital:0,city:1,town:2,village:3,poi:3};
+const MP_COLS=['#e0674e','#4e9be0','#6cc067','#e0b84e','#a76ce0','#e07fb0','#4ec9c0','#c98a52','#8c9be0','#a3c24e'];
+function mpWaterLab(st){return st.dark?[150,214,236]:st.mono?st.lab:[56,92,128]}
+function mpSamples(x,y,a,w,fs){const n=Math.max(1,Math.ceil(w/(fs*.75))),out=[],c=Math.cos(a),sn=Math.sin(a);for(let i=0;i<n;i++){const t=n===1?0:(i/(n-1)-.5)*(w-fs*.5);out.push([x+c*t,y+sn*t,fs*.52])}return out}
+function mpSampHit(S,out){for(const a of out)for(const b of S){const d=a[2]+b[2];if((a[0]-b[0])**2+(a[1]-b[1])**2<d*d)return true}return false}
+function mpDrawRegionNames(ctx,M,st,ox,oy,k,placed){
+ if(!M.rl)return;ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ for(const c of M.rl){const r=M.regions.find(a=>a.id===c.id);if(!r||r.lab===0||!r.n)continue;
+  let fs=Math.min(Math.sqrt(c.a)*.085,c.w*.05)*k;fs=Math.max(0,Math.min(fs,40));if(fs<10)continue;
+  const x=ox+c.x*k,y=oy+c.y*k;ctx.save();ctx.translate(x,y);ctx.rotate(c.ang||0);
+  ctx.font=`700 ${fs}px ${st.font}`;ctx.letterSpacing=(fs*.24)+'px';const t=r.n.toUpperCase(),col=mpHex(r.c&&r.c.length===7?r.c:'#888888'),
+   tc=st.dark?mpMix(col,[255,255,255],.55):mpMix(col,[30,20,10],.5);
+  ctx.lineWidth=Math.max(2,fs*.2);ctx.strokeStyle=mpRGBA(st.labHalo,.55);ctx.strokeText(t,0,0);ctx.fillStyle=mpRGBA(tc,.88);ctx.fillText(t,0,0);const w0=ctx.measureText(t).width;ctx.restore();(placed.s=placed.s||[]).push(...mpSamples(x,y,c.ang||0,w0,fs))}
+ ctx.restore()}
+const MP_LRANK={town:0,note:0,sea:1,land:2,mount:3,lake:4,river:5};
+function mpDrawLabels(ctx,M,st,ox,oy,k,placed,hits,live){
+ const sel=MPS.sel,z=k/MPS.kfit,loc=mpSize(M.size).cls==='local';placed.s=placed.s||[];
+ const list=M.labels.slice().sort((a,b)=>(a.a?1:0)-(b.a?1:0)||(MP_LRANK[a.k]||0)-(MP_LRANK[b.k]||0)||b.sz-a.sz);
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ for(const l of list){const fs=l.sz*k*((l.k==='sea'||l.k==='land')?.6:l.k==='lake'?.8:1),minF=l.k==='river'||l.k==='note'?6.5:8;if(fs<minF||fs>170)continue;
+  if(l.a&&!loc&&((l.k==='mount'||l.k==='lake')&&z<1.2||l.k==='river'&&z<1.7))continue;
+  const x=ox+l.x*k,y=oy+l.y*k;if(x<-300||y<-300||x>MPS.cw+300||y>MPS.ch+300)continue;
+  const up=l.k==='sea'||l.k==='land'||l.k==='lake',it=l.k==='sea'||l.k==='lake'||l.k==='river'||l.k==='mount',isSel=sel&&sel.k==='label'&&sel.id===l.id;
+  ctx.save();ctx.font=`${it?'italic ':''}${l.k==='town'?700:l.k==='sea'?500:600} ${fs}px ${st.font}`;ctx.letterSpacing=((l.sp||0)*fs)+'px';
+  const t=up?String(l.t).toUpperCase():String(l.t),w=ctx.measureText(t).width,sm=mpSamples(x,y,l.rot||0,w,fs);
+  if(l.a&&!isSel&&mpSampHit(placed.s,sm)){ctx.restore();continue}
+  ctx.translate(x,y);ctx.rotate(l.rot||0);const col=(l.k==='sea'||l.k==='lake'||l.k==='river')?mpWaterLab(st):st.lab;
+  ctx.lineWidth=Math.max(2,fs*.2);ctx.strokeStyle=mpRGBA(st.labHalo,st.dark?.8:.85);ctx.strokeText(t,0,0);ctx.fillStyle=mpRGBA(col,1);ctx.fillText(t,0,0);
+  if(isSel){ctx.strokeStyle='rgba(255,210,90,.95)';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.strokeRect(-w/2-6,-fs*.62,w+12,fs*1.24);ctx.setLineDash([])}
+  ctx.restore();placed.s.push(...sm);
+  if(w<fs*7&&!(l.rot&&Math.abs(l.rot)>.35)){placed.push([x-w/2,y-fs*.55,w,fs*1.1])}
+  if(live)hits.push({k:'label',id:l.id,x,y,w:w+12,h:fs*1.3,rot:l.rot||0})}
+ ctx.restore()}
+function mpPinVisible(p,M,z,cls){if(!p.a||cls==='local')return true;const r=MP_RANK[p.t]==null?3:MP_RANK[p.t];return r<=1||(r<=2&&z>=1.05)||z>=(cls==='region'?1.05:1.8)}
+function mpPinPx(p,z){return 13*(p.sz||1)*Math.min(1.5,Math.max(.8,Math.pow(Math.max(.2,z),.22)))}
+function mpDrawPins(ctx,M,st,ox,oy,k,placed,hits,live){
+ const z=k/MPS.kfit,cls=mpSize(M.size).cls,list=M.pins.filter(p=>mpPinVisible(p,M,z,cls)).sort((a,b)=>(MP_RANK[a.t]==null?3:MP_RANK[a.t])-(MP_RANK[b.t]==null?3:MP_RANK[b.t]));
+ const sel=MPS.sel,hov=MPS.hover;ctx.save();ctx.textAlign='center';ctx.lineJoin='round';
+ const bg=st.pinBg,fg=st.pinFg;
+ for(const p of list){const x=ox+p.x*k,y=oy+p.y*k;if(x<-40||y<-40||x>MPS.cw+40||y>MPS.ch+40)continue;
+  const r=mpPinPx(p,z),isSel=sel&&sel.k==='pin'&&sel.id===p.id,isHov=hov&&hov.k==='pin'&&hov.id===p.id,cap=p.t==='capital';
+  const fill=p.c?mpHex(p.c):bg,ink=p.c?[255,255,255]:fg;
+  ctx.save();ctx.shadowColor=st.dark?'rgba(0,0,0,.6)':'rgba(40,24,10,.45)';ctx.shadowBlur=5;ctx.shadowOffsetY=2;
+  ctx.beginPath();ctx.arc(x,y,r*(isHov?1.1:1),0,6.283);ctx.fillStyle=mpRGBA(fill,.97);ctx.fill();ctx.restore();
+  ctx.lineWidth=cap?2.2:1.5;ctx.strokeStyle=isSel?'rgba(255,214,96,1)':mpRGBA(p.c?mpMix(fill,[0,0,0],.45):fg,.95);ctx.stroke();
+  if(cap||isSel){ctx.beginPath();ctx.arc(x,y,r+3,0,6.283);ctx.lineWidth=isSel?2.2:1.2;ctx.strokeStyle=isSel?'rgba(255,214,96,.9)':mpRGBA(st.dark?[238,204,128]:fg,.7);ctx.stroke()}
+  const ic=mpIconPath(p.k)||mpIconPath('map-location-dot');
+  if(ic){const sc=r*1.18/512;ctx.save();ctx.translate(x-ic.w*sc/2,y-256*sc);ctx.scale(sc,sc);ctx.fillStyle=mpRGBA(ink,1);ctx.fill(ic.p);ctx.restore()}
+  if(p.e||p.m){ctx.beginPath();ctx.arc(x+r*.72,y-r*.72,Math.max(3,r*.27),0,6.283);ctx.fillStyle=p.m?'#4e9be0':'#e0b84e';ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.stroke()}
+  let nameBox=null;
+  if(p.n&&p.lab!==0&&(!p.a||cls==='local'||z>=1.05||(MP_RANK[p.t]||3)<=1)){
+   const fs=Math.max(10.5,Math.min(21,r*(p.t==='capital'?1.15:1.02)));ctx.font=`${p.t==='capital'||p.t==='city'?700:600} ${fs}px ${st.font}`;ctx.letterSpacing='0px';
+   const w=ctx.measureText(p.n).width,bx=x-w/2-2,by=y+r+2,rect=[bx,by,w+4,fs*1.15];
+   let hit=false;for(const q of placed){if(rect[0]<q[0]+q[2]&&rect[0]+rect[2]>q[0]&&rect[1]<q[1]+q[3]&&rect[1]+rect[3]>q[1]){hit=true;break}}
+   if(!hit&&placed.s)for(const q of placed.s){if(q[0]+q[2]>rect[0]&&q[0]-q[2]<rect[0]+rect[2]&&q[1]+q[2]>rect[1]&&q[1]-q[2]<rect[1]+rect[3]){hit=true;break}}
+   if(!hit||isSel||isHov){ctx.textBaseline='top';ctx.lineWidth=Math.max(2.4,fs*.24);ctx.strokeStyle=mpRGBA(st.labHalo,.9);ctx.strokeText(p.n,x,y+r+2);ctx.fillStyle=mpRGBA(st.lab,1);ctx.fillText(p.n,x,y+r+2);placed.push(rect);nameBox=rect}}
+  placed.push([x-r,y-r,r*2,r*2]);
+  if(live)hits.push({k:'pin',id:p.id,x,y,r:r+4})}
+ ctx.restore()}
+function mpDrawTool(ctx,M,st,ox,oy,k){
+ const m=MPS.mouse,t=MPS.tool,px=1;
+ if(MPS.drawing&&MPS.drawing.pts.length){const d=MPS.drawing,pts=d.pts.map(p=>[ox+p[0]*k,oy+p[1]*k]);if(m&&MPS.edit)pts.push([m.sx,m.sy]);
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='rgba(255,220,100,.95)';ctx.lineWidth=3;ctx.setLineDash([7,5]);ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);
+  d.pts.forEach(p=>{ctx.beginPath();ctx.arc(ox+p[0]*k,oy+p[1]*k,4,0,6.283);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='rgba(60,40,10,.9)';ctx.lineWidth=1.5;ctx.stroke()});ctx.restore()}
+ if(!m||!MPS.edit||(MPS.drag&&MPS.drag.pan)||MPS.busy)return;
+ if(t==='region'||t==='terrain'||t==='sculpt'){const rc=mpBrushR(M)*k;ctx.save();ctx.beginPath();ctx.arc(m.sx,m.sy,rc,0,6.283);
+  const reg=t==='region'&&M.regions.find(r=>r.id===MPS.reg),col=reg?reg.c:(t==='terrain'?(MPS.bio>0&&MP_BIO[MPS.bio]?MP_BIO[MPS.bio][3]:'#ffffff'):'#ffffff');
+  ctx.fillStyle=mpRGBA(mpHex(col),.2);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=mpRGBA(mpHex(col),.95);ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(m.sx,m.sy,rc+1.5,0,6.283);ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,.4)';ctx.stroke();ctx.restore()}
+ else if(t==='pin'){const ic=mpIconPath(MPS.icon);ctx.save();ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(m.sx,m.sy,13*MPS.ps,0,6.283);ctx.fillStyle=mpRGBA(st.pinBg,1);ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=mpRGBA(st.pinFg,1);ctx.stroke();
+  if(ic){const sc=13*MPS.ps*1.18/512;ctx.translate(m.sx-ic.w*sc/2,m.sy-256*sc);ctx.scale(sc,sc);ctx.fillStyle=mpRGBA(st.pinFg,1);ctx.fill(ic.p)}ctx.restore()}}
+function mpBrushR(M){return Math.max(2,MPS.br*M.gw/220)}
+/* ----- undo ----- */
+function mpSnap(kinds){const M=MPS.M;if(!M)return;kinds=kinds||{};
+ const s={meta:JSON.stringify({pins:M.meta.pins,labels:M.meta.labels,regions:M.meta.regions}),paths:JSON.stringify(M.paths),kinds};
+ if(kinds.h)s.h=M.h.slice();if(kinds.bio)s.bio=M.bio.slice();if(kinds.reg)s.reg=M.reg.slice();
+ MPS.undo.push(s);if(MPS.undo.length>20)MPS.undo.shift();MPS.redo=[];mpUndoBtns()}
+function mpRestore(s){const M=MPS.M,k=s.kinds||{};
+ const d=JSON.parse(s.meta);M.meta.pins=d.pins;M.meta.labels=d.labels;M.meta.regions=d.regions;M.pins=d.pins;M.labels=d.labels;M.regions=d.regions;M.paths=JSON.parse(s.paths);
+ if(s.h)M.h.set(s.h);if(s.bio)M.bio.set(s.bio);if(s.reg)M.reg.set(s.reg);
+ if(k.h||k.bio){mpDeriveTerrain(M,true);mpBake(M,M.meta.style,M.meta.season);M.ver++;M.tile=null}
+ mpRegBuild(M);if(MPS.sel&&!mpFindSel())MPS.sel=null;mpTouch(true);mpPanels();mpDirty();mpScheduleTile()}
+function mpUndo(){const M=MPS.M;if(!M||!MPS.undo.length)return;const s=MPS.undo.pop(),k=s.kinds||{};
+ const cur={meta:JSON.stringify({pins:M.meta.pins,labels:M.meta.labels,regions:M.meta.regions}),paths:JSON.stringify(M.paths),kinds:k};if(k.h)cur.h=M.h.slice();if(k.bio)cur.bio=M.bio.slice();if(k.reg)cur.reg=M.reg.slice();
+ MPS.redo.push(cur);mpRestore(s);mpUndoBtns()}
+function mpRedo(){const M=MPS.M;if(!M||!MPS.redo.length)return;const s=MPS.redo.pop(),k=s.kinds||{};
+ const cur={meta:JSON.stringify({pins:M.meta.pins,labels:M.meta.labels,regions:M.meta.regions}),paths:JSON.stringify(M.paths),kinds:k};if(k.h)cur.h=M.h.slice();if(k.bio)cur.bio=M.bio.slice();if(k.reg)cur.reg=M.reg.slice();
+ MPS.undo.push(cur);mpRestore(s);mpUndoBtns()}
+function mpUndoBtns(){const u=$('#mpundo'),r=$('#mpredo');if(u)u.disabled=!MPS.undo.length;if(r)r.disabled=!MPS.redo.length}
+function mpFindSel(){const M=MPS.M,s=MPS.sel;if(!M||!s)return null;
+ if(s.k==='pin')return M.pins.find(p=>p.id===s.id);if(s.k==='label')return M.labels.find(p=>p.id===s.id);if(s.k==='region')return M.regions.find(p=>p.id===s.id);if(s.k==='path')return M.paths.find(p=>p.id===s.id);return null}
+/* ----- region growing (the "infect" tool) ----- */
+function mpGrow(M,rid,cx,cy,rc,mode,over,water){
+ const{gw,gh,h,sea,reg}=M,nz=MPS.nz||(MPS.nz=mpNoise('grow'));
+ const R=Math.ceil(rc*1.5)+3,x0=Math.max(0,Math.floor(cx-R)),y0=Math.max(0,Math.floor(cy-R)),x1=Math.min(gw,Math.ceil(cx+R)),y1=Math.min(gh,Math.ceil(cy+R));
+ let bb=[x0,y0,x1,y1];
+ if(mode<0){for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){const k=j*gw+i;if(reg[k]!==rid)continue;const d=Math.hypot(i+.5-cx,j+.5-cy);if(d<=rc*(1+.2*nz(i*.07,j*.07)))reg[k]=0}return bb}
+ // look for the nearest existing patch so the border can reach out to the click
+ let sx=null,sy=null,sd=1e9;const S2=Math.ceil(rc*3.4),a0=Math.max(0,Math.floor(cx-S2)),b0=Math.max(0,Math.floor(cy-S2)),a1=Math.min(gw,Math.ceil(cx+S2)),b1=Math.min(gh,Math.ceil(cy+S2)),st=Math.max(1,Math.floor(rc/10));
+ for(let j=b0;j<b1;j+=st)for(let i=a0;i<a1;i+=st){if(reg[j*gw+i]!==rid)continue;const d=Math.hypot(i-cx,j-cy);if(d<sd){sd=d;sx=i;sy=j}}
+ const cap=sx!=null&&sd>rc*.85;if(cap){bb=[Math.min(x0,sx-R),Math.min(y0,sy-R),Math.max(x1,sx+R),Math.max(y1,sy+R)].map((v,i)=>i<2?Math.max(0,Math.floor(v)):Math.ceil(v));bb[2]=Math.min(gw,bb[2]);bb[3]=Math.min(gh,bb[3])}
+ const X0=bb[0],Y0=bb[1],X1=bb[2],Y1=bb[3],hw=rc*.5;
+ for(let j=Y0;j<Y1;j++)for(let i=X0;i<X1;i++){const px=i+.5,py=j+.5;let ok=Math.hypot(px-cx,py-cy)<=rc*(1+.28*nz(i*.07,j*.07));
+  if(!ok&&cap){const dx=cx-sx,dy=cy-sy,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px-sx)*dx+(py-sy)*dy)/L)),d=Math.hypot(px-(sx+dx*t),py-(sy+dy*t));ok=d<=hw*(1+.35*nz(i*.11,j*.11))}
+  if(!ok)continue;const k=j*gw+i;if(!water&&h[k]<sea)continue;if(reg[k]&&reg[k]!==rid&&!over)continue;reg[k]=rid}
+ return bb}
+function mpGrowSmooth(M,rid,bb,over,water){const{gw,gh,h,sea,reg}=M,[x0,y0,x1,y1]=bb,w=x1-x0,hh=y1-y0,cp=new Uint8Array(w*hh);
+ for(let j=0;j<hh;j++)for(let i=0;i<w;i++)cp[j*w+i]=reg[(y0+j)*gw+x0+i];
+ for(let j=1;j<hh-1;j++)for(let i=1;i<w-1;i++){let c=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if((dx||dy)&&cp[(j+dy)*w+i+dx]===rid)c++;
+  const k=(y0+j)*gw+x0+i,cur=cp[j*w+i];
+  if(cur===rid&&c<=2)reg[k]=0;else if(cur!==rid&&c>=6&&(water||h[k]>=sea)&&(!cur||over))reg[k]=rid}}
+function mpRegLive(bb){const M=MPS.M;mpRegPaint(M,bb[0],bb[1],bb[2],bb[3]);mpDirty();clearTimeout(MPS.rgT);MPS.rgT=setTimeout(()=>{mpDeriveRegions(M);mpRegPaths(M);mpDirty()},110)}
+function mpNewRegion(name){const M=MPS.M;let id=1;const used=new Set(M.regions.map(r=>r.id));while(used.has(id)&&id<250)id++;if(id>=250){toast('That is the most regions a map can hold.');return null}
+ const r={id,n:name||'Region '+id,c:MP_COLS[(id-1)%MP_COLS.length],lab:1};M.regions.push(r);MPS.reg=id;return r}
+/* ----- terrain brushes ----- */
+function mpStroke(M,fn,x,y){ // call fn along the path from the last point
+ const d=MPS.drag,rc=mpBrushR(M),sp=Math.max(1,rc*.3);let bb=null;
+ const dab=(a,b)=>{const q=fn(a,b);if(q)bb=bb?[Math.min(bb[0],q[0]),Math.min(bb[1],q[1]),Math.max(bb[2],q[2]),Math.max(bb[3],q[3])]:q};
+ if(!d.last){dab(x,y);d.last=[x,y];return bb}
+ const dx=x-d.last[0],dy=y-d.last[1],L=Math.hypot(dx,dy);if(L<sp*.6)return null;const n=Math.max(1,Math.round(L/sp));
+ for(let i=1;i<=n;i++)dab(d.last[0]+dx*i/n,d.last[1]+dy*i/n);d.last=[x,y];return bb}
+function mpSculpt(M,mode,cx,cy,rc,s,h0){
+ const{gw,gh,h,sea}=M,nz=MPS.nz2||(MPS.nz2=mpNoise('sculpt')),R=Math.ceil(rc)+1,x0=Math.max(0,Math.floor(cx-R)),y0=Math.max(0,Math.floor(cy-R)),x1=Math.min(gw,Math.ceil(cx+R)),y1=Math.min(gh,Math.ceil(cy+R)),w=x1-x0,hh=y1-y0;
+ let tmp=null;if(mode==='smooth'){tmp=new Float32Array(w*hh);for(let j=0;j<hh;j++)for(let i=0;i<w;i++){let a=0,c=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const xx=x0+i+dx,yy=y0+j+dy;if(xx<0||yy<0||xx>=gw||yy>=gh)continue;a+=h[yy*gw+xx];c++}tmp[j*w+i]=a/c}}
+ for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){const d=Math.hypot(i+.5-cx,j+.5-cy)/rc;if(d>=1)continue;const k=j*gw+i,f=1-d*d,wgt=f*f,v=h[k];let nv=v;
+  switch(mode){
+   case'raise':nv=v+wgt*s*.022;break;case'lower':nv=v-wgt*s*.022;break;
+   case'smooth':nv=v+(tmp[(j-y0)*w+i-x0]-v)*Math.min(1,wgt*s*1.3);break;
+   case'flatten':nv=v+(h0-v)*Math.min(1,wgt*s*.5);break;
+   case'mountains':{const rg=1-Math.abs(nz(i*.09,j*.09));nv=v+wgt*s*(.018+.05*rg*rg);break}
+   case'hills':{const n=.5+.5*nz(i*.07,j*.07);nv=v+wgt*s*.016*(.4+n);if(nv>sea+.3&&nv>v)nv=Math.max(v,sea+.3);break}
+   case'lake':if(d<.92)nv=v+(Math.min(v,sea-.05)-v)*Math.min(1,wgt*s*1.8);break;
+   case'sea':nv=v+(Math.min(v,sea-.2)-v)*Math.min(1,wgt*s*1.6);break;
+   case'land':if(v<sea+.08)nv=v+(sea+.07+.03*nz(i*.1,j*.1)-v)*Math.min(1,wgt*s*1.6);break;
+   case'volcano':{const dd=Math.min(1,d),cone=sea+.62*Math.pow(1-dd,1.45)-(dd<.16?.2*(1-dd/.16):0);if(cone>v)nv=v+(cone-v)*(dd<.9?1:(1-dd)/.1);break}}
+  h[k]=Math.max(0,Math.min(1,nv))}
+ return[x0,y0,x1,y1]}
+function mpPaintBio(M,cx,cy,rc,id){const{gw,gh,h,sea,bio}=M,nz=MPS.nz||(MPS.nz=mpNoise('grow')),R=Math.ceil(rc*1.3)+1,x0=Math.max(0,Math.floor(cx-R)),y0=Math.max(0,Math.floor(cy-R)),x1=Math.min(gw,Math.ceil(cx+R)),y1=Math.min(gh,Math.ceil(cy+R));
+ for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){if(Math.hypot(i+.5-cx,j+.5-cy)>rc*(1+.18*nz(i*.09,j*.09)))continue;bio[j*gw+i]=id}
+ return[x0,y0,x1,y1]}
+function mpTerrainLive(M,bb){mpUpdateRect(M,bb[0],bb[1],bb[2],bb[3]);M.tdirty=true;mpDirty();clearTimeout(MPS.tfT)}
+function mpTerrainDone(){const M=MPS.M;if(!M||!M.tdirty)return;clearTimeout(MPS.tfT);MPS.tfT=setTimeout(()=>{if(MPS.drag)return;mpBusy('Refreshing the map…');setTimeout(()=>{try{mpDeriveTerrain(M,true);mpBake(M,M.meta.style,M.meta.season);M.ver++;M.tile=null;M.tdirty=false}catch(e){console.error(e)}mpBusy('');mpDirty();mpScheduleTile()},30)},420)}
+function mpTerrainAction(M,x,y,first){
+ const t=MPS.tool,rc=mpBrushR(M),d=MPS.drag;
+ if(t==='sculpt'){if(MPS.sc==='volcano'){if(!first)return;const bb=mpSculpt(M,'volcano',x,y,rc*1.6,1,0);mpTerrainLive(M,bb);return}
+  if(MPS.sc==='flatten'&&d.h0==null)d.h0=M.h[Math.min(M.gh-1,y|0)*M.gw+Math.min(M.gw-1,x|0)];
+  const bb=mpStroke(M,(a,b)=>mpSculpt(M,MPS.sc,a,b,rc,MPS.str,d.h0),x,y);if(bb)mpTerrainLive(M,bb)}
+ else if(t==='terrain'){const b=MPS.bio;
+  if(typeof b==='string'&&b!=='auto'){const mode={ocean:'sea',lake:'lake',land:'land'}[b];const bb=mpStroke(M,(a,c)=>mpSculpt(M,mode,a,c,rc,Math.max(.7,MPS.str),0),x,y);if(bb)mpTerrainLive(M,bb)}
+  else{const id=b==='auto'?0:b;const bb=mpStroke(M,(a,c)=>mpPaintBio(M,a,c,rc,id),x,y);if(bb)mpTerrainLive(M,bb)}}}
+/* ----- hit testing ----- */
+function mpHit(sx,sy){const hs=MPS.hits;
+ for(let i=hs.length-1;i>=0;i--){const q=hs[i];
+  if(q.k==='pin'){if(Math.hypot(sx-q.x,sy-q.y)<=q.r)return q}
+  else{const dx=sx-q.x,dy=sy-q.y,c=Math.cos(-q.rot),s=Math.sin(-q.rot),lx=dx*c-dy*s,ly=dx*s+dy*c;if(Math.abs(lx)<=q.w/2&&Math.abs(ly)<=q.h/2)return q}}
+ // paths
+ const M=MPS.M,w=mpS2W(sx,sy),tol=7/MPS.v.k;let best=null,bd=tol;
+ for(const p of M.paths){const pts=p.pts;if(!pts||pts.length<2)continue;const n=p.closed?pts.length:pts.length-1;
+  for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%pts.length],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((w[0]-a[0])*dx+(w[1]-a[1])*dy)/L)),d=Math.hypot(w[0]-(a[0]+dx*t),w[1]-(a[1]+dy*t));if(d<bd){bd=d;best={k:'path',id:p.id}}}}
+ if(best)return best;
+ const i=Math.floor(w[0]),j=Math.floor(w[1]);if(i>=0&&j>=0&&i<M.gw&&j<M.gh){const r=M.reg[j*M.gw+i];if(r)return{k:'region',id:r}}
+ return null}
+function mpCanvasPt(e){const r=$('#mpc').getBoundingClientRect();return{sx:e.clientX-r.left,sy:e.clientY-r.top}}
+/* ----- pointer handling ----- */
+function mpDown(e){const M=MPS.M;if(!M||MPS.busy)return;const cv=$('#mpc');cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);
+ const q=mpCanvasPt(e);MPS.ptrs=MPS.ptrs||new Map();MPS.ptrs.set(e.pointerId,q);
+ if(MPS.ptrs.size===2){MPS.drag={pinch:1,d0:0,k0:MPS.v.k};const a=[...MPS.ptrs.values()];MPS.drag.d0=Math.hypot(a[0].sx-a[1].sx,a[0].sy-a[1].sy);return}
+ const w=mpS2W(q.sx,q.sy),t=MPS.tool,edit=MPS.edit,pan=e.button===1||e.button===2&&t!=='region'&&t!=='path'||MPS.space;
+ MPS.mouse={...q,wx:w[0],wy:w[1]};
+ if(pan||!edit||t==='hand'){const hit=!pan&&mpHit(q.sx,q.sy);
+  if(hit&&edit&&(hit.k==='pin'||hit.k==='label')&&e.button===0){mpSnap();const o=hit.k==='pin'?M.pins.find(p=>p.id===hit.id):M.labels.find(p=>p.id===hit.id);MPS.drag={move:o,kind:hit.k,ox:o.x-w[0],oy:o.y-w[1],sx:q.sx,sy:q.sy,moved:false,hit};return}
+  MPS.drag={pan:1,sx:q.sx,sy:q.sy,vx:MPS.v.x,vy:MPS.v.y,moved:false,hit,btn:e.button};$('#mpc').classList.add('grab');return}
+ if(e.button===2&&t==='path'){if(MPS.drawing){MPS.drawing.pts.pop();if(!MPS.drawing.pts.length)MPS.drawing=null;mpDirty()}return}
+ if(t==='pin'){mpSnap();const p={id:mpId(),x:w[0],y:w[1],t:'poi',k:MPS.icon,n:'New place',sz:MPS.ps,lab:1};M.pins.push(p);MPS.sel={k:'pin',id:p.id};mpTouch(false);mpPanels(true);mpDirty();return}
+ if(t==='label'){mpSnap();const sz=MPS.lsz*M.gw/512*(MPS.lt==='land'||MPS.lt==='sea'?2.6:1),l={id:mpId(),x:w[0],y:w[1],t:MPS.lt==='town'?'New town':MPS.lt==='sea'?'New Sea':MPS.lt==='lake'?'New Lake':MPS.lt==='mount'?'New Mountains':MPS.lt==='river'?'New River':'New label',sz:Math.round(sz*10)/10,rot:0,k:MPS.lt,sp:MPS.lt==='land'||MPS.lt==='sea'||MPS.lt==='lake'?.3:.1};M.labels.push(l);MPS.sel={k:'label',id:l.id};mpTouch(false);mpPanels(true);mpDirty();return}
+ if(t==='erase'){const hit=mpHit(q.sx,q.sy);if(hit&&hit.k!=='region'){mpSnap();mpDelete(hit)}return}
+ if(t==='path'){const d=MPS.drawing||(MPS.drawing={t:MPS.pt,pts:[]});const last=d.pts[d.pts.length-1];if(last&&Math.hypot(last[0]-w[0],last[1]-w[1])*MPS.v.k<3)return;d.pts.push([w[0],w[1]]);mpDirty();return}
+ if(t==='region'){let r=M.regions.find(a=>a.id===MPS.reg);if(!r){r=M.regions[0]||mpNewRegion();MPS.reg=r.id;mpPanels(true)}
+  mpSnap({reg:1});const sh=e.button===2||e.altKey?-1:1;MPS.drag={region:1,mode:sh,over:!e.shiftKey,bb:null,last:null};mpRegionAct(e,w);return}
+ if(t==='terrain'||t==='sculpt'){mpSnap({h:1,bio:1});MPS.drag={terr:1,last:null,h0:null};mpTerrainAction(M,w[0],w[1],true);return}}
+function mpRegionAct(e,w){const M=MPS.M,d=MPS.drag,rc=mpBrushR(M),r=M.regions.find(a=>a.id===MPS.reg);if(!r)return;
+ const bb=mpStroke(M,(a,b)=>mpGrow(M,r.id,a,b,rc,d.mode,d.over,!!r.cw),w[0],w[1]);
+ if(bb){d.bb=d.bb?[Math.min(d.bb[0],bb[0]),Math.min(d.bb[1],bb[1]),Math.max(d.bb[2],bb[2]),Math.max(d.bb[3],bb[3])]:bb;mpRegLive(bb)}}
+function mpMove(e){const M=MPS.M;if(!M)return;const q=mpCanvasPt(e),w=mpS2W(q.sx,q.sy);MPS.mouse={...q,wx:w[0],wy:w[1]};
+ if(MPS.ptrs&&MPS.ptrs.has(e.pointerId))MPS.ptrs.set(e.pointerId,q);const d=MPS.drag;
+ if(d&&d.pinch&&MPS.ptrs.size>=2){const a=[...MPS.ptrs.values()],dd=Math.hypot(a[0].sx-a[1].sx,a[0].sy-a[1].sy),k=Math.max(MPS.kfit*.3,Math.min(60,d.k0*dd/Math.max(1,d.d0))),cx=(a[0].sx+a[1].sx)/2,cy=(a[0].sy+a[1].sy)/2,ww=mpS2W(cx,cy);MPS.v.k=k;MPS.v.x=ww[0]-(cx-MPS.cw/2)/k;MPS.v.y=ww[1]-(cy-MPS.ch/2)/k;mpDirty();return}
+ if(d){
+  if(d.pan){const dx=q.sx-d.sx,dy=q.sy-d.sy;if(!d.moved&&Math.hypot(dx,dy)>4)d.moved=true;if(d.moved){MPS.v.x=d.vx-dx/MPS.v.k;MPS.v.y=d.vy-dy/MPS.v.k;mpDirty()}return}
+  if(d.move){if(!d.moved&&Math.hypot(q.sx-d.sx,q.sy-d.sy)>3)d.moved=true;if(d.moved){d.move.x=Math.max(0,Math.min(M.gw,w[0]+d.ox));d.move.y=Math.max(0,Math.min(M.gh,w[1]+d.oy));mpDirty()}return}
+  if(d.region){mpRegionAct(e,w);return}
+  if(d.terr){mpTerrainAction(M,w[0],w[1],false);return}}
+ // hover
+ const hit=(MPS.tool==='hand'||!MPS.edit||MPS.tool==='erase')?mpHit(q.sx,q.sy):null,h=MPS.hover;
+ if((hit&&(!h||h.id!==hit.id||h.k!==hit.k))||(!hit&&h)){MPS.hover=hit;mpTip(hit,e)}else if(hit)mpTip(hit,e);
+ $('#mpc').style.cursor=hit?(MPS.edit&&MPS.tool==='hand'&&hit.k!=='region'&&hit.k!=='path'?'move':'pointer'):(MPS.edit&&MPS.tool!=='hand'?(MPS.tool==='erase'?'not-allowed':'crosshair'):'');
+ if(MPS.tool==='path'&&MPS.drawing||MPS.edit&&MPS.tool!=='hand')mpDirty();else if(hit!==h)mpDirty()}
+function mpUp(e){const M=MPS.M;if(!M)return;if(MPS.ptrs)MPS.ptrs.delete(e.pointerId);const d=MPS.drag;$('#mpc').classList.remove('grab');
+ if(d&&d.pinch){if(MPS.ptrs.size<2)MPS.drag=null;mpScheduleTile();mpSaveView();return}
+ MPS.drag=null;if(!d)return;
+ if(d.pan){if(!d.moved&&d.btn!==2){const hit=d.hit||null;mpSelect(hit)}mpScheduleTile();mpSaveView();return}
+ if(d.move){if(d.moved){mpTouch(false);mpPanels(true)}else{MPS.undo.pop();mpUndoBtns();mpSelect(d.hit)}mpDirty();return}
+ if(d.region){if(d.bb){const bb=d.bb.slice();const r=M.regions.find(a=>a.id===MPS.reg);if(r){mpGrowSmooth(M,r.id,[Math.max(0,bb[0]-2),Math.max(0,bb[1]-2),Math.min(M.gw,bb[2]+2),Math.min(M.gh,bb[3]+2)],d.over,!!r.cw)}
+   clearTimeout(MPS.rgT);mpRegPaint(M,bb[0],bb[1],bb[2],bb[3]);mpDeriveRegions(M);mpRegPaths(M);mpTouch(true);mpDirty()}return}
+ if(d.terr){mpTouch(true);mpTerrainDone();return}}
+function mpSelect(hit){const sel=hit?{k:hit.k,id:hit.id}:null;MPS.sel=sel;mpPanels(true);mpDirty()}
+function mpDelete(hit){const M=MPS.M;if(!hit)return;
+ if(hit.k==='pin'){const i=M.pins.findIndex(p=>p.id===hit.id);if(i>=0)M.pins.splice(i,1)}
+ else if(hit.k==='label'){const i=M.labels.findIndex(p=>p.id===hit.id);if(i>=0)M.labels.splice(i,1)}
+ else if(hit.k==='path'){const i=M.paths.findIndex(p=>p.id===hit.id);if(i>=0)M.paths.splice(i,1);mpTouch(true)}
+ if(MPS.sel&&MPS.sel.id===hit.id)MPS.sel=null;mpTouch(false);mpHoverClear();mpPanels(true);mpDirty()}
+function mpHoverClear(){MPS.hover=null;const t=$('#mptip');if(t)t.classList.remove('on')}
+function mpFinishPath(){const d=MPS.drawing,M=MPS.M;if(!d)return;MPS.drawing=null;if(d.pts.length<2){mpDirty();return}
+ mpSnap();const T=d.t,W={road:1.1,street:.9,lane:.55,trail:.6,river:1.2,wall:1.7,rail:1,sea:.7}[T]||1,sc=mpSize(M.size).cls==='local'?1:Math.max(.5,M.gw/520);
+ const p={id:mpId(),t:T,pts:d.pts.map(a=>[Math.round(a[0]*100)/100,Math.round(a[1]*100)/100]),w:Math.round(W*(T==='wall'||T==='river'?1:sc)*100)/100};if(T==='wall'&&MPS.closed)p.closed=true;
+ M.paths.push(p);MPS.sel={k:'path',id:p.id};mpTouch(true);mpPanels(true);mpDirty()}
+function mpWheel(e){if(!MPS.M)return;e.preventDefault();const q=mpCanvasPt(e),f=Math.exp(-e.deltaY*(e.ctrlKey?.012:.0016));mpZoom(f,q.sx,q.sy)}
+function mpDbl(e){if(MPS.tool==='path'&&MPS.drawing&&MPS.edit){MPS.drawing.pts.pop();mpFinishPath()}}
+function mpTip(hit,e){const t=$('#mptip');if(!t)return;if(!hit||MPS.drag){t.classList.remove('on');return}
+ const M=MPS.M;let it=null,sub='';
+ if(hit.k==='pin'){it=M.pins.find(p=>p.id===hit.id);if(it){sub=(MP_ICONS.find(a=>a[0]===it.k)||[0,''])[1];if(it.e&&get(it.e))sub+=(sub?' · ':'')+'Codex: '+get(it.e).name}}
+ else if(hit.k==='label'){it=M.labels.find(p=>p.id===hit.id);if(it)sub='Label'}
+ else if(hit.k==='region'){it=M.regions.find(p=>p.id===hit.id);if(it){sub='Region';if(it.e&&get(it.e))sub+=' · Codex: '+get(it.e).name}}
+ else if(hit.k==='path'){it=M.paths.find(p=>p.id===hit.id);if(it)sub=(MP_PATHS.find(a=>a[0]===it.t)||[0,'Path'])[1]}
+ if(!it){t.classList.remove('on');return}
+ const nm=it.n||it.t||(MP_PATHS.find(a=>a[0]===it.t)||[0,'Path'])[1];
+ const note=hit.k==='pin'||hit.k==='region'?(it.note||''):'';
+ t.innerHTML=`<b>${esc(nm)}</b>${sub?`<span>${esc(sub)}</span>`:''}${note?`<p>${esc(note.length>140?note.slice(0,138)+'…':note)}</p>`:''}`;
+ const r=$('#maps').getBoundingClientRect();let x=e.clientX-r.left+16,y=e.clientY-r.top+16;t.classList.add('on');const w=t.offsetWidth,hh=t.offsetHeight;if(x+w>r.width-10)x=e.clientX-r.left-w-12;if(y+hh>r.height-10)y=e.clientY-r.top-hh-12;t.style.left=Math.max(6,x)+'px';t.style.top=Math.max(6,y)+'px'}
+/* ===== Maps, part 5: panels, the new-map dialog, saving pictures, startup ===== */
+const mpI=k=>{const i=ICONS[k];return i?`<svg class="mi" viewBox="0 0 ${i[0]} 512" aria-hidden="true"><path d="${i[1]}"/></svg>`:''};
+const mpU=d=>`<svg class="mu" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const MP_TOOLS=[
+ ['hand','Select and move','V',mpU('<path d="M6 3l12 7-5.5 1.8L10.5 18z"/>')],
+ ['pin','Pins and icons','P',mpU('<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/>')],
+ ['label','Names and labels','L',mpU('<path d="M5 7V5h14v2M12 5v14M9 19h6"/>')],
+ ['region','Regions: click beside one to grow its border','R',mpU('<path d="M5 10c0-3.4 4-5.6 8-4.6s6.4 3.4 5.4 7.4-3.4 6.8-8.4 6.2S5 13.6 5 10z" stroke-dasharray="3 2.4"/><path d="M12 9v6M9 12h6"/>')],
+ ['terrain','Terrain and biomes: desert, rainforest, ocean…','B',mpU('<path d="M4 20c3 .2 4.4-1 4.4-3 0-1.6 1.2-3 3-3l8.2-9 2 2-8.6 8.4c-1.6 1.6-1.4 3-2.8 4.4C8.6 21 6 21.2 4 20z"/>')],
+ ['sculpt','Sculpt land: raise, lower, mountains, lakes','S',mpU('<path d="M2.5 19.5l6.2-11 4 6.4 3-4.4 5.8 9z"/>')],
+ ['path','Roads, rivers, walls and routes','W',mpU('<path d="M5 19c0-6 14-3 14-10"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="9" r="1.6"/>')],
+ ['erase','Erase pins, labels and paths','E',mpU('<path d="M4.5 15.5l8.6-9.6 6.4 5.6-5.2 6H8z"/><path d="M12 17.5h8"/>')]];
+const MP_SCULPT=[['raise','Raise'],['lower','Lower'],['smooth','Smooth'],['flatten','Flatten'],['mountains','Mountains'],['hills','Hills'],['lake','Lake'],['sea','Sea'],['land','Dry land'],['volcano','Volcano']];
+const MP_WATERB=[['ocean','Ocean',[18,66,128]],['lake','Lake',[60,160,196]],['land','Dry land',[140,170,90]],['auto','Natural',[120,120,120]]];
+const MP_HINTS={hand:'Drag to move the map · scroll to zoom · click a pin to select it, drag it to move it',pin:'Click the map to drop a pin · pick an icon on the left',label:'Click the map to add a name · change the text on the right',region:'Click or drag just outside a region to grow its border · right-click or Alt to shrink · hold Shift to leave neighbours alone',terrain:'Paint a biome onto the land · Ocean and Lake sink the land under the brush',sculpt:'Drag to shape the land · use [ and ] to change the brush size',path:'Click to lay points · double-click or Enter to finish · right-click undoes a point · Esc cancels',erase:'Click a pin, label or path to remove it'};
+const mpEnt=id=>{try{return id?get(id):null}catch(e){return null}};
+function mpToolbar(){const el=$('#mptools');el.innerHTML=MP_TOOLS.map(t=>`<button type="button" data-tl="${t[0]}" class="${MPS.tool===t[0]?'on':''}" title="${esc(t[1])} (${t[2]})" aria-label="${esc(t[1])}">${t[3]}</button>`).join('');el.style.display=MPS.edit&&MPS.M?'':'none'}
+function mpSetTool(t){if(MPS.drawing&&t!=='path')MPS.drawing=null;MPS.tool=t;MPS.hover=null;mpPanels(true);mpDirty()}
+function mpPanels(force){
+ const has=!!MPS.M,maps=mpMaps(),pl=!!S.player;if(pl)MPS.edit=false;
+ const sel=$('#mpsel');sel.innerHTML=maps.map(m=>`<option value="${m.id}"${m.id===MPS.id?' selected':''}>${esc(m.name)}</option>`).join('')||'<option>No maps yet</option>';sel.disabled=!maps.length;
+ $('#mpmode').style.display=pl?'none':'';$('#mpmode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='1')===MPS.edit));
+ $('#mpback').style.display=MPS.trail&&MPS.trail.length?'':'none';
+ ['mpundo','mpredo','mplay','mppng'].forEach(i=>$('#'+i).style.display=has?'':'none');$('#mpundo').style.display=$('#mpredo').style.display=has&&MPS.edit?'':'none';
+ $('#mpempty').style.display=has||MPS.busy||maps.length?'none':'flex';$('#mpzoom').style.display=has?'':'none';$('#mpside').style.display=has?'':'none';
+ mpToolbar();mpUndoBtns();$('#mpopt').style.display=has&&MPS.edit&&MPS.tool!=='hand'?'':'none';if(has&&MPS.edit)$('#mpopt').innerHTML=mpOptHtml();
+ $('#mphint').textContent=has&&MPS.edit?MP_HINTS[MPS.tool]||'':has?'Drag to move · scroll to zoom · click a pin, a name or a region to read about it':'';
+ $('#mphint').style.display=has?'':'none';
+ if(has)$('#mpside').innerHTML=mpSideHtml();mpLayersSync()}
+/* ----- tool options ----- */
+function mpBrushHtml(lab){return`<label class="mpf"><span>${lab||'Brush size'}</span><input type="range" min="2" max="60" value="${MPS.br}" data-bs="br"></label>`}
+function mpOptHtml(){const M=MPS.M,t=MPS.tool;let h='';
+ if(t==='pin'){h=`<h4>Pin icon</h4><div class="mpig">${MP_ICONS.filter(a=>ICONS[a[0]]).map(a=>`<button type="button" data-ic="${a[0]}" class="${MPS.icon===a[0]?'on':''}" title="${esc(a[1])}">${mpI(a[0])}</button>`).join('')}</div>
+  <label class="mpf"><span>Size</span><input type="range" min="60" max="180" value="${Math.round(MPS.ps*100)}" data-bs="ps"></label>`}
+ else if(t==='label'){h=`<h4>What are you naming?</h4><div class="mpch">${MP_LABELK.map(a=>`<button type="button" data-lt="${a[0]}" class="${MPS.lt===a[0]?'on':''}">${a[1]}</button>`).join('')}</div>
+  <label class="mpf"><span>Size</span><input type="range" min="3" max="30" value="${MPS.lsz}" data-bs="lsz"></label>`}
+ else if(t==='region'){const rs=M.regions;h=`<h4>Regions</h4><div class="mprl">${rs.map(r=>`<button type="button" data-rg="${r.id}" class="${MPS.reg===r.id?'on':''}"><i style="background:${r.c}"></i>${esc(r.n||'Region')}</button>`).join('')||'<p class="mpmut">No regions yet. Add one, then click the map beside a town to spread its border.</p>'}</div>
+  <button type="button" class="mpb wide" data-act="newreg">＋ New region</button>${mpBrushHtml('Brush size (how far the border reaches)')}
+  <p class="mpmut">Click just outside the region and a patch of border bridges out to where you clicked. Drag to paint a bigger area.</p>`}
+ else if(t==='terrain'){const groups={};MP_BIO.forEach((b,i)=>{if(b)(groups[b[2]]=groups[b[2]]||[]).push([i,b])});
+  h=`<h4>Convert the land</h4><div class="mpsw">${MP_WATERB.map(a=>`<button type="button" data-bio="${a[0]}" class="${MPS.bio===a[0]?'on':''}"><i style="background:rgb(${a[2]})"></i>${a[1]}</button>`).join('')}</div>`+
+  Object.entries(groups).map(([g,l])=>`<h4>${g}</h4><div class="mpsw">${l.map(([i,b])=>`<button type="button" data-bio="${i}" class="${MPS.bio===i?'on':''}"><i style="background:${b[3]}"></i>${b[1]}</button>`).join('')}</div>`).join('')+mpBrushHtml()}
+ else if(t==='sculpt'){h=`<h4>Shape</h4><div class="mpch">${MP_SCULPT.map(a=>`<button type="button" data-sc="${a[0]}" class="${MPS.sc===a[0]?'on':''}">${a[1]}</button>`).join('')}</div>${mpBrushHtml()}<label class="mpf"><span>Strength</span><input type="range" min="10" max="100" value="${Math.round(MPS.str*100)}" data-bs="str"></label>`}
+ else if(t==='path'){h=`<h4>Kind of path</h4><div class="mpch">${MP_PATHS.map(a=>`<button type="button" data-pt="${a[0]}" class="${MPS.pt===a[0]?'on':''}">${a[1]}</button>`).join('')}</div>${MPS.pt==='wall'?`<label class="mpck"><input type="checkbox" data-bs="closed"${MPS.closed?' checked':''}> Close the wall into a ring</label>`:''}<button type="button" class="mpb wide" data-act="finpath">Finish this path</button>`}
+ else if(t==='erase'){h=`<h4>Eraser</h4><p class="mpmut">Click a pin, a label or a road or river to remove it. To clear land back to its natural look, use Terrain and pick “Natural”. To take land out of a region, use Regions and right-click.</p>`}
+ return h}
+/* ----- inspector ----- */
+function mpSwatches(cur,field){return`<div class="mpcol">${['',...MP_COLS].map(c=>`<button type="button" data-f="${field}" data-v="${c}" class="${(cur||'')===c?'on':''}" style="${c?'background:'+c:''}" title="${c||'Default'}">${c?'':'∅'}</button>`).join('')}</div>`}
+function mpLinkHtml(o,kind){const en=mpEnt(o.e),ed=MPS.edit;let h='<h4>Linked entry</h4>';
+ if(o.e){h+=en?`<div class="mplk"><i style="background:${T[en.type].c}"></i><div><b>${esc(en.name||'Untitled')}</b><small>${T[en.type].l}</small></div></div><div class="mprow"><button type="button" class="mpb" data-act="openE">Open in Codex</button>${ed?'<button type="button" class="mpb" data-act="unlinkE">Unlink</button>':''}</div>`:`<p class="mpmut">That entry no longer exists.</p>${ed?'<button type="button" class="mpb" data-act="unlinkE">Unlink</button>':''}`}
+ else if(ed)h+=`<div class="mprow"><button type="button" class="mpb" data-act="linkE">Link to an entry…</button><button type="button" class="mpb" data-act="newE">Create entry</button></div>`;else h+='<p class="mpmut">Nothing linked.</p>';
+ if(kind==='pin'){h+='<h4>Linked map</h4>';const lm=o.m&&mpMaps().find(m=>m.id===o.m);
+  if(lm)h+=`<div class="mplk"><i style="background:#4e9be0"></i><div><b>${esc(lm.name)}</b><small>${mpSize(lm.size).n}</small></div></div><div class="mprow"><button type="button" class="mpb" data-act="goM">Open this map</button>${ed?'<button type="button" class="mpb" data-act="unlinkM">Unlink</button>':''}</div>`;
+  else if(ed){const others=mpMaps().filter(m=>m.id!==MPS.id);h+=`<div class="mprow">${others.length?`<select data-act="linkM"><option value="">Link to a map…</option>${others.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select>`:''}<button type="button" class="mpb" data-act="newM">Draw a map of this place</button></div>`;}
+  else h+='<p class="mpmut">None.</p>'}
+ return h}
+function mpSideHtml(){const M=MPS.M,ed=MPS.edit,s=MPS.sel,o=mpFindSel();
+ if(s&&o){
+  if(s.k==='pin')return mpPinSide(o,ed);if(s.k==='label')return mpLabelSide(o,ed);if(s.k==='region')return mpRegionSide(o,ed);if(s.k==='path')return mpPathSide(o,ed)}
+ return mpMapSide(M,ed)}
+function mpPinSide(p,ed){const ic=MP_ICONS.find(a=>a[0]===p.k);
+ if(!ed)return`<div class="mpp"><div class="mph"><span class="mpbadge">${mpI(p.k)}</span><div><h3>${esc(p.n||'Unnamed place')}</h3><small>${esc(ic?ic[1]:'Place')}</small></div></div>${p.note?`<p class="mpnote">${esc(p.note).replace(/\n/g,'<br>')}</p>`:''}${mpLinkHtml(p,'pin')}<button type="button" class="mpb wide" data-act="desel">Back to the map</button></div>`;
+ return`<div class="mpp"><div class="mph"><span class="mpbadge">${mpI(p.k)}</span><div><h3>Pin</h3><small>${esc(ic?ic[1]:'Place')}</small></div></div>
+ <label class="mpf"><span>Name</span><input type="text" data-f="n" value="${esc(p.n||'')}" placeholder="Name this place"></label>
+ <label class="mpf"><span>Kind</span><select data-f="t">${[['capital','Capital'],['city','City'],['town','Town'],['village','Village'],['poi','Point of interest']].map(a=>`<option value="${a[0]}"${p.t===a[0]?' selected':''}>${a[1]}</option>`).join('')}</select></label>
+ <label class="mpf"><span>Icon</span><div class="mpig sm">${MP_ICONS.filter(a=>ICONS[a[0]]).map(a=>`<button type="button" data-f="k" data-v="${a[0]}" class="${p.k===a[0]?'on':''}" title="${esc(a[1])}">${mpI(a[0])}</button>`).join('')}</div></label>
+ <label class="mpf"><span>Colour</span>${mpSwatches(p.c,'c')}</label>
+ <label class="mpf"><span>Size</span><input type="range" min="50" max="200" value="${Math.round((p.sz||1)*100)}" data-f="sz" data-sc="100"></label>
+ <label class="mpck"><input type="checkbox" data-f="lab" data-bool="1"${p.lab!==0?' checked':''}> Show its name on the map</label>
+ <label class="mpf"><span>Notes</span><textarea data-f="note" rows="4" placeholder="What is here? Hooks, rumours, who lives here…">${esc(p.note||'')}</textarea></label>
+ ${mpLinkHtml(p,'pin')}<button type="button" class="mpb wide danger" data-act="del">Delete pin</button></div>`}
+function mpLabelSide(l,ed){
+ if(!ed)return`<div class="mpp"><div class="mph"><h3>${esc(l.t)}</h3></div><button type="button" class="mpb wide" data-act="desel">Back to the map</button></div>`;
+ return`<div class="mpp"><div class="mph"><h3>Label</h3></div><label class="mpf"><span>Text</span><input type="text" data-f="t" value="${esc(l.t)}"></label>
+ <label class="mpf"><span>Kind</span><select data-f="k">${MP_LABELK.map(a=>`<option value="${a[0]}"${l.k===a[0]?' selected':''}>${a[1]}</option>`).join('')}</select></label>
+ <label class="mpf"><span>Size</span><input type="range" min="2" max="${Math.round(MPS.M.gw/6)}" step=".5" value="${l.sz}" data-f="sz" data-num="1"></label>
+ <label class="mpf"><span>Tilt</span><input type="range" min="-90" max="90" value="${Math.round((l.rot||0)*57.2958)}" data-f="rot" data-deg="1"></label>
+ <label class="mpf"><span>Letter spacing</span><input type="range" min="0" max="80" value="${Math.round((l.sp||0)*100)}" data-f="sp" data-sc="100"></label>
+ <button type="button" class="mpb wide danger" data-act="del">Delete label</button></div>`}
+function mpRegionSide(r,ed){const M=MPS.M;let cells=0;for(let i=0;i<M.reg.length;i++)if(M.reg[i]===r.id)cells++;const km=mpSize(M.size).km,area=cells*Math.pow(km/M.gw,2);
+ const info=`<small>${cells?`about ${area>=100?Math.round(area).toLocaleString():+area.toFixed(1)} sq km`:'No land yet'}</small>`;
+ if(!ed)return`<div class="mpp"><div class="mph"><i class="mpdot" style="background:${r.c}"></i><div><h3>${esc(r.n||'Region')}</h3>${info}</div></div>${r.note?`<p class="mpnote">${esc(r.note).replace(/\n/g,'<br>')}</p>`:''}${mpLinkHtml(r,'region')}<button type="button" class="mpb wide" data-act="desel">Back to the map</button></div>`;
+ return`<div class="mpp"><div class="mph"><i class="mpdot" style="background:${r.c}"></i><div><h3>Region</h3>${info}</div></div>
+ <label class="mpf"><span>Name</span><input type="text" data-f="n" value="${esc(r.n||'')}"></label>
+ <label class="mpf"><span>Colour</span><div class="mpcol">${MP_COLS.map(c=>`<button type="button" data-f="c" data-v="${c}" class="${r.c===c?'on':''}" style="background:${c}"></button>`).join('')}<input type="color" data-f="c" value="${r.c&&r.c.length===7?r.c:'#888888'}" title="Any colour"></div></label>
+ <label class="mpck"><input type="checkbox" data-f="lab" data-bool="1"${r.lab!==0?' checked':''}> Show its name on the map</label>
+ <label class="mpck"><input type="checkbox" data-f="cw" data-bool="1"${r.cw?' checked':''}> Allow it to cover water (sea realms)</label>
+ <div class="mprow"><button type="button" class="mpb" data-act="growreg">Grow its border</button></div>
+ <label class="mpf"><span>Turn the whole region into…</span><div class="mprow"><select id="mpconv">${MP_BIO.map((b,i)=>b?`<option value="${i}">${b[1]}</option>`:'').join('')}</select><button type="button" class="mpb" data-act="conv">Apply</button></div></label>
+ <label class="mpf"><span>Notes</span><textarea data-f="note" rows="4" placeholder="Rulers, borders, history…">${esc(r.note||'')}</textarea></label>
+ ${mpLinkHtml(r,'region')}<button type="button" class="mpb wide danger" data-act="del">Delete region</button></div>`}
+function mpPathSide(p,ed){const nm=(MP_PATHS.find(a=>a[0]===p.t)||[0,'Path'])[1];
+ if(!ed)return`<div class="mpp"><div class="mph"><h3>${nm}</h3></div><button type="button" class="mpb wide" data-act="desel">Back to the map</button></div>`;
+ return`<div class="mpp"><div class="mph"><h3>${nm}</h3></div><label class="mpf"><span>Kind</span><select data-f="t" data-blob="1">${MP_PATHS.map(a=>`<option value="${a[0]}"${p.t===a[0]?' selected':''}>${a[1]}</option>`).join('')}</select></label>
+ <label class="mpf"><span>Width</span><input type="range" min="2" max="60" value="${Math.round((p.w||1)*10)}" data-f="w" data-sc="10" data-blob="1"></label>
+ ${p.t==='wall'?`<label class="mpck"><input type="checkbox" data-f="closed" data-bool="1" data-blob="1"${p.closed?' checked':''}> Closed ring</label>`:''}
+ <button type="button" class="mpb wide danger" data-act="del">Delete path</button></div>`}
+function mpMapSide(M,ed){const m=M.meta,z=mpSize(m.size),regions=M.regions.length,pins=M.pins.length;
+ const chips=(L,cur,f)=>L.map(a=>`<button type="button" data-${f}="${a[0]}" class="${cur===a[0]?'on':''}" title="${esc(a[2]||'')}">${a[1]}</button>`).join('');
+ return`<div class="mpp"><div class="mph"><span class="mpbadge">${mpI(MP_SIZEICON[m.size]||'map')}</span><div><h3>${ed?'Map':esc(m.name)}</h3><small>${z.n} · about ${mpFmtLen(z.km)} across</small></div></div>
+ ${ed?`<label class="mpf"><span>Name</span><input type="text" id="mpname" value="${esc(m.name)}"></label>`:''}
+ <h4>Look</h4><div class="mpch">${chips(MP_STYLES,m.style||'parchment','st')}</div><p class="mpmut">${esc((MP_STYLES.find(a=>a[0]===(m.style||'parchment'))||[0,0,''])[2])}</p>
+ <h4>Season</h4><div class="mpch">${chips(MP_SEASONS,m.season||'summer','se')}</div>
+ ${ed?`<h4>On this map</h4><p class="mpmut">${pins} ${pins===1?'pin':'pins'}, ${M.labels.length} names, ${regions} ${regions===1?'region':'regions'}. Select any of them to edit.</p>`:`<p class="mpmut">${pins} ${pins===1?'place':'places'} marked${regions?`, ${regions} ${regions===1?'region':'regions'}`:''}. Hover a pin to peek, click to read.</p>`}
+ ${regions&&!ed?`<h4>Regions</h4><div class="mprl">${M.regions.map(r=>`<button type="button" data-pickreg="${r.id}"><i style="background:${r.c}"></i>${esc(r.n||'Region')}</button>`).join('')}</div>`:''}
+ ${pins&&!ed?`<h4>Places</h4><div class="mprl">${M.pins.filter(p=>p.n).sort((a,b)=>(MP_RANK[a.t]==null?3:MP_RANK[a.t])-(MP_RANK[b.t]==null?3:MP_RANK[b.t])).slice(0,24).map(p=>`<button type="button" data-pickpin="${p.id}">${mpI(p.k)}${esc(p.n)}</button>`).join('')}</div>`:''}
+ <h4>Map</h4><div class="mprow wrap"><button type="button" class="mpb" data-act="png">Save picture</button>${ed?'<button type="button" class="mpb" data-act="var">Make a variation…</button><button type="button" class="mpb" data-act="dup">Duplicate</button>':''}</div>
+ ${ed?'<button type="button" class="mpb wide danger" data-act="delmap">Delete this map…</button>':''}
+ <p class="mpmut small">Seed ${esc(String(m.seed))}</p></div>`}
+/* ----- inspector events ----- */
+function mpSideEvents(){const side=$('#mpside');
+ const apply=el=>{const o=mpFindSel();const f=el.dataset.f;if(!f||!o)return false;let v=el.type==='checkbox'?el.checked:el.dataset.v!=null?el.dataset.v:el.value;
+  if(el.dataset.bool)v=el.checked?1:0;else if(el.dataset.sc)v=(+v)/(+el.dataset.sc);else if(el.dataset.deg)v=(+v)/57.2958;else if(el.dataset.num)v=+v;
+  if(f==='c'&&v==='')delete o.c;else o[f]=v;
+  if(f==='lab'&&v===1)delete o.lab;
+  mpTouch(!!el.dataset.blob);if(f==='t'&&MPS.sel&&MPS.sel.k==='path'){mpPanels(true)}
+  if(f==='t'&&MPS.sel&&MPS.sel.k==='pin'){}
+  mpDirty();return true};
+ side.addEventListener('input',e=>{const el=e.target;
+  if(el.id==='mpname'){MPS.M.meta.name=el.value||'Untitled map';mpTouch(false);const op=$('#mpsel option:checked');if(op)op.textContent=MPS.M.meta.name;return}
+  if(el.dataset.f&&el.dataset.v==null&&el.type!=='checkbox'&&el.tagName!=='SELECT'){apply(el)}});
+ side.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.f&&(el.type==='checkbox'||el.tagName==='SELECT'||el.type==='color')){apply(el);if(MPS.sel&&MPS.sel.k==='pin'&&el.dataset.f==='t')mpDirty();return}
+  if(el.dataset.act==='linkM'&&el.value){const p=mpFindSel();if(p){p.m=el.value;mpTouch(false);mpPanels(true)}}});
+ side.addEventListener('click',e=>{const b=e.target.closest('button,[data-st],[data-se]');if(!b)return;const M=MPS.M,o=mpFindSel();
+  if(b.dataset.f&&b.dataset.v!=null&&o){apply(b);mpPanels(true);return}
+  if(b.dataset.st){M.meta.style=b.dataset.st;mpRebake();return}
+  if(b.dataset.se){M.meta.season=b.dataset.se;mpRebake();return}
+  if(b.dataset.pickreg){MPS.sel={k:'region',id:+b.dataset.pickreg};mpPanels(true);mpDirty();return}
+  if(b.dataset.pickpin){const p=M.pins.find(a=>a.id===b.dataset.pickpin);if(p){MPS.sel={k:'pin',id:p.id};MPS.v.x=p.x;MPS.v.y=p.y;if(MPS.v.k<MPS.kfit*2.2)MPS.v.k=MPS.kfit*2.2;mpPanels(true);mpDirty();mpScheduleTile();mpSaveView()}return}
+  const a=b.dataset.act;if(a)mpAct(a,o)})}
+function mpAct(a,o){const M=MPS.M;
+ if(a==='desel'){MPS.sel=null;mpPanels(true);mpDirty()}
+ else if(a==='del'&&o){mpSnap({reg:MPS.sel.k==='region'?1:0});
+  if(MPS.sel.k==='region'){for(let i=0;i<M.reg.length;i++)if(M.reg[i]===o.id)M.reg[i]=0;const j=M.regions.findIndex(r=>r.id===o.id);M.regions.splice(j,1);if(MPS.reg===o.id)MPS.reg=0;MPS.sel=null;mpRegBuild(M);mpTouch(true);mpPanels(true);mpDirty()}
+  else mpDelete(MPS.sel)}
+ else if(a==='linkE'&&o){openPal('entry',id=>{o.e=id;const en=mpEnt(id);if(en&&(!o.n||/^New place$|^Region \d+$/.test(o.n)))o.n=en.name;mpTouch(false);mpPanels(true);mpDirty()},'Which entry is this place?')}
+ else if(a==='newE'&&o){openPal('type',type=>{askText('New '+T[type].l.toLowerCase(),'Name…',o.n||'',v=>{const e=mk(type,v||o.n||'New '+T[type].l.toLowerCase());o.e=e.id;if(!o.n||/^New place$/.test(o.n))o.n=e.name;mpTouch(false);mpPanels(true);mpDirty();toast('Created “'+e.name+'” in your Codex and linked it.')})},'What kind of entry is it?')}
+ else if(a==='openE'&&o&&o.e){openEntry(o.e,{})}
+ else if(a==='unlinkE'&&o){delete o.e;mpTouch(false);mpPanels(true);mpDirty()}
+ else if(a==='unlinkM'&&o){delete o.m;mpTouch(false);mpPanels(true);mpDirty()}
+ else if(a==='goM'&&o&&o.m){mpGoMap(o.m)}
+ else if(a==='newM'&&o){mpNewOpen({name:o.n||'',linkFrom:{map:MPS.id,pin:o.id}})}
+ else if(a==='growreg'&&o){MPS.reg=o.id;MPS.tool='region';mpPanels(true);mpDirty()}
+ else if(a==='conv'&&o){const id=+$('#mpconv').value;mpSnap({bio:1});for(let i=0;i<M.reg.length;i++)if(M.reg[i]===o.id&&M.h[i]>=M.sea)M.bio[i]=id;M.tdirty=true;mpBusy('Painting the region…');setTimeout(()=>{mpDeriveTerrain(M,true);mpBake(M,M.meta.style,M.meta.season);M.ver++;M.tile=null;M.tdirty=false;mpBusy('');mpTouch(true);mpDirty();mpScheduleTile()},30)}
+ else if(a==='png')mpExport();
+ else if(a==='var'){const o2={...M.meta.opts};mpNewOpen({...o2,size:M.meta.size,seed:'',name:M.meta.name+' (variation)',style:M.meta.style,season:M.meta.season})}
+ else if(a==='dup')mpDuplicate();
+ else if(a==='delmap')mdl(`<h2>Delete “${esc(M.meta.name)}”?</h2><p>The map, its pins, regions and paths will be removed. Entries in your Codex stay exactly as they are. This cannot be undone.</p><div class="row" style="margin-top:14px"><button class="btn" data-mclose>Keep it</button><button class="btn pri" id="mpdelok">Delete map</button></div>`,ev=>{if(ev.target.id==='mpdelok'){mclose();mpDeleteMap(MPS.id)}})}
+async function mpRebake(){const M=MPS.M;mpBusy('Repainting…');await new Promise(r=>setTimeout(r,25));mpBake(M,M.meta.style||'parchment',M.meta.season||'summer');M.ver++;M.tile=null;mpBusy('');mpTouch(false);mpPanels(true);mpDirty();mpScheduleTile()}
+async function mpDeleteMap(id){const maps=mpMaps(),i=maps.findIndex(m=>m.id===id);if(i<0)return;maps.splice(i,1);try{await IDB.del('mp:'+id)}catch(e){}
+ for(const m of maps)for(const p of m.pins)if(p.m===id)delete p.m;const w=world();if(w.mapOn===id)w.mapOn=maps[0]?maps[0].id:null;save();MPS.M=null;MPS.id=null;MPS.sel=null;MPS.undo=[];MPS.redo=[];MPS.trail=[];
+ if(maps.length)await mpOpen(w.mapOn||maps[0].id);else{mpPanels(true);mpDirty()}}
+async function mpDuplicate(){const M=MPS.M;await mpPersistNow();const m=JSON.parse(JSON.stringify(M.meta));m.id='m'+mpId();m.name=M.meta.name+' (copy)';m.created=Date.now();try{const b=await IDB.get('mp:'+M.meta.id);if(b)await IDB.put('mp:'+m.id,b)}catch(e){}mpMaps().push(m);save();await mpOpen(m.id);toast('Duplicated. You are now in the copy.')}
+async function mpGoMap(id){if(!mpMaps().find(m=>m.id===id)){toast('That map has been deleted.');return}MPS.trail=MPS.trail||[];if(MPS.id)MPS.trail.push(MPS.id);await mpPersistNow();await mpOpen(id)}
+/* ----- map picture ----- */
+async function mpExport(){const M=MPS.M;if(!M)return;mpBusy('Painting a large picture…');await new Promise(r=>setTimeout(r,40));
+ try{const es=Math.max(1,Math.min(8,Math.floor(4096/M.gw*10)/10)),pad=56,W=Math.round(M.gw*es+pad*2),H=Math.round(M.gh*es+pad*2),cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d'),st=M.st;
+  ctx.fillStyle=st.dark?'#0a0e16':'rgb('+(st.paper||[233,216,176]).map(Math.round).join(',')+')';ctx.fillRect(0,0,W,H);
+  const tw=Math.ceil(M.gw*es),th=Math.ceil(M.gh*es),tc=document.createElement('canvas');tc.width=tw;tc.height=th;const tctx=tc.getContext('2d'),img=tctx.createImageData(tw,th);mpRaster(M,st,img,0,0,es,tw,th);tctx.putImageData(img,0,0);mpVec(tctx,M,st,es,0,0,M.gw,M.gh,0,0);
+  const saved={tile:M.tile,dpr:MPS.dpr,cw:MPS.cw,ch:MPS.ch,hits:MPS.hits,sel:MPS.sel,hover:MPS.hover};
+  M.tile={cv:tc,x0:0,y0:0,w:M.gw,h:M.gh,k:es,ver:M.ver};MPS.exporting=true;MPS.sel=null;MPS.hover=null;MPS.cw=W;MPS.ch=H;MPS.dpr=1;
+  const vv={x:M.gw/2,y:M.gh/2,k:es};const keepV=MPS.v;MPS.v=vv;
+  try{mpScene(ctx,W,H,vv,1,false)}finally{MPS.exporting=false;MPS.v=keepV;M.tile=saved.tile;MPS.cw=saved.cw;MPS.ch=saved.ch;MPS.dpr=saved.dpr;MPS.hits=saved.hits;MPS.sel=saved.sel;MPS.hover=saved.hover}
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));dl(blob,fname(M.meta.name)+'.png');toast('Saved '+W+' × '+H+' picture to your downloads.')}catch(e){console.error(e);toast('Could not make the picture.')}
+ mpBusy('');mpDirty()}
+/* ----- layers ----- */
+const MP_LAYERS=[['reg','Region colours and borders'],['pin','Pins'],['lab','Names'],['road','Roads, rivers and walls'],['bld','Buildings'],['comp','Compass'],['grid','Distance grid']];
+function mpLayersSync(){const el=$('#mplayers');el.innerHTML='<h4>Show on the map</h4>'+MP_LAYERS.map(a=>`<label class="mpck"><input type="checkbox" data-ly="${a[0]}"${MPS.ly[a[0]]?' checked':''}> ${a[1]}</label>`).join('')}
+/* ----- new map dialog ----- */
+function mpPreviewSoon(){clearTimeout(MPS.pvT);MPS.pvT=setTimeout(mpPreview,160)}
+function mpPreview(){const cv=$('#mpprev');if(!cv||!MPS.nw)return;const o=MPS.nw,z=mpSize(o.size),pw=Math.round(Math.min(200,z.gw*.55)),ph=Math.round(pw*z.gh/z.gw);
+ let h;try{h=mpTerrain({...o,seed:o.seed||'preview'},pw,ph)}catch(e){return}
+ cv.width=pw;cv.height=ph;const ctx=cv.getContext('2d'),img=ctx.createImageData(pw,ph),D=img.data,sea=.32;
+ for(let j=0;j<ph;j++)for(let i=0;i<pw;i++){const k=j*pw+i,v=h[k];let r,g,b;
+  if(v<sea){const t=Math.max(0,Math.min(1,(sea-v)/.3));r=70-t*50;g=150-t*80;b=190-t*50}
+  else{const e=v-sea,a=h[j*pw+Math.max(0,i-1)],c=h[Math.max(0,j-1)*pw+i],sh=((v-a)+(v-c))*(z.cls==='local'?6:9);let t=Math.min(1,e/.55);
+   if(e<.025){r=226;g=214;b=160}else if(t<.35){const u=t/.35;r=112+u*40;g=170-u*10;b=84+u*10}else if(t<.7){const u=(t-.35)/.35;r=152+u*20;g=160-u*50;b=94+u*0}else{const u=(t-.7)/.3;r=172+u*76;g=110+u*134;b=94+u*150}
+   const s=Math.max(-.35,Math.min(.35,sh));r+=s*160;g+=s*160;b+=s*160}
+  const o4=k*4;D[o4]=r;D[o4+1]=g;D[o4+2]=b;D[o4+3]=255}
+ ctx.putImageData(img,0,0);cv.style.aspectRatio=z.gw+'/'+z.gh}
+function mpNewOpen(pre){const base=mpDefaults(pre&&pre.size||(mpMaps().length?'region':'kingdom'));MPS.nw=Object.assign(base,pre||{});const z=mpSize(MPS.nw.size);if(!MPS.nw.seed)MPS.nw.seed=Math.random().toString(36).slice(2,8);
+ if(MPS.nw.size!==base.size){} $('#mpnewov').classList.add('on');mpNewRender();mpPreviewSoon()}
+function mpNewClose(){$('#mpnewov').classList.remove('on');MPS.nw=null}
+function mpNewRender(){const o=MPS.nw,z=mpSize(o.size),loc=z.cls==='local',ov=$('#mpnewov'),idx=MP_SIZES.findIndex(s=>s.id===o.size);
+ const sl=(k,l,v)=>`<label class="mpf"><span>${l}</span><input type="range" min="0" max="100" value="${Math.round((v==null?.5:v)*100)}" data-nw="${k}"></label>`;
+ ov.innerHTML=`<div class="mpdlg" role="dialog" aria-label="New map"><header><h2>Draw a new map</h2><button type="button" class="mpx" data-nwx aria-label="Close">✕</button></header>
+ <div class="mpdb"><div class="mpszl"><h4>How big is it?</h4>${MP_SIZES.map((s,i)=>`<button type="button" data-nwsz="${s.id}" class="mpsz ${s.id===o.size?'on':''}"><span class="mpbadge">${mpI(MP_SIZEICON[s.id])}</span><span><b>${s.n}</b><small>${esc(s.ds)}</small></span><em>${mpFmtLen(s.km)}</em><i class="mpdots">${MP_SIZES.map((_,j)=>`<u class="${j<=i?'f':''}"></u>`).join('')}</i></button>`).join('')}</div>
+ <div class="mpcfg"><div class="mppv"><canvas id="mpprev"></canvas><span class="mppvl">Preview of the land</span></div>
+  <div class="mpgrid"><label class="mpf"><span>Name (optional)</span><input type="text" data-nwt="name" value="${esc(o.name||'')}" placeholder="${loc?'Leave blank for a made-up name':'Leave blank for a made-up name'}"></label>
+  <label class="mpf"><span>Seed</span><div class="mprow"><input type="text" data-nwt="seed" value="${esc(o.seed)}"><button type="button" class="mpb" data-nwdice title="Roll a new random land">🎲</button></div></label>
+  ${loc?`<label class="mpf"><span>Setting</span><select data-nwt="kind">${MP_KINDS.map(a=>`<option value="${a[0]}"${o.kind===a[0]?' selected':''}>${a[1]}</option>`).join('')}</select></label>`:`<label class="mpf"><span>Shape of the land</span><select data-nwt="shape">${MP_SHAPES.map(a=>`<option value="${a[0]}"${o.shape===a[0]?' selected':''}>${a[1]}</option>`).join('')}</select></label>`}
+  <label class="mpf"><span>Climate</span><select data-nwt="climate">${MP_CLIMATES.map(a=>`<option value="${a[0]}"${o.climate===a[0]?' selected':''}>${a[1]}</option>`).join('')}</select></label>
+  <label class="mpf"><span>People and names</span><select data-nwt="culture">${Object.entries(MP_CULT).map(([k,v])=>`<option value="${k}"${o.culture===k?' selected':''}>${v.n}</option>`).join('')}</select></label>
+  ${sl('land',loc?'Dry land':'Land and sea',o.land)}${sl('mount',loc?'Hills':'Mountains',o.mount)}${sl('wet','Rainfall',o.wet)}${sl('river','Rivers',o.river)}</div>
+  <div class="mpck3"><label class="mpck"><input type="checkbox" data-nwc="towns"${o.towns!==false?' checked':''}> Place ${loc?'buildings and pins':'towns and pins'}</label>${loc?'':`<label class="mpck"><input type="checkbox" data-nwc="roads"${o.roads!==false?' checked':''}> Roads</label>`}${z.cls==='local'||z.id==='barony'?'':`<label class="mpck"><input type="checkbox" data-nwc="realms"${o.realms?' checked':''}> Draw kingdoms and borders</label>`}</div>
+  <h4>Look</h4><div class="mpch">${MP_STYLES.map(a=>`<button type="button" data-nwst="${a[0]}" class="${o.style===a[0]?'on':''}">${a[1]}</button>`).join('')}</div>
+  <h4>Season</h4><div class="mpch">${MP_SEASONS.map(a=>`<button type="button" data-nwse="${a[0]}" class="${o.season===a[0]?'on':''}">${a[1]}</button>`).join('')}</div></div></div>
+ <footer><button type="button" class="mpb" data-nwx>Cancel</button><button type="button" class="mpb" data-nwrand>Surprise me</button><button type="button" class="mpb pri" data-nwgo>Draw this map</button></footer></div>`}
+function mpNewEvents(){const ov=$('#mpnewov');
+ ov.addEventListener('click',e=>{const o=MPS.nw;if(!o)return;if(e.target===ov){mpNewClose();return}const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.nwx!=null){mpNewClose();return}
+  if(b.dataset.nwsz){const d=mpDefaults(b.dataset.nwsz);MPS.nw=Object.assign(d,{name:o.name,seed:o.seed,style:o.style,season:o.season,culture:o.culture,linkFrom:o.linkFrom});mpNewRender();mpPreviewSoon();return}
+  if(b.dataset.nwst){o.style=b.dataset.nwst;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.nwse){o.season=b.dataset.nwse;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.nwdice!=null){o.seed=Math.random().toString(36).slice(2,8);ov.querySelector('[data-nwt=seed]').value=o.seed;mpPreviewSoon();return}
+  if(b.dataset.nwrand!=null){const z=mpSize(o.size),d=mpDefaults(z.id),r=Math.random;Object.assign(o,{seed:Math.random().toString(36).slice(2,8),land:.25+r()*.6,mount:r(),wet:r(),river:.2+r()*.7,climate:MP_CLIMATES[(r()*MP_CLIMATES.length)|0][0],culture:Object.keys(MP_CULT)[(r()*Object.keys(MP_CULT).length)|0]});
+   if(z.cls==='local')o.kind=MP_KINDS[(r()*MP_KINDS.length)|0][0];else o.shape=MP_SHAPES[(r()*MP_SHAPES.length)|0][0];mpNewRender();mpPreviewSoon();return}
+  if(b.dataset.nwgo!=null){const o2={...o};mpNewClose();mpNewGo(o2)}});
+ ov.addEventListener('input',e=>{const o=MPS.nw,el=e.target;if(!o)return;
+  if(el.dataset.nw){o[el.dataset.nw]=(+el.value)/100;mpPreviewSoon()}
+  else if(el.dataset.nwt){o[el.dataset.nwt]=el.value;if(el.dataset.nwt==='seed'||el.dataset.nwt==='kind'||el.dataset.nwt==='shape'||el.dataset.nwt==='climate')mpPreviewSoon()}});
+ ov.addEventListener('change',e=>{const o=MPS.nw,el=e.target;if(!o)return;if(el.dataset.nwc)o[el.dataset.nwc]=el.checked;else if(el.dataset.nwt&&el.tagName==='SELECT'){o[el.dataset.nwt]=el.value;mpPreviewSoon()}})}
+async function mpNewGo(o){const from=o.linkFrom;delete o.linkFrom;if(!o.name)delete o.name;if(from&&MPS.id){MPS.trail=MPS.trail||[];MPS.trail.push(MPS.id);await mpPersistNow()}
+ await mpCreate(o);const nid=MPS.id;if(from&&nid){const src=mpMaps().find(m=>m.id===from.map),pin=src&&src.pins.find(p=>p.id===from.pin);if(pin){pin.m=nid;save()}}
+ if(MPS.M&&MPS.M.meta.name&&!o.name&&MPS.M.townName){}}
+/* ----- starting up ----- */
+function mpInit(){MPS.init=true;const cv=$('#mpc');
+ cv.addEventListener('pointerdown',mpDown);cv.addEventListener('pointermove',mpMove);cv.addEventListener('pointerup',mpUp);cv.addEventListener('pointercancel',mpUp);cv.addEventListener('wheel',mpWheel,{passive:false});cv.addEventListener('dblclick',mpDbl);cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('pointerleave',()=>{MPS.mouse=null;mpHoverClear();mpDirty()});
+ window.addEventListener('resize',()=>{if(S.view==='maps')mpResize()});
+ $('#mpsel').onchange=async e=>{if(e.target.value&&e.target.value!==MPS.id){MPS.trail=[];await mpPersistNow();mpOpen(e.target.value)}};
+ $('#mpnew').onclick=()=>mpNewOpen();$('#mpempty-go').onclick=()=>mpNewOpen();
+ document.querySelectorAll('#mpempty [data-quick]').forEach(b=>b.onclick=()=>{const d=mpDefaults(b.dataset.quick);d.seed=Math.random().toString(36).slice(2,8);mpCreate(d)});
+ $('#mpmode').onclick=e=>{const b=e.target.closest('button');if(!b||S.player)return;MPS.edit=b.dataset.m==='1';if(!MPS.edit){MPS.drawing=null;MPS.tool='hand'}mpPanels(true);mpDirty()};
+ $('#mpundo').onclick=mpUndo;$('#mpredo').onclick=mpRedo;$('#mppng').onclick=mpExport;
+ $('#mpback').onclick=async()=>{const id=MPS.trail&&MPS.trail.pop();if(id){await mpPersistNow();mpOpen(id)}};
+ $('#mplay').onclick=e=>{e.stopPropagation();$('#mplayers').classList.toggle('on')};
+ $('#mplayers').addEventListener('change',e=>{const k=e.target.dataset.ly;if(!k)return;MPS.ly[k]=e.target.checked?1:0;if(MPS.M){MPS.M.meta.ly={...MPS.ly};mpTouch(false)}mpDirty()});
+ $('#maps').addEventListener('pointerdown',e=>{if(!e.target.closest('#mplayers,#mplay'))$('#mplayers').classList.remove('on')});
+ $('#mpzoom').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z==='in')mpZoom(1.4);else if(b.dataset.z==='out')mpZoom(1/1.4);else{mpFit(true);mpDirty();mpScheduleTile();mpSaveView()}};
+ $('#mptools').onclick=e=>{const b=e.target.closest('button');if(b)mpSetTool(b.dataset.tl)};
+ $('#mpopt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const M=MPS.M;
+  if(b.dataset.ic){MPS.icon=b.dataset.ic;mpPanels(true)}else if(b.dataset.lt){MPS.lt=b.dataset.lt;mpPanels(true)}else if(b.dataset.rg){MPS.reg=+b.dataset.rg;mpPanels(true);mpDirty()}
+  else if(b.dataset.bio){const v=b.dataset.bio;MPS.bio=/^\d+$/.test(v)?+v:v;mpPanels(true)}else if(b.dataset.sc){MPS.sc=b.dataset.sc;mpPanels(true)}else if(b.dataset.pt){MPS.pt=b.dataset.pt;mpPanels(true)}
+  else if(b.dataset.act==='newreg'){mpSnap();const r=mpNewRegion();if(r){mpTouch(false);mpPanels(true)}}else if(b.dataset.act==='finpath')mpFinishPath()});
+ $('#mpopt').addEventListener('input',e=>{const el=e.target,k=el.dataset.bs;if(!k)return;if(k==='br')MPS.br=+el.value;else if(k==='ps')MPS.ps=+el.value/100;else if(k==='lsz')MPS.lsz=+el.value;else if(k==='str')MPS.str=+el.value/100;else if(k==='closed')MPS.closed=el.checked;mpDirty()});
+ mpSideEvents();mpNewEvents();
+ document.addEventListener('keydown',mpKey);document.addEventListener('keyup',e=>{if(e.code==='Space')MPS.space=false})}
+function mpKey(e){if(S.view!=='maps')return;const tg=e.target;if(tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable))return;
+ if($('#mpnewov').classList.contains('on')){if(e.key==='Escape')mpNewClose();return}
+ if($('#pal').classList.contains('on')||$('#mdl').classList.contains('on')||$('#ov').classList.contains('on'))return;
+ const M=MPS.M;if(!M)return;const mod=e.ctrlKey||e.metaKey,k=e.key;
+ if(mod&&(k==='z'||k==='Z')){e.preventDefault();e.shiftKey?mpRedo():mpUndo();return}if(mod&&(k==='y'||k==='Y')){e.preventDefault();mpRedo();return}if(mod)return;
+ if(e.code==='Space'){MPS.space=true;e.preventDefault();return}
+ if(k==='+'||k==='='){mpZoom(1.3);return}if(k==='-'||k==='_'){mpZoom(1/1.3);return}if(k==='0'){mpFit(true);mpDirty();mpScheduleTile();return}
+ if(k==='Escape'){if(MPS.drawing){MPS.drawing=null;mpDirty()}else if(MPS.sel){MPS.sel=null;mpPanels(true);mpDirty()}else if(MPS.tool!=='hand'){mpSetTool('hand')}return}
+ if(!MPS.edit)return;
+ if(k==='Enter'&&MPS.drawing){mpFinishPath();return}
+ if((k==='Delete'||k==='Backspace')&&MPS.sel){e.preventDefault();mpAct('del',mpFindSel());return}
+ if(k==='['||k===']'){MPS.br=Math.max(2,Math.min(60,MPS.br+(k===']'?3:-3)));mpPanels(true);mpDirty();return}
+ const map={v:'hand',h:'hand',p:'pin',l:'label',r:'region',b:'terrain',s:'sculpt',w:'path',e:'erase'};const t=map[k.toLowerCase()];if(t){mpSetTool(t)}}
+
+function mpShow(){if(!MPS.init)mpInit();mpResize();const maps=mpMaps();if(S.player)MPS.edit=false;
+ if(!MPS.M&&maps.length&&!MPS.busy){const w=world();mpOpen(maps.find(m=>m.id===w.mapOn)?w.mapOn:maps[0].id)}
+ else{mpPanels(true);mpDirty();mpScheduleTile()}
+ if(document.fonts&&document.fonts.load){document.fonts.load('600 20px "Cormorant Garamond"').then(()=>{mpDirty()}).catch(()=>{})}}
+/* ---------- /Maps ---------- */
+
 /* ---------- Shell ---------- */
 function setView(v){
  chFlush();const from=S.view;if(v!=='settings'&&v!=='multi')prevView=v;S.view=v;$('#wbtn').classList.toggle('on',v==='multi');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='type'?'codex':v)));
- ['codex','map','timeline','trees','settings','multi'].forEach(id=>$('#'+id).classList.toggle('on',v===id||(id==='codex'&&(v==='loom'||v==='type'))));$('#codex').classList.toggle('lmode',v==='loom'||v==='type');$('#setbtn').classList.toggle('on',v==='settings');
- if(v==='multi')mvOpen(from);else if(v==='loom'){renderSide();renderLoom(true)}else if(v==='type'){renderSide();renderType(true)}else if(v==='codex'){renderAll();sceneSync($('#sheet'))}else if(v==='settings')renderSettings();else if(v==='timeline')renderTimeline();else if(v==='trees'){if(S.tr.keep)S.tr.keep=false;else if(S.tr.mode==='family')S.tr.focus=null;S.tr.anim=true;renderTrees()}else if(showMap()){legend();renderAF();if(!dirty)focus()}
+ ['codex','map','maps','timeline','trees','settings','multi'].forEach(id=>$('#'+id).classList.toggle('on',v===id||(id==='codex'&&(v==='loom'||v==='type'))));$('#codex').classList.toggle('lmode',v==='loom'||v==='type');$('#setbtn').classList.toggle('on',v==='settings');
+ if(v==='multi')mvOpen(from);else if(v==='loom'){renderSide();renderLoom(true)}else if(v==='type'){renderSide();renderType(true)}else if(v==='codex'){renderAll();sceneSync($('#sheet'))}else if(v==='settings')renderSettings();else if(v==='timeline')renderTimeline();else if(v==='trees'){if(S.tr.keep)S.tr.keep=false;else if(S.tr.mode==='family')S.tr.focus=null;S.tr.anim=true;renderTrees()}else if(v==='maps')mpShow();else if(showMap()){legend();renderAF();if(!dirty)focus()}
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function setTheme(t){if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;try{localStorage.setItem('lw.theme',t)}catch(e){}$('#theme').textContent=isDark()?'☀':'☾';themeScene();themeFx();if(S.view==='settings')renderSettings()}
@@ -2150,7 +3645,7 @@ $('#setbtn').onclick=()=>setView(S.view==='settings'?prevView:'settings');
 /* ---------- Worlds ---------- */
 const wbtn=$('#wbtn');
 function renderWorlds(){$('#wname').textContent=world().name;wbtn.title='Open the Multiverse (now in '+world().name+')'}
-function switchWorld(id,stay){W.active=id;applyTypes();S.sel=world().entries[0]?.id||null;S.tabs=[];S.at=-1;S.split=null;S.tr.focus=null;S.tr.org='';S.tl.hid=new Set();AF.hideRel=new Set();AF.group='type';AF.glow=1;AF.q='';AF.depth=0;AT.fit=true;AT.pan.x=AT.pan.y=AT.pan.z=0;S.q='';$('#q').value='';pos.clear();save();renderWorlds();renderAll();S.le=false;S.tk=null;S.tpq='';if(S.view==='type')setView('loom');if(S.view==='loom')renderLoom(true);if(!stay&&S.view!=='codex'&&S.view!=='loom')setView(S.view==='multi'?'loom':S.view)}
+function switchWorld(id,stay){mpReset();W.active=id;applyTypes();S.sel=world().entries[0]?.id||null;S.tabs=[];S.at=-1;S.split=null;S.tr.focus=null;S.tr.org='';S.tl.hid=new Set();AF.hideRel=new Set();AF.group='type';AF.glow=1;AF.q='';AF.depth=0;AT.fit=true;AT.pan.x=AT.pan.y=AT.pan.z=0;S.q='';$('#q').value='';pos.clear();save();renderWorlds();renderAll();S.le=false;S.tk=null;S.tpq='';if(S.view==='type')setView('loom');if(S.view==='loom')renderLoom(true);if(!stay&&S.view!=='codex'&&S.view!=='loom')setView(S.view==='multi'?'loom':S.view)}
 wbtn.onclick=()=>setView(S.view==='multi'?(prevView||'codex'):'multi');
 /* ---------- Multiverse ---------- */
 const RM0=matchMedia('(prefers-reduced-motion:reduce)').matches;let RM=RM0||!!ST.calm;
@@ -2369,7 +3864,7 @@ function mvFrame(ts){
 const THEMES=[['system','System','Follows your device','linear-gradient(90deg,#080d15 50%,#e6ecf2 50%)','#162132','#62e0c6'],['light','Light','Clean daylight','#e6ecf2','#f9fbfd','#1c7c8f'],['dark','Dark','Deep midnight','#080d15','#0f1723','#62e0c6']];
 const PREM=[['leather','Gilded Tome','Red leather, gold filigree, hand stitching','linear-gradient(160deg,#7a1f2e,#35090f)','#4c161c','#e5bb58'],['ember','Ember Court','Black glass and living embers','linear-gradient(180deg,#150b08,#6a2a0e)','#22120d','#ff8a4a'],['glade','Moonlit Glade','Mossy greens, drifting fireflies','linear-gradient(180deg,#07140f,#1b5a36)','#112519','#9be37a'],['inkwell','Inkwell Archive','Sepia vellum, quill-ink accents','linear-gradient(180deg,#d8c196,#efe3c8)','#f6ecd6','#8a3f1c'],['neon','Neon Rift','Electric night, humming glow','linear-gradient(180deg,#0a0716,#6a1388)','#170f33','#ff3da8'],['starforged','Starforged','Deep space, orbiting rings','linear-gradient(180deg,#04060f,#2a479a)','#0f1830','#7aa2ff']];
 const LOG=[
- ['0.9.5',['109 painted character portraits to choose from: gods, death, demons, seafolk, elves, orcs, wizards, kings, children, elders, spirits and many more. In Edit mode on a character, press Choose portrait, search, pick a colour mood, and it becomes their portrait','Typing > [!gm] GM secret (or [!lore], [!tip], [!warning] and so on) and pressing Enter now turns the line into a callout box, just like the Callout button','The left-hand Codex list no longer shows a scroll bar, but it still scrolls','The Atlas has a new switch at the top: Vibrant 3D (the glowing star chart, still the default) or Flat 2D, a plain Obsidian-style graph with flat dots and thin lines. In Flat 2D you can drag the background to move, scroll to zoom, and drag a node to pull it. Your choice is remembered','Codex pages now read like long documents: an outline of your headings that follows you down the page, fold arrows on every heading, a reading progress bar, back-to-top, word count and reading time, text size buttons, and a Focus page mode','The dots around a Codex profile picture now match the entry: one dot per connection, coloured by type, and you can click one to jump to that entry']],
+ ['1.0.0',['NEW Maps tab: a full Map Maker. Pick a size from ten (Homestead, Hamlet, Village, Town, City, Barony, Region, Kingdom, Continent, World, from 400 metres to a whole planet) and Loomwright paints a beautiful map for you in a second or two, with coasts, rivers, mountains, forests, roads, towns, walls, buildings and a compass and scale bar','Six looks to choose from (Old Parchment, Vivid Realm, Ink and Quill, Midnight Arcana, Satellite, Watercolour) and four seasons, and you can change them at any time. Zoom in as far as you like and the map redraws sharper','Regions that grow: pick a region, click just outside it and its border spreads out to where you clicked. Drag to paint more, right-click to shrink, and rename or recolour regions','Pins with 50 icons, names, labels, and notes. Link a pin or a region to any Codex entry (or create the entry from the pin), and link a pin to another map, such as a city pin that opens the map of that city','Paint any area as desert, rainforest, tundra, swamp, farmland, suburb, city streets, autumn or frost woods and more, or turn it into ocean or a lake. Sculpt the land with raise, lower, smooth, mountains, hills, lakes, seas and volcanoes. Draw roads, rivers, walls, railways and sea routes','Explore mode for reading (hover a pin to peek, click it to read) and Edit mode for changing things, with undo and redo. Maps save automatically, are included in world backups, and can be saved as a large picture','109 painted character portraits to choose from: gods, death, demons, seafolk, elves, orcs, wizards, kings, children, elders, spirits and many more. In Edit mode on a character, press Choose portrait, search, pick a colour mood, and it becomes their portrait','Typing > [!gm] GM secret (or [!lore], [!tip], [!warning] and so on) and pressing Enter now turns the line into a callout box, just like the Callout button','The left-hand Codex list no longer shows a scroll bar, but it still scrolls','The Atlas has a new switch at the top: Vibrant 3D (the glowing star chart, still the default) or Flat 2D, a plain Obsidian-style graph with flat dots and thin lines. In Flat 2D you can drag the background to move, scroll to zoom, and drag a node to pull it. Your choice is remembered','Codex pages now read like long documents: an outline of your headings that follows you down the page, fold arrows on every heading, a reading progress bar, back-to-top, word count and reading time, text size buttons, and a Focus page mode','The dots around a Codex profile picture now match the entry: one dot per connection, coloured by type, and you can click one to jump to that entry']],
  ['0.9.4',['The Atlas has been rebuilt as a calmer star chart. Entries are grouped by type by default, so it is far less chaotic, and names no longer pile on top of each other','Zoom out much further, drag to look around, and move the camera with a right-drag, Shift-drag or the arrow keys. New zoom buttons sit in the corner','Click a star and its connections glow with moving light. "Glowing links" has its own step setting (off to 5 steps), separate from "Show", so you can group 4 steps but glow only 1','Timeline: every moment now hangs from the main line by a glowing thread, and the main line itself is visible again','Family tree and organization chart: drag any empty space to move around (it glides a little), a faint grid sits behind, and a Re-centre button brings you back','Multiverse: worlds grow with the number of entries, and bigger worlds get more orbiting stars and tiny motes','The Atlas no longer needs the separate 3D library, so it loads faster']],
  ['0.9.3',['Every entry type can now have a short description, so you can say what Powers, Races or Planets mean in your world. Click "Add a description" on the type\'s page, or write it in Edit details. It stays blank until you write something, and it also shows on the type\'s card on The Loom','The round icon at the top of each type\'s page is now centred properly']],
  ['0.9.2',['Making a new entry type is completely redone. First you pick what kind of thing it is: a Being (births, family, abilities), a Place (founding, ruler, wars, geography), a Thing (maker, owner, materials, powers) or Anything (every detail there is). Then you tick the details you want from a big catalogue of about 140, or add your own','Click any heading in the left-hand list, or its card on The Loom, to open a page with every entry of that type. It has a search box, sorting, A to Z jumps, Cards, List and Wall layouts and a Surprise me button','New entry types have one name (no singular and plural) and any heading can now be deleted. Deleted built-in headings can be restored from Settings','Built-in types such as Characters and Locations can pick up extra details from the catalogue too','Timeline and Atlas understand the new details (destroyed, when it happens, founded, created) so custom types appear in them']],
@@ -2450,7 +3945,7 @@ async function clearCache(b){
 async function tidyImages(b){
  b.disabled=true;const old=b.textContent;b.textContent='Looking…';
  try{const used=new Set(),addS=t=>{if(t)MD.imgIds(t).forEach(i=>used.add(i))},addE=e=>{(e.imgs||[]).forEach(i=>used.add(i));addS(e.story);(e.hist||[]).forEach(h=>addS(h.s))};
-  W.worlds.forEach(w=>(w.entries||[]).forEach(addE));(S.entries||[]).forEach(addE);W.worlds.forEach(w=>{const L=w.loom;if(L){addS(L.story);(L.imgs||[]).forEach(i=>used.add(i));if(L.cover)used.add(L.cover);(L.hist||[]).forEach(h=>addS(h.s))}});
+  W.worlds.forEach(w=>(w.entries||[]).forEach(addE));(S.entries||[]).forEach(addE);W.worlds.forEach(w=>(w.maps||[]).forEach(m=>used.add('mp:'+m.id)));W.worlds.forEach(w=>{const L=w.loom;if(L){addS(L.story);(L.imgs||[]).forEach(i=>used.add(i));if(L.cover)used.add(L.cover);(L.hist||[]).forEach(h=>addS(h.s))}});
   const keys=(await IDB.keys()).filter(k=>!used.has(k)),sizes=[];let tot=0;
   for(const k of keys){const v=await IDB.get(k);const n=v&&v.size||0;tot+=n;sizes.push(n)}
   if(!keys.length){toast('No unused pictures found. Everything is tidy.')}
@@ -3552,13 +5047,16 @@ async function exportBackup(){
  const w=world(),images={};
  for(const e of w.entries)for(const id of [...(e.imgs||[]),...MD.imgIds(e.story)]){if(images[id]||id.startsWith('http'))continue;const b=await imgBlob(id);if(b)images[id]=await blobToData(b)}
  {const L=w.loom;if(L)for(const id of [L.cover,...(L.imgs||[]),...MD.imgIds(L.story)].filter(Boolean)){if(images[id]||id.startsWith('http'))continue;const b=await imgBlob(id);if(b)images[id]=await blobToData(b)}}
+ for(const m of w.maps||[]){try{const b=await IDB.get('mp:'+m.id);if(b)images['mp:'+m.id]=await blobToData(b)}catch(e){}}
  dl(new Blob([JSON.stringify({loomwright:1,app:APPV||'web',world:w,images})],{type:'application/json'}),`${fname(w.name)}.loomwright.json`);
  toast('Backup saved to your downloads.');
 }
 async function importBackup(o){
  const w=o.world;if(!w||!Array.isArray(w.entries))throw new Error('This file is not a Loomwright backup.');
  const nw=clone(w);nw.id=uid();nw.name=(w.name||'Imported world')+' (imported)';
- for(const [id,data] of Object.entries(o.images||{})){try{const b=dataToBlob(data);if(b)await IDB.put(id,b)}catch(e){}}
+ const mpMap={};for(const m of nw.maps||[]){const nid='m'+mpId();mpMap[m.id]=nid;m.id=nid}
+ for(const m of nw.maps||[]){for(const p of m.pins||[])if(p.m&&mpMap[p.m])p.m=mpMap[p.m];}if(nw.mapOn&&mpMap[nw.mapOn])nw.mapOn=mpMap[nw.mapOn];
+ for(const [id,data] of Object.entries(o.images||{})){try{const b=dataToBlob(data);if(!b)continue;let key=id;if(id.startsWith('mp:')){const nid=mpMap[id.slice(3)];if(!nid)continue;key='mp:'+nid}await IDB.put(key,b)}catch(e){}}
  W.worlds.push(nw);switchWorld(nw.id);toast(`Imported ${nw.entries.length} entries as a new world.`);
 }
 

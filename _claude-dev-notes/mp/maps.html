@@ -1,0 +1,14 @@
+ <section class="view" id="maps" aria-label="Map Maker">
+  <canvas id="mpc" aria-label="Map"></canvas>
+  <div class="glass" id="mptop"><button class="mpb ic" id="mpback" title="Back to the previous map" aria-label="Back" style="display:none">←</button><select id="mpsel" aria-label="Choose a map"></select><button class="mpb" id="mpnew">＋ New map</button><span class="mpsep"></span><div class="mpseg" id="mpmode" role="radiogroup" aria-label="Mode"><button type="button" data-m="0">Explore</button><button type="button" data-m="1">Edit</button></div><span class="mpsep"></span><button class="mpb ic" id="mpundo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="mpb ic" id="mpredo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button><span class="mpsep"></span><button class="mpb" id="mplay" title="Choose what is shown">Layers</button><button class="mpb" id="mppng" title="Save the map as a picture">Save picture</button></div>
+  <div class="glass" id="mplayers"></div>
+  <div class="glass" id="mptools" role="toolbar" aria-label="Map tools"></div>
+  <div class="glass" id="mpopt"></div>
+  <div class="glass" id="mpside"></div>
+  <div class="glass" id="mpzoom"><button type="button" data-z="in" title="Zoom in (+)" aria-label="Zoom in">＋</button><button type="button" data-z="out" title="Zoom out (-)" aria-label="Zoom out">－</button><button type="button" data-z="fit" title="Fit the whole map (0)" aria-label="Fit the map">⤢</button></div>
+  <div class="glass" id="mptip"></div>
+  <div class="hint" id="mphint"></div>
+  <div id="mpbusy" role="status"></div>
+  <div id="mpempty"><div class="mpem"><h2>Chart your world</h2><p>Draw a farm, a city, a kingdom or a whole planet. Loomwright paints it for you, then you make it yours: grow borders, drop pins, link places to your Codex, and turn any patch of land into desert, rainforest, ocean or ice.</p><button class="mpb pri big" id="mpempty-go" type="button">Draw my first map</button><div class="mpq"><span>or jump straight in:</span><button type="button" class="mpb" data-quick="village">A village</button><button type="button" class="mpb" data-quick="city">A city</button><button type="button" class="mpb" data-quick="kingdom">A kingdom</button><button type="button" class="mpb" data-quick="world">A world</button></div></div></div>
+  <div class="mpov" id="mpnewov"></div>
+ </section>

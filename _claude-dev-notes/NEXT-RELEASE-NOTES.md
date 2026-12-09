@@ -1,24 +1,25 @@
-# Release notes in progress: Loomwright 0.9.5
+# Release notes in progress: Loomwright 1.0.0
 
-Status: the owner is working through a list of 7 changes. **Do not release yet.** Add to this file
-every time one is finished, and update the `0.9.5` entry in `LOG` (index.html) to match.
-`package.json` is already 0.9.5. When the owner says "make the release", the owner creates the
-GitHub Release/tag; then empty this file.
-
-Done so far: 1 (portraits), 2 (Codex as a long text page), 3 (GM secret typing), 4 (hidden scroll bar),
-5 (profile ring nodes match connections), 7 (Atlas flat 2D / vibrant 3D switch).
-Still to do: 6 (Lighter Atlas Graphics toggle; should also work with the 2D style).
+Status: **Map Maker is finished and tested (tests/c28.py); 0.9.5 items 1-5 and 7 are folded in.**
+`package.json` is already 1.0.0 and the `1.0.0` entry in `LOG` (index.html) is written.
+Still to do from the old 0.9.5 list: item 6 (the Lighter Atlas Graphics toggle should also work with
+the Atlas 2D style; the Map Maker already honours it). When the owner says "make the release", the
+owner creates the GitHub Release/tag `v1.0.0`; then empty this file.
 
 ```markdown
-## Loomwright 0.9.5, the Portrait update
+## Loomwright 1.0.0, the Cartographer update
 
 ### New
-- **109 painted character portraits.** Gods, death, demons, devils, fae, seafolk, sirens, elves, dwarves, orcs, goblins, dragonborn, beast-folk, wizards, witches, necromancers, knights, rogues, kings, queens, children, elders, skeletons, vampires, spirits, golems and more. In Edit mode on any character, press **Choose portrait**, search by word, pick one of 8 colour moods, and it becomes that character's first image. Choosing again swaps it, and you can always use your own picture instead.
-- **Atlas style switch: Vibrant 3D or Flat 2D.** A new toggle at the top of the Atlas flips between the glowing 3D star chart (still the default) and a plain, Obsidian-style graph: flat coloured dots, thin grey lines, no glow or depth. In Flat 2D you drag the background to move, scroll to zoom toward your cursor, and **drag a node to pull it** while the others settle around it. Click a node to highlight its links and neighbours; names fade in as you zoom. Node size and link thickness sliders appear in the filter panel. Your choice is remembered.
-- **The Codex reads like a long document.** The Chronicle can hold a very large amount of writing, and the entry page now has tools for it: an outline ("On this page") that follows the headings you write and highlights where you are, fold/unfold arrows on every heading plus **Fold all / Open all**, a reading progress bar, a back-to-top button, a word count with reading time, **A- / A+** text size, and a **Focus page** mode that hides the side panel for a clean, wide reading column.
-- **Callout boxes by typing.** Type `> [!gm] GM secret` and press Enter to get the orange GM secret box (the text after `]` becomes its title). Works for `gm`, `note`, `lore`, `tip`, `warning`, `danger`, `quote`, `info` and `example`. The Callout button in the toolbar does the same thing.
+- **The Map Maker (new Maps tab).** Choose one of ten sizes (Homestead 400 m, Hamlet, Village, Town, City, Barony, Region, Kingdom, Continent, World 24,000 km) and Loomwright generates a finished map in a second or two: coasts, mountains, forests, deserts, rivers, lakes, roads, towns, walls, buildings, a compass and a scale bar. Pick a setting (river valley, harbour, hilltop, kingdom, archipelago, twin continents and more), a climate, a culture for the place names, and how much land, mountain, rain and river you want. A live preview shows the land before you commit, and the seed makes any map repeatable.
+- **Six looks and four seasons.** Old Parchment, Vivid Realm, Ink and Quill (black and white, ready for a book), Midnight Arcana, Satellite and Watercolour, in spring, summer, autumn or winter. Switch any time. Zoom as far as you like: the map redraws itself sharper.
+- **Regions that grow.** Pick a region, click just outside it, and its border spreads out in a patch to where you clicked. Drag to paint a larger area, right-click (or hold Alt) to shrink, hold Shift to leave neighbouring regions alone. Rename, recolour, add notes, or turn a whole region into another biome in one click.
+- **Pins, names and hyperlinks.** 50 pin icons, any size or colour, names, notes and free labels. Link a pin or a region to any Codex entry (or create a new entry right from the pin) and open it with one click. A pin can also open another map, so a city pin can lead to the map of that city, with a Back button.
+- **Convert any area.** Paint grassland, meadow, steppe, savanna, forest, taiga, rainforest, swamp, desert, badlands, tundra, glacier, snowfield, moor, farmland, suburbs, city streets, volcanic ash, wasteland, enchanted glade, fungal forest, blossom grove, salt flats, beach, bare rock, autumn forest or frostwood, or turn land into ocean, a lake or dry land.
+- **Sculpt the land.** Raise, lower, smooth, flatten, mountain ranges, hills, lakes, seas, dry land and volcanoes, with a brush size and strength.
+- **Roads, rivers, walls, railways and sea routes** you draw point by point, with bridges where roads cross water.
+- **Explore and Edit modes.** Explore is for reading (hover a pin to peek, click to read about it); Edit adds the tools. Players only ever see Explore. Undo and redo, layers (hide regions, pins, names, roads, buildings, compass, add a distance grid), and **Save picture** to export a large PNG.
+- Maps save automatically with your world, are included in world backups and restored on import.
 
-### Improved
-- **Profile rings match connections.** The little dots around a Codex profile picture are now one per real connection, coloured by the type of the entry it links to, grouped by type, and each entry has its own arrangement. Click a dot to jump to that entry; hover to see its name.
-- The left-hand Codex list no longer shows a scroll bar. It still scrolls with the mouse wheel, trackpad or touch.
+### Also in 1.0.0 (from the 0.9.5 work)
+- **109 painted character portraits**, typed callouts (`> [!gm] GM secret`), the Codex reads like a long document (outline, fold arrows, progress bar, Focus page), profile ring dots match real connections, and the Atlas can switch between Vibrant 3D and Flat 2D.
 ```

@@ -14,7 +14,7 @@ working files from earlier chats.
   simply, no jargon.
 - Claude should upload changes to GitHub itself (push to `main`).
 - Version rule (from the owner): the next minor update is 0.8.x and the next
-  major update is 0.9.x. Current: **0.9.5 in progress** (portraits `pf/portraits.js`, spliced by `scripts/resplice_pf.py`; typed `> [!gm]` callouts; hidden sidebar scrollbar; Codex document mode `cx/doc.js` + `cx/doc.css` spliced by `scripts/resplice_cx.py`; ring dots in `medal()`; Atlas Flat 2D style (`AT.mode`, `frame2`, `atLayout2`, `pos2`, `#atmode` toggle, saved as `ST.atMode`) in `at/atlas.js`. Item 6 (Lighter Atlas Graphics) still to do. Not released yet, see `NEXT-RELEASE-NOTES.md`). 0.9.4 was the Atlas rebuild (Atlas rebuilt in Canvas2D, timeline connectors, tree drag + grid, bigger Multiverse worlds). 0.9.3 was type descriptions (`world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
+  major update is 0.9.x. Current: **1.0.0 (Map Maker; not yet released by the owner)**. Earlier 0.9.5 work, folded into 1.0.0:  (portraits `pf/portraits.js`, spliced by `scripts/resplice_pf.py`; typed `> [!gm]` callouts; hidden sidebar scrollbar; Codex document mode `cx/doc.js` + `cx/doc.css` spliced by `scripts/resplice_cx.py`; ring dots in `medal()`; Atlas Flat 2D style (`AT.mode`, `frame2`, `atLayout2`, `pos2`, `#atmode` toggle, saved as `ST.atMode`) in `at/atlas.js`. Item 6 (Lighter Atlas Graphics) still to do. Not released yet, see `NEXT-RELEASE-NOTES.md`). 0.9.4 was the Atlas rebuild (Atlas rebuilt in Canvas2D, timeline connectors, tree drag + grid, bigger Multiverse worlds). 0.9.3 was type descriptions (`world().tdesc[typeId]`). 0.9.2 was the entry type creator + browse pages. Before that 0.9.1 (Family tree), 0.9.0 (The Loom update) and 0.8.2
   (it was once mislabelled "8.2.0" on GitHub; that title should read 0.8.2).
   Always write versions as 0.x.y, tag `v0.x.y`. Next: 0.9.2 (fixes) or 0.10.0.
 - Release notes for work not yet released are queued in
@@ -124,3 +124,11 @@ in the packaged app.
   (it is exported into README.md). JSON backups restore everything.
 - Multiverse screen and its button are not themed yet.
 - Ideas offered: Time Scrubber and more.
+
+## Map Maker (v1.0.0, Maps tab)
+- Sources in `_claude-dev-notes/mp/`: `engine.js` (procedural generation: terrain, climate, rivers, towns, roads, realms, names, packing), `paint.js` (styles, hillshade, raster, coast/ripples, symbols), `ui.js` (state `MPS`, saving, camera, scene drawing), `ui2.js` (labels, pins, tools, undo, region grow `mpGrow`, sculpt, hit testing, pointer events), `ui3.js` (panels, new-map dialog, picture export, `mpShow`, keyboard), `map.css`, `maps.html`.
+- `python3 scripts/resplice_mp.py` (run from `_claude-dev-notes`) joins them into `../index.html` (marked blocks, safe to rerun) and also applies the small patches: nav tab, `setView`, `switchWorld`, `tidyImages`, backup export/import. Then `python3 scripts/mkpage.py`.
+- Data: `world().maps[]` holds each map's settings, pins, labels, regions; the heavy terrain is packed (`mpPack`) into IndexedDB key `mp:<id>`. If a blob is missing the map is rebuilt from its seed. Backups carry `images['mp:<id>']`; import gives maps new ids.
+- Tests: `tests/c28.py` (all ten sizes, every tool, persistence, backup round trip, picture export). `tests/mp_engine.js` (node, generation speed).
+- `mp/_preview.html` and `tests/mp_shot.py` are a dev preview harness; not part of releases.
+- Still to do: 0.9.5 item 6 (Lighter Atlas Graphics also for the 2D Atlas); a Codex "On the map" card showing which maps an entry appears on.
